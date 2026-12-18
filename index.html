@@ -134,7 +134,8 @@
   <div id="staffChatView" class="card app-card hidden">
     <div class="header">
       <h2 id="staffPanelTitle">Admin — Chat247support</h2>
-      <div style="display:flex;gap:5px">
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" id="bulkBtn" class="btn-sm btn-ok hidden" onclick="openBulkModal()">📢 Bulk Msg</button>
         <button type="button" id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
         <button type="button" class="btn-sm btn-danger" onclick="logout()">Logout</button>
       </div>
@@ -208,10 +209,30 @@
     </div>
   </div>
 
+  <div id="bulkModal" class="modal-bg hidden">
+    <div class="card">
+      <div class="header"><h2>📢 Bulk Message (Broadcast)</h2><button type="button" class="btn-sm btn-ghost" onclick="closeBulkModal()">✕</button></div>
+      <div class="form-body">
+        <div class="field">
+          <label>Kin clients ko bhejna hai?</label>
+          <select id="bulkTarget">
+            <option value="all">All Clients (Blocked ko chhod kar)</option>
+            <option value="pending">Sirf Pending Clients</option>
+            <option value="complaint">Sirf Complaint Clients</option>
+            <option value="completed">Sirf Completed Clients</option>
+          </select>
+        </div>
+        <div class="field"><label>Message likhein</label><textarea id="bulkText" rows="4" placeholder="Hello sir, important update..."></textarea></div>
+        <button type="button" class="btn" onclick="sendBulkMessage()">Send to All Selected →</button>
+        <p id="bulkStatus" class="note"></p>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    const LS={session:'c247_session_v10',quickReplies:'c247_qr_v10'};
+    const LS={session:'c247_session_v11',quickReplies:'c247_qr_v11'};
     const DEFAULT_QR=["Hello sir! Welcome to Chat247support. Kaise madad kar sakta hoon?","Please thoda wait karein, hum check kar rahe hain.","Aapka kaam complete ho gaya hai ✅","Please screenshot share karein.","Dhanyawaad! Koi aur issue ho to batayein."];
     const EMOJIS=["👍","❤️","😊","🙏","✅","⚠️","🔥","📞","⏳","🎉","😔","💯"];
     const FIREBASE_CONFIG={apiKey:"AIzaSyD5YEVVGu20eGxapjQjieG0uPotq0IoB_M",authDomain:"chat247support.firebaseapp.com",databaseURL:"https://chat247support-default-rtdb.firebaseio.com",projectId:"chat247support",storageBucket:"chat247support.firebasestorage.app",messagingSenderId:"300711791750",appId:"1:300711791750:web:c849e27cc442ea51d75507",measurementId:"G-XBK5EXZHB8"};
@@ -280,6 +301,7 @@
       document.getElementById('loginView').classList.add('hidden');document.getElementById('clientChatView').classList.add('hidden');document.getElementById('staffChatView').classList.remove('hidden');
       document.getElementById('staffPanelTitle').textContent=(currentRole==='admin'?'Admin':'Agent: '+(s.agentName||''))+' — Chat247support';
       document.getElementById('settingsBtn').classList.toggle('hidden',currentRole!=='admin');
+      document.getElementById('bulkBtn').classList.toggle('hidden',currentRole!=='admin');
       if(!db)return;if(unsubList)unsubList.off();unsubList=db.ref('chats');
       unsubList.on('value',snap=>{allChatsCache=snap.val()||{};renderClientList();});
     }
@@ -389,6 +411,21 @@
     function toggleAgentStatus(id,cur){db.ref('agents/'+id).update({active:!cur}).then(loadAgentsList);}
     function deleteAgent(id){if(!confirm('Agent delete karna hai?'))return;db.ref('agents/'+id).remove().then(loadAgentsList);}
     function loadAgentsList(){const box=document.getElementById('agentListBox');if(!box||!db)return;db.ref('agents').once('value',snap=>{const d=snap.val()||{},ks=Object.keys(d);if(!ks.length){box.innerHTML='<div style="color:#94a3b8">Abhi koi agent assign nahi hai.</div>';return;}box.innerHTML='';ks.forEach(k=>{const a=d[k],row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1e293b;gap:6px';row.innerHTML=`<div><strong>${a.name}</strong> <span style="color:#38bdf8">(${a.id})</span> <span class="badge ${a.active!==false?'b-completed':'b-blocked'}">${a.active!==false?'Active':'Disabled'}</span></div><div style="display:flex;gap:4px"><button type="button" class="btn-sm ${a.active!==false?'btn-warn':'btn-ok'}" onclick="toggleAgentStatus('${k}',${a.active!==false})">${a.active!==false?'Disable':'Enable'}</button><button type="button" class="btn-sm btn-danger" onclick="deleteAgent('${k}')">🗑</button></div>`;box.appendChild(row);});});}
+
+    function openBulkModal(){document.getElementById('bulkStatus').textContent='';document.getElementById('bulkModal').classList.remove('hidden');}
+    function closeBulkModal(){document.getElementById('bulkModal').classList.add('hidden');}
+    function sendBulkMessage(){
+      const target=document.getElementById('bulkTarget').value,text=document.getElementById('bulkText').value.trim(),stEl=document.getElementById('bulkStatus');
+      if(!text){alert('Pehle message likhein.');return;}
+      const ids=Object.keys(allChatsCache).filter(cid=>{const m=allChatsCache[cid]?.meta||{};if(m.blocked)return false;const st=m.status||(m.completed?'completed':'pending');return target==='all'||st===target;});
+      if(!ids.length){stEl.textContent='Is category mein koi client nahi mila.';return;}
+      if(!confirm(ids.length+' clients ko ek saath ye message bhejna hai?'))return;
+      ids.forEach(cid=>{pushMessage(cid,{sender:'admin',senderName:'Admin',text,ts:Date.now(),seen:false},text,false);});
+      document.getElementById('bulkText').value='';
+      stEl.textContent='✅ '+ids.length+' clients ko message bhej diya gaya!';
+      setTimeout(closeBulkModal,1200);
+    }
+
     function logout(){try{localStorage.removeItem(LS.session);}catch(e){}location.reload();}
 
     buildDrawers();
