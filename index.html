@@ -3,277 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Welcome to Chat247support — Customer care</title>
+  <title>Chat247support — Customer care</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 65%);
-      color: #f8fafc;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-    }
-    .card {
-      background: #1e293b;
-      width: 100%;
-      max-width: 420px;
-      border-radius: 20px;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.45);
-      overflow: hidden;
-      border: 1px solid #334155;
-    }
-    .app-card {
-      max-width: 960px;
-      height: calc(100dvh - 16px);
-      display: flex;
-      flex-direction: column;
-      border-radius: 16px;
-    }
-    .hero-header {
-      background: #0f172a;
-      padding: 26px 20px 20px;
-      text-align: center;
-      border-bottom: 1px solid #334155;
-      position: relative;
-    }
-    .hero-icon {
-      width: 52px; height: 52px; margin: 0 auto 10px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
-    }
-    .hero-header h1 { font-size: 20px; font-weight: 700; color: #f8fafc; margin-bottom: 3px; }
-    .hero-header p { font-size: 13px; color: #38bdf8; font-weight: 500; }
-    .conn-pill {
-      position: absolute; top: 12px; right: 12px;
-      font-size: 11px; color: #cbd5e1;
-      background: #1e293b; padding: 3px 9px;
-      border-radius: 999px; border: 1px solid #334155;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    .header {
-      background: #0f172a; padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid #334155; gap: 8px; flex-shrink: 0;
-    }
-    .header h2 { font-size: 15px; color: #38bdf8; }
-    .tabs { display: flex; background: #0f172a; border-bottom: 1px solid #334155; }
-    .tab-btn {
-      flex: 1; padding: 13px; background: none; border: none;
-      color: #94a3b8; font-weight: 600; font-size: 14px; cursor: pointer;
-      border-bottom: 3px solid transparent;
-    }
-    .tab-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; background: #1e293b; }
-    .form-body { padding: 20px; max-height: 82dvh; overflow-y: auto; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 500; }
-    .field input, .field textarea, .field select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; outline: none;
-    }
-    .field input:focus, .field textarea:focus { border-color: #38bdf8; }
-    .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
-    }
-    .btn-sm { padding: 6px 10px; font-size: 11px; width: auto; border-radius: 8px; background: #0284c7; border: none; color: #fff; font-weight: 600; cursor: pointer; }
-    .btn-danger { background: #dc2626; }
-    .btn-ghost { background: #334155; }
-    .btn-warn { background: #d97706; }
-    .btn-ok { background: #059669; }
-    .note { font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: center; line-height: 1.4; }
-    .hidden { display: none !important; }
-    .error { color: #f87171; font-size: 13px; margin-bottom: 10px; text-align: center; }
-
-    /* Staff Layout */
-    .chat-wrap { flex: 1; display: flex; overflow: hidden; min-height: 0; }
-    .sidebar {
-      width: 245px; background: #0f172a; border-right: 1px solid #334155;
-      display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0;
-    }
-    .filter-bar {
-      display: flex; flex-wrap: wrap; gap: 4px; padding: 8px;
-      border-bottom: 1px solid #1e293b; background: #0b1220;
-    }
-    .filter-chip {
-      font-size: 10px; padding: 4px 7px; border-radius: 999px;
-      border: 1px solid #334155; background: #1e293b; color: #cbd5e1;
-      cursor: pointer; font-weight: 600;
-    }
-    .filter-chip.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .client-list-scroll { flex: 1; overflow-y: auto; }
-    .client-item { padding: 11px 10px; border-bottom: 1px solid #1e293b; cursor: pointer; font-size: 12px; }
-    .client-item:hover, .client-item.active { background: #1e293b; border-left: 3px solid #38bdf8; }
-    .client-item.st-completed { border-left: 3px solid #10b981; background: rgba(16,185,129,0.06); }
-    .client-item.st-complaint { border-left: 3px solid #f59e0b; background: rgba(245,158,11,0.08); }
-    .client-item.st-blocked { border-left: 3px solid #ef4444; background: rgba(239,68,68,0.12); }
-    .client-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .client-preview { color: #94a3b8; font-size: 11px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .unread-badge {
-      background: #22c55e; color: #052e16; font-weight: 800; font-size: 10px;
-      min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .badge { font-size: 9px; padding: 2px 5px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
-    .b-pending { background: #334155; color: #e2e8f0; }
-    .b-complaint { background: #f59e0b; color: #1c1917; }
-    .b-completed { background: #10b981; color: #052e16; }
-    .b-blocked { background: #dc2626; color: #fff; }
-    .b-del { background: #991b1b; color: #fecaca; }
-
-    /* Chat Main */
-    .chat-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
-    .chat-topbar {
-      padding: 8px 10px; font-size: 12px; color: #38bdf8;
-      border-bottom: 1px solid #334155; background: #0b1220;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; flex-wrap: wrap; flex-shrink: 0;
-    }
-    .topbar-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .status-select {
-      background: #1e293b; color: #f8fafc; border: 1px solid #475569;
-      border-radius: 8px; padding: 4px 6px; font-size: 11px; outline: none;
-    }
-    .messages {
-      flex: 1; padding: 12px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
-    }
-    .msg {
-      max-width: 80%; padding: 9px 12px; border-radius: 14px;
-      font-size: 14px; line-height: 1.4; word-wrap: break-word; position: relative;
-    }
-    .msg.client { background: #0284c7; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .msg.staff { background: #334155; color: #f8fafc; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg.deleted-admin-view { background: #450a0a; border: 1px dashed #ef4444; color: #fecaca; }
-    .msg.selected-msg { outline: 2px solid #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.45); }
-    .msg img.chat-photo { max-width: 220px; width: 100%; border-radius: 10px; display: block; margin-top: 2px; cursor: pointer; }
-    .msg audio { max-width: 210px; height: 34px; margin-top: 2px; border-radius: 999px; }
-    .msg .meta { font-size: 10px; opacity: 0.9; margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .tick { margin-left: 4px; font-weight: 700; color: #cbd5e1; font-size: 11px; }
-    .tick.seen { color: #00e5ff; text-shadow: 0 0 6px rgba(0,229,255,0.7); }
-    .msg-chk { margin-right: 6px; transform: scale(1.1); accent-color: #38bdf8; cursor: pointer; }
-    .del-btn { background: none; border: none; color: #fca5a5; cursor: pointer; font-size: 11px; padding: 0 2px; }
-
-    /* Bulk Select Bar */
-    .select-bar {
-      background: #172554; border-bottom: 1px solid #38bdf8;
-      padding: 6px 10px; display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; gap: 6px; flex-shrink: 0;
-    }
-
-    /* Quick Reply & Emoji Drawers */
-    .drawer {
-      background: #0b1220; border-top: 1px solid #334155;
-      padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap;
-      max-height: 115px; overflow-y: auto; flex-shrink: 0;
-    }
-    .qr-chip {
-      background: #1e293b; border: 1px solid #38bdf855; color: #e2e8f0;
-      padding: 6px 10px; border-radius: 999px; font-size: 11px; cursor: pointer;
-    }
-    .qr-chip:hover { background: #0284c7; color: #fff; }
-    .emoji-btn {
-      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
-      font-size: 18px; padding: 4px 8px; cursor: pointer;
-    }
-
-    /* Composer */
-    .composer {
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 10px; background: #0f172a;
-      border-top: 1px solid #334155; flex-shrink: 0;
-    }
-    .composer input[type="text"] {
-      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 999px;
-      border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 14px; outline: none;
-    }
-    .composer .send-btn {
-      padding: 0 14px; height: 38px; border-radius: 999px; border: none;
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; flex-shrink: 0;
-    }
-
-    /* Modern Glass SVG Icon Buttons */
-    .icon-btn {
-      width: 38px; height: 38px; min-width: 38px; border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-      color: #cbd5e1;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 16px; padding: 0; flex-shrink: 0;
-      transition: all 0.22s ease;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
-    }
-    .icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .icon-btn:hover {
-      border-color: #38bdf8; color: #38bdf8;
-      transform: translateY(-1px);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
-    }
-    .cam-btn { color: #a78bfa; border-color: rgba(167, 139, 250, 0.35); }
-    .cam-btn:hover {
-      color: #fff; border-color: #a78bfa;
-      background: linear-gradient(145deg, #7c3aed, #5b21b6);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
-    }
-    .mic-btn { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
-    .mic-btn svg { fill: currentColor; stroke: none; width: 18px; height: 18px; }
-    .mic-btn:hover {
-      color: #fff; border-color: #38bdf8;
-      background: linear-gradient(145deg, #0284c7, #0369a1);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
-    }
-    .mic-btn.recording {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: #fff; border-color: #fca5a5;
-      animation: micPulse 1.15s infinite;
-    }
-    .rec-timer {
-      font-size: 11px; font-weight: 700; color: #f87171;
-      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 4px 8px; border-radius: 999px; flex-shrink: 0;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #ef4444; animation: blinkDot 0.9s infinite; }
-    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-    @keyframes micPulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-      70% { box-shadow: 0 0 0 11px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-
-    .blocked-banner {
-      background: #450a0a; color: #fecaca; padding: 10px;
-      text-align: center; font-size: 12px; font-weight: 600; border-top: 1px solid #dc2626;
-    }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 4px; }
-      .app-card { height: calc(100dvh - 8px); border-radius: 12px; }
-      .sidebar { width: 128px; }
-      .msg { max-width: 88%; }
-      .composer { gap: 4px; padding: 7px 6px; }
-      .icon-btn { width: 32px; height: 32px; min-width: 32px; font-size: 15px; }
-      .composer .send-btn { padding: 0 11px; height: 34px; font-size: 12px; }
-    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    body{background:radial-gradient(circle at top,#1e293b 0%,#0f172a 65%);color:#f8fafc;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:8px}
+    .card{background:#1e293b;width:100%;max-width:420px;border-radius:20px;box-shadow:0 24px 48px rgba(0,0,0,.45);overflow:hidden;border:1px solid #334155}
+    .app-card{max-width:960px;height:calc(100dvh - 16px);display:flex;flex-direction:column;border-radius:16px}
+    .hero-header{background:#0f172a;padding:24px 18px 18px;text-align:center;border-bottom:1px solid #334155;position:relative}
+    .hero-icon{width:50px;height:50px;margin:0 auto 10px;border-radius:14px;background:linear-gradient(135deg,#0284c7,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:24px}
+    .hero-header h1{font-size:19px;font-weight:700;margin-bottom:2px}
+    .hero-header p{font-size:13px;color:#38bdf8;font-weight:500}
+    .conn-pill{position:absolute;top:12px;right:12px;font-size:11px;color:#cbd5e1;background:#1e293b;padding:3px 9px;border-radius:999px;border:1px solid #334155;display:inline-flex;align-items:center;gap:5px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+    .header{background:#0f172a;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #334155;gap:8px;flex-shrink:0}
+    .header h2{font-size:15px;color:#38bdf8}
+    .tabs{display:flex;background:#0f172a;border-bottom:1px solid #334155}
+    .tab-btn{flex:1;padding:13px;background:none;border:none;color:#94a3b8;font-weight:600;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
+    .tab-btn.active{color:#38bdf8;border-bottom-color:#38bdf8;background:#1e293b}
+    .form-body{padding:18px;max-height:82dvh;overflow-y:auto}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:500}
+    .field input,.field textarea,.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:14px;outline:none}
+    .field input:focus,.field textarea:focus{border-color:#38bdf8}
+    .btn{width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+    .btn-sm{padding:6px 10px;font-size:11px;width:auto;border-radius:8px;background:#0284c7;border:none;color:#fff;font-weight:600;cursor:pointer}
+    .btn-danger{background:#dc2626}.btn-ghost{background:#334155}.btn-warn{background:#d97706}.btn-ok{background:#059669}
+    .note{font-size:12px;color:#94a3b8;margin-top:10px;text-align:center}
+    .hidden{display:none!important}
+    .error{color:#f87171;font-size:13px;margin-bottom:10px;text-align:center}
+    .chat-wrap{flex:1;display:flex;overflow:hidden;min-height:0}
+    .sidebar{width:240px;background:#0f172a;border-right:1px solid #334155;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:4px;padding:7px;border-bottom:1px solid #1e293b;background:#0b1220}
+    .filter-chip{font-size:10px;padding:4px 7px;border-radius:999px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-weight:600}
+    .filter-chip.active{background:#0284c7;border-color:#38bdf8;color:#fff}
+    .client-list-scroll{flex:1;overflow-y:auto}
+    .client-item{padding:10px;border-bottom:1px solid #1e293b;cursor:pointer;font-size:12px}
+    .client-item:hover,.client-item.active{background:#1e293b;border-left:3px solid #38bdf8}
+    .client-item.st-completed{border-left:3px solid #10b981;background:rgba(16,185,129,.06)}
+    .client-item.st-complaint{border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)}
+    .client-item.st-blocked{border-left:3px solid #ef4444;background:rgba(239,68,68,.12)}
+    .client-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+    .client-preview{color:#94a3b8;font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .unread-badge{background:#22c55e;color:#052e16;font-weight:800;font-size:10px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+    .badge{font-size:9px;padding:2px 5px;border-radius:999px;font-weight:700;margin-left:4px}
+    .b-pending{background:#334155;color:#e2e8f0}.b-complaint{background:#f59e0b;color:#1c1917}.b-completed{background:#10b981;color:#052e16}.b-blocked{background:#dc2626;color:#fff}.b-del{background:#991b1b;color:#fecaca}
+    .chat-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+    .chat-topbar{padding:8px 10px;font-size:12px;color:#38bdf8;border-bottom:1px solid #334155;background:#0b1220;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0}
+    .topbar-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .status-select{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:4px 6px;font-size:11px;outline:none}
+    .messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+    .msg{max-width:80%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;word-wrap:break-word;position:relative}
+    .msg.client{background:#0284c7;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+    .msg.staff{background:#334155;color:#f8fafc;align-self:flex-start;border-bottom-left-radius:4px}
+    .msg.deleted-admin-view{background:#450a0a;border:1px dashed #ef4444;color:#fecaca}
+    .msg.selected-msg{outline:2px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,.45)}
+    .msg img.chat-photo{max-width:220px;width:100%;border-radius:10px;display:block;margin-top:2px;cursor:pointer}
+    .msg audio{max-width:205px;height:34px;margin-top:2px}
+    .msg .meta{font-size:10px;opacity:.9;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .tick{margin-left:4px;font-weight:700;color:#cbd5e1;font-size:11px}.tick.seen{color:#00e5ff}
+    .msg-chk{margin-right:6px;transform:scale(1.1);accent-color:#38bdf8;cursor:pointer}
+    .del-btn{background:none;border:none;color:#fca5a5;cursor:pointer;font-size:11px;padding:0 2px}
+    .select-bar{background:#172554;border-bottom:1px solid #38bdf8;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:6px;flex-shrink:0}
+    .drawer{background:#0b1220;border-top:1px solid #334155;padding:8px 10px;display:flex;gap:6px;flex-wrap:wrap;max-height:110px;overflow-y:auto;flex-shrink:0}
+    .qr-chip{background:#1e293b;border:1px solid #38bdf855;color:#e2e8f0;padding:6px 10px;border-radius:999px;font-size:11px;cursor:pointer}
+    .qr-chip:hover{background:#0284c7;color:#fff}
+    .emoji-btn{background:#1e293b;border:1px solid #334155;border-radius:8px;font-size:18px;padding:4px 8px;cursor:pointer}
+    .composer{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0f172a;border-top:1px solid #334155;flex-shrink:0}
+    .composer input[type="text"]{flex:1;min-width:0;padding:10px 12px;border-radius:999px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:14px;outline:none}
+    .composer .send-btn{padding:0 14px;height:38px;border-radius:999px;border:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:600;font-size:13px;cursor:pointer;flex-shrink:0}
+    .icon-btn{width:36px;height:36px;min-width:36px;border-radius:50%;border:1px solid rgba(148,163,184,.25);background:linear-gradient(145deg,#1e293b,#0f172a);color:#cbd5e1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;padding:0;flex-shrink:0}
+    .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .cam-btn{color:#a78bfa;border-color:rgba(167,139,250,.35)}
+    .mic-btn{color:#38bdf8;border-color:rgba(56,189,248,.4)}.mic-btn svg{fill:currentColor;stroke:none}
+    .mic-btn.recording{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border-color:#fca5a5;animation:micPulse 1.15s infinite}
+    .rec-timer{font-size:11px;font-weight:700;color:#f87171;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);padding:4px 8px;border-radius:999px;flex-shrink:0;display:inline-flex;align-items:center;gap:4px}
+    .rec-dot{width:6px;height:6px;border-radius:50%;background:#ef4444}
+    @keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.7)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+    .blocked-banner{background:#450a0a;color:#fecaca;padding:10px;text-align:center;font-size:12px;font-weight:600;border-top:1px solid #dc2626}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+    @media(max-width:640px){body{padding:4px}.app-card{height:calc(100dvh - 8px);border-radius:12px}.sidebar{width:124px}.msg{max-width:88%}.composer{gap:4px;padding:7px 6px}.icon-btn{width:32px;height:32px;min-width:32px;font-size:15px}.composer .send-btn{padding:0 11px;height:34px;font-size:12px}}
   </style>
 </head>
 <body>
-
-  <!-- LOGIN SCREEN -->
   <div id="loginView" class="card">
     <div class="hero-header">
-      <span class="conn-pill"><span id="connDot" class="status-dot"></span>Live Sync</span>
+      <span class="conn-pill"><span class="status-dot"></span>Live Sync</span>
       <div class="hero-icon">💬</div>
       <h1>Welcome to Chat247support</h1>
       <p>Customer care</p>
@@ -284,64 +98,43 @@
     </div>
     <div id="clientForm" class="form-body">
       <div id="clientErr" class="error hidden"></div>
-      <div class="field">
-        <label>Mobile Number / User ID</label>
-        <input id="clientIdInput" type="text" placeholder="e.g. 9876543210" autocomplete="tel" />
-      </div>
-      <div class="field">
-        <label>Your Name (optional)</label>
-        <input id="clientNameInput" type="text" placeholder="e.g. Rahul" />
-      </div>
+      <div class="field"><label>Mobile Number / User ID</label><input id="clientIdInput" type="text" placeholder="e.g. 9876543210" autocomplete="tel" /></div>
+      <div class="field"><label>Your Name (optional)</label><input id="clientNameInput" type="text" placeholder="e.g. Rahul" /></div>
       <button type="button" class="btn" onclick="loginClient()">Start / Resume Chat →</button>
-      <p class="note">Koi password nahi chahiye. Aapki purani chat wahin se khulegi jahan chhodi thi.</p>
+      <p class="note">Koi password nahi chahiye. Purani chat wahin se khulegi.</p>
     </div>
     <div id="staffForm" class="form-body hidden">
       <div id="staffErr" class="error hidden"></div>
-      <div class="field">
-        <label>Username / Assigned Agent ID</label>
-        <input id="staffUserInput" type="text" placeholder="Enter your assigned ID" />
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input id="staffPassInput" type="password" placeholder="••••••" />
-      </div>
+      <div class="field"><label>Username / Assigned Agent ID</label><input id="staffUserInput" type="text" placeholder="Enter your assigned ID" /></div>
+      <div class="field"><label>Password</label><input id="staffPassInput" type="password" placeholder="••••••" /></div>
       <button type="button" class="btn" onclick="loginStaff()">Login</button>
       <p class="note">Sirf Admin ke dwara assign kiye gaye Agent ID se hi login hoga.</p>
     </div>
   </div>
 
-  <!-- CLIENT CHAT VIEW -->
   <div id="clientChatView" class="card app-card hidden">
     <div class="header">
-      <div>
-        <h2>Chat247support • Customer care</h2>
-        <small id="clientHeaderSub" style="color:#94a3b8; font-size:11px;"></small>
-      </div>
+      <div><h2>Chat247support • Customer care</h2><small id="clientHeaderSub" style="color:#94a3b8;font-size:11px"></small></div>
       <button type="button" class="btn-sm btn-ghost" onclick="logout()">Switch User</button>
     </div>
     <div id="clientMessages" class="messages"></div>
     <div id="clientEmojiDrawer" class="drawer hidden"></div>
-    <div id="clientBlockedBanner" class="blocked-banner hidden">🚫 Your account has been blocked by support for policy violation.</div>
+    <div id="clientBlockedBanner" class="blocked-banner hidden">🚫 Your account has been blocked by support.</div>
     <div id="clientComposer" class="composer">
       <button type="button" class="icon-btn" title="Emoji" onclick="toggleDrawer('clientEmojiDrawer')">😊</button>
-      <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('clientPhotoInput').click()">
-        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      </button>
-      <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event, 'client')" />
-      <button type="button" id="clientMicBtn" class="icon-btn mic-btn" title="Voice Message" onclick="toggleVoiceRecord('client')">
-        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
-      </button>
+      <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('clientPhotoInput').click()"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event,'client')" />
+      <button type="button" id="clientMicBtn" class="icon-btn mic-btn" title="Voice Message" onclick="toggleVoiceRecord('client')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></button>
       <span id="clientRecTimer" class="rec-timer hidden"><span class="rec-dot"></span>0:00</span>
-      <input id="clientMsgInput" type="text" placeholder="Message likhein..." onkeydown="if(event.key==='Enter') sendClientMsg()" />
+      <input id="clientMsgInput" type="text" placeholder="Message likhein..." onkeydown="if(event.key==='Enter')sendClientMsg()" />
       <button type="button" class="send-btn" onclick="sendClientMsg()">Send</button>
     </div>
   </div>
 
-  <!-- ADMIN / AGENT CHAT VIEW -->
   <div id="staffChatView" class="card app-card hidden">
     <div class="header">
       <h2 id="staffPanelTitle">Admin — Chat247support</h2>
-      <div style="display:flex; gap:5px;">
+      <div style="display:flex;gap:5px">
         <button type="button" id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
         <button type="button" class="btn-sm btn-danger" onclick="logout()">Logout</button>
       </div>
@@ -349,18 +142,17 @@
     <div class="chat-wrap">
       <div class="sidebar">
         <div class="filter-bar">
-          <button type="button" class="filter-chip active" data-f="all" onclick="setFilter('all', this)">All</button>
-          <button type="button" class="filter-chip" data-f="pending" onclick="setFilter('pending', this)">Pending</button>
-          <button type="button" class="filter-chip" data-f="complaint" onclick="setFilter('complaint', this)">Complaint</button>
-          <button type="button" class="filter-chip" data-f="completed" onclick="setFilter('completed', this)">Completed</button>
-          <button type="button" class="filter-chip" data-f="blocked" onclick="setFilter('blocked', this)">Blocked</button>
+          <button type="button" class="filter-chip active" onclick="setFilter('all',this)">All</button>
+          <button type="button" class="filter-chip" onclick="setFilter('pending',this)">Pending</button>
+          <button type="button" class="filter-chip" onclick="setFilter('complaint',this)">Complaint</button>
+          <button type="button" class="filter-chip" onclick="setFilter('completed',this)">Completed</button>
+          <button type="button" class="filter-chip" onclick="setFilter('blocked',this)">Blocked</button>
         </div>
         <div id="clientList" class="client-list-scroll"></div>
       </div>
-
       <div class="chat-main">
         <div class="chat-topbar">
-          <span id="activeChatTitle" style="font-weight:700;">Select a client chat</span>
+          <span id="activeChatTitle" style="font-weight:700">Select a client chat</span>
           <div id="chatActions" class="topbar-actions hidden">
             <select id="statusSelect" class="status-select" onchange="changeChatStatus(this.value)">
               <option value="pending">⏳ Pending</option>
@@ -372,71 +164,46 @@
             <button type="button" class="btn-sm btn-danger" onclick="deleteEntireChat()">🗑 Chat</button>
           </div>
         </div>
-
         <div id="selectBar" class="select-bar hidden">
           <span id="selectedCount">0 selected</span>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex;gap:6px">
             <button type="button" class="btn-sm btn-danger" onclick="deleteSelectedMessages()">🗑 Delete Selected</button>
             <button type="button" class="btn-sm btn-ghost" onclick="toggleSelectMode()">Cancel</button>
           </div>
         </div>
-
         <div id="staffMessages" class="messages"></div>
         <div id="quickReplyDrawer" class="drawer hidden"></div>
         <div id="staffEmojiDrawer" class="drawer hidden"></div>
-
         <div class="composer">
           <button type="button" class="icon-btn" title="Quick Reply" onclick="toggleDrawer('quickReplyDrawer')">⚡</button>
           <button type="button" class="icon-btn" title="Emoji" onclick="toggleDrawer('staffEmojiDrawer')">😊</button>
-          <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('staffPhotoInput').click()">
-            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          </button>
-          <input id="staffPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event, 'staff')" />
-          <button type="button" id="staffMicBtn" class="icon-btn mic-btn" title="Voice Reply" onclick="toggleVoiceRecord('staff')">
-            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
-          </button>
+          <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('staffPhotoInput').click()"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          <input id="staffPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event,'staff')" />
+          <button type="button" id="staffMicBtn" class="icon-btn mic-btn" title="Voice Reply" onclick="toggleVoiceRecord('staff')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></button>
           <span id="staffRecTimer" class="rec-timer hidden"><span class="rec-dot"></span>0:00</span>
-          <input id="staffMsgInput" type="text" placeholder="Reply likhein..." onkeydown="if(event.key==='Enter') sendStaffMsg()" />
+          <input id="staffMsgInput" type="text" placeholder="Reply likhein..." onkeydown="if(event.key==='Enter')sendStaffMsg()" />
           <button type="button" class="send-btn" onclick="sendStaffMsg()">Reply</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN SETTINGS & MANAGE AGENTS MODAL -->
   <div id="settingsModal" class="modal-bg hidden">
     <div class="card">
-      <div class="header">
-        <h2>Admin Settings & Agents</h2>
-        <button type="button" class="btn-sm btn-ghost" onclick="closeSettings()">✕</button>
-      </div>
+      <div class="header"><h2>Admin Settings & Agents</h2><button type="button" class="btn-sm btn-ghost" onclick="closeSettings()">✕</button></div>
       <div class="form-body">
-        <div class="field">
-          <label>Quick Replies (1 per line)</label>
-          <textarea id="qrInput" rows="3"></textarea>
-        </div>
-        <div class="field">
-          <label>New Admin Password (saved to Firebase)</label>
-          <input id="newAdminPass" type="password" placeholder="Leave blank to keep current" />
-        </div>
+        <div class="field"><label>Quick Replies (1 per line)</label><textarea id="qrInput" rows="3"></textarea></div>
+        <div class="field"><label>New Admin Password (saved to Firebase)</label><input id="newAdminPass" type="password" placeholder="Leave blank to keep current" /></div>
         <button type="button" class="btn" onclick="saveSettings()">Save Settings</button>
-
-        <hr style="border:0; border-top:1px solid #334155; margin:16px 0;">
-
+        <hr style="border:0;border-top:1px solid #334155;margin:14px 0">
         <div class="field">
-          <label style="color:#38bdf8; font-weight:700;">👮 Create / Assign New Agent</label>
-          <input id="newAgentId" type="text" placeholder="Agent ID (e.g. rahul01)" style="margin-bottom:6px;" />
-          <input id="newAgentName" type="text" placeholder="Agent Name (e.g. Rahul Kumar)" style="margin-bottom:6px;" />
-          <input id="newAgentPassInput" type="password" placeholder="Set Agent Password" style="margin-bottom:6px;" />
-          <button type="button" class="btn-sm btn-ok" style="width:100%; padding:10px; font-size:13px;" onclick="createAgent()">+ Assign & Create Agent</button>
+          <label style="color:#38bdf8;font-weight:700">👮 Create / Assign New Agent</label>
+          <input id="newAgentId" type="text" placeholder="Agent ID (e.g. rahul01)" style="margin-bottom:6px" />
+          <input id="newAgentName" type="text" placeholder="Agent Name" style="margin-bottom:6px" />
+          <input id="newAgentPassInput" type="password" placeholder="Set Agent Password" style="margin-bottom:6px" />
+          <button type="button" class="btn-sm btn-ok" style="width:100%;padding:9px;font-size:13px" onclick="createAgent()">+ Assign & Create Agent</button>
         </div>
-
-        <div class="field">
-          <label>Assigned Agents List</label>
-          <div id="agentListBox" style="max-height:150px; overflow-y:auto; background:#0f172a; border:1px solid #334155; border-radius:10px; padding:8px; font-size:12px;">
-            Loading...
-          </div>
-        </div>
+        <div class="field"><label>Assigned Agents List</label><div id="agentListBox" style="max-height:140px;overflow-y:auto;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;font-size:12px">Loading...</div></div>
       </div>
     </div>
   </div>
@@ -444,228 +211,188 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    const LS = {
-      session: 'c247_session_v9',
-      quickReplies: 'c247_qr_v9'
-    };
+    const LS={session:'c247_session_v10',quickReplies:'c247_qr_v10'};
+    const DEFAULT_QR=["Hello sir! Welcome to Chat247support. Kaise madad kar sakta hoon?","Please thoda wait karein, hum check kar rahe hain.","Aapka kaam complete ho gaya hai ✅","Please screenshot share karein.","Dhanyawaad! Koi aur issue ho to batayein."];
+    const EMOJIS=["👍","❤️","😊","🙏","✅","⚠️","🔥","📞","⏳","🎉","😔","💯"];
+    const FIREBASE_CONFIG={apiKey:"AIzaSyD5YEVVGu20eGxapjQjieG0uPotq0IoB_M",authDomain:"chat247support.firebaseapp.com",databaseURL:"https://chat247support-default-rtdb.firebaseio.com",projectId:"chat247support",storageBucket:"chat247support.firebasestorage.app",messagingSenderId:"300711791750",appId:"1:300711791750:web:c849e27cc442ea51d75507",measurementId:"G-XBK5EXZHB8"};
+    let db=null;try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();}catch(e){console.error(e);}
+    let currentRole=null,currentSession=null,activeClientId=null,activeChatMeta={},allChatsCache={},currentFilter='all',selectMode=false,selectedKeys=new Set(),lastMsgCount=0,unsubList=null,unsubChat=null,unsubClient=null,unsubClientMeta=null,mediaRecorder=null,audioChunks=[],recordingSide=null,recTimerInterval=null,recSeconds=0;
 
-    const DEFAULT_QR = [
-      "Hello sir! Welcome to Chat247support. Kaise madad kar sakta hoon?",
-      "Please thoda wait karein, hum check kar rahe hain.",
-      "Aapka kaam complete ho gaya hai ✅",
-      "Please screenshot share karein.",
-      "Dhanyawaad! Koi aur issue ho to batayein."
-    ];
-    const EMOJIS = ["👍","❤️","😊","🙏","✅","⚠️","🔥","📞","⏳","🎉","😔","💯"];
+    function playPing(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.16);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16);}catch(e){}}
+    function getQR(){try{return JSON.parse(localStorage.getItem(LS.quickReplies))||DEFAULT_QR;}catch{return DEFAULT_QR;}}
+    function sanitizeId(s){return s.trim().replace(/[^a-zA-Z0-9_-]/g,'_');}
+    function switchTab(t){document.getElementById('tabClient').classList.toggle('active',t==='client');document.getElementById('tabStaff').classList.toggle('active',t==='staff');document.getElementById('clientForm').classList.toggle('hidden',t!=='client');document.getElementById('staffForm').classList.toggle('hidden',t!=='staff');}
+    function toggleDrawer(id){const t=document.getElementById(id),h=t.classList.contains('hidden');document.querySelectorAll('.drawer').forEach(d=>d.classList.add('hidden'));if(h)t.classList.remove('hidden');}
 
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyD5YEVVGu20eGxapjQjieG0uPotq0IoB_M",
-      authDomain: "chat247support.firebaseapp.com",
-      databaseURL: "https://chat247support-default-rtdb.firebaseio.com",
-      projectId: "chat247support",
-      storageBucket: "chat247support.firebasestorage.app",
-      messagingSenderId: "300711791750",
-      appId: "1:300711791750:web:c849e27cc442ea51d75507",
-      measurementId: "G-XBK5EXZHB8"
-    };
-
-    let db = null;
-    try {
-      firebase.initializeApp(FIREBASE_CONFIG);
-      db = firebase.database();
-    } catch (e) {
-      console.error('Firebase init error:', e);
-    }
-
-    let currentRole = null, currentSession = null, activeClientId = null, activeChatMeta = {};
-    let allChatsCache = {}, currentFilter = 'all';
-    let selectMode = false, selectedKeys = new Set();
-    let lastMsgCount = 0, unsubList = null, unsubChat = null, unsubClient = null, unsubClientMeta = null;
-    let mediaRecorder = null, audioChunks = [], recordingSide = null;
-    let recTimerInterval = null, recSeconds = 0;
-
-    function playPing() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime);
-        g.gain.setValueAtTime(0.05, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.16);
-      } catch (e) {}
-    }
-
-    function getQR() {
-      try { return JSON.parse(localStorage.getItem(LS.quickReplies)) || DEFAULT_QR; }
-      catch { return DEFAULT_QR; }
-    }
-
-    function buildDrawers() {
-      ['clientEmojiDrawer', 'staffEmojiDrawer'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.innerHTML = '';
-        EMOJIS.forEach(em => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'emoji-btn'; b.textContent = em;
-          b.onclick = () => {
-            const inp = document.getElementById(id.startsWith('client') ? 'clientMsgInput' : 'staffMsgInput');
-            inp.value += em; inp.focus();
-          };
-          el.appendChild(b);
-        });
+    function buildDrawers(){
+      ['clientEmojiDrawer','staffEmojiDrawer'].forEach(id=>{
+        const el=document.getElementById(id);if(!el)return;el.innerHTML='';
+        EMOJIS.forEach(em=>{const b=document.createElement('button');b.type='button';b.className='emoji-btn';b.textContent=em;b.onclick=()=>{const i=document.getElementById(id.startsWith('client')?'clientMsgInput':'staffMsgInput');i.value+=em;i.focus();};el.appendChild(b);});
       });
-
-      const qrEl = document.getElementById('quickReplyDrawer');
-      if (!qrEl) return;
-      qrEl.innerHTML = '';
-      getQR().forEach(text => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'qr-chip'; b.textContent = text;
-        b.onclick = () => {
-          document.getElementById('staffMsgInput').value = text;
-          qrEl.classList.add('hidden');
-          document.getElementById('staffMsgInput').focus();
-        };
-        qrEl.appendChild(b);
-      });
+      const qr=document.getElementById('quickReplyDrawer');if(!qr)return;qr.innerHTML='';
+      getQR().forEach(tx=>{const b=document.createElement('button');b.type='button';b.className='qr-chip';b.textContent=tx;b.onclick=()=>{document.getElementById('staffMsgInput').value=tx;qr.classList.add('hidden');document.getElementById('staffMsgInput').focus();};qr.appendChild(b);});
     }
 
-    function toggleDrawer(id) {
-      const target = document.getElementById(id);
-      const isHidden = target.classList.contains('hidden');
-      document.querySelectorAll('.drawer').forEach(d => d.classList.add('hidden'));
-      if (isHidden) target.classList.remove('hidden');
+    function loginClient(){
+      const rawId=document.getElementById('clientIdInput').value.trim(),name=document.getElementById('clientNameInput').value.trim()||rawId,err=document.getElementById('clientErr');
+      if(!rawId){err.textContent='Mobile Number ya User ID dalein.';err.classList.remove('hidden');return;}
+      const l=rawId.toLowerCase();if(l==='admin'||l==='agent'){err.textContent='Ye naam reserved hai.';err.classList.remove('hidden');return;}
+      err.classList.add('hidden');const cid=sanitizeId(rawId),s={role:'client',id:cid,rawId,name};
+      try{localStorage.setItem(LS.session,JSON.stringify(s));}catch(e){}
+      openClientChat(s);if(db)db.ref('chats/'+cid+'/meta').update({rawId,name,lastActive:Date.now()}).catch(()=>{});
     }
 
-    function switchTab(tab) {
-      document.getElementById('tabClient').classList.toggle('active', tab === 'client');
-      document.getElementById('tabStaff').classList.toggle('active', tab === 'staff');
-      document.getElementById('clientForm').classList.toggle('hidden', tab !== 'client');
-      document.getElementById('staffForm').classList.toggle('hidden', tab !== 'staff');
-    }
-
-    function sanitizeId(s) { return s.trim().replace(/[^a-zA-Z0-9_-]/g, '_'); }
-
-    // Safe instant Client Login
-    function loginClient() {
-      const rawId = document.getElementById('clientIdInput').value.trim();
-      const name = document.getElementById('clientNameInput').value.trim() || rawId;
-      const err = document.getElementById('clientErr');
-      if (!rawId) { err.textContent = 'Mobile Number ya User ID dalein.'; err.classList.remove('hidden'); return; }
-      const lowerId = rawId.toLowerCase();
-      if (lowerId === 'admin' || lowerId === 'agent') {
-        err.textContent = 'Ye naam reserved hai. Kripya apna mobile number dalein.';
-        err.classList.remove('hidden'); return;
-      }
-      err.classList.add('hidden');
-      const cid = sanitizeId(rawId);
-      const s = { role: 'client', id: cid, rawId, name };
-      try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
-      openClientChat(s);
-      if (db) {
-        db.ref('chats/' + cid + '/meta').update({ rawId, name, lastActive: Date.now() }).catch(e => console.error(e));
-      }
-    }
-
-    // Admin (Firebase config/adminPassword) & Assigned Agent Login
-    async function loginStaff() {
-      const u = document.getElementById('staffUserInput').value.trim().toLowerCase();
-      const p = document.getElementById('staffPassInput').value.trim();
-      const err = document.getElementById('staffErr');
-
-      if (!u || !p) {
-        err.textContent = 'ID aur Password dono dalein.';
-        err.classList.remove('hidden');
+    async function loginStaff(){
+      const u=document.getElementById('staffUserInput').value.trim().toLowerCase(),p=document.getElementById('staffPassInput').value.trim(),err=document.getElementById('staffErr');
+      if(!u||!p){err.textContent='ID aur Password dono dalein.';err.classList.remove('hidden');return;}
+      if(!db){err.textContent='Firebase connect nahi hua.';err.classList.remove('hidden');return;}
+      if(u==='admin'){
+        try{
+          const snap=await db.ref('config/adminPassword').once('value'),sp=snap.val()||'admin1234';
+          if(p===String(sp)){err.classList.add('hidden');const s={role:'admin',agentId:'admin',agentName:'Admin'};try{localStorage.setItem(LS.session,JSON.stringify(s));}catch(e){}openStaffChat(s);}
+          else{err.textContent='Admin ka galat password.';err.classList.remove('hidden');}
+        }catch(e){err.textContent='Database error: Firebase Rules check karein.';err.classList.remove('hidden');}
         return;
       }
-
-      if (!db) {
-        err.textContent = 'Firebase database connect nahi hua.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      if (u === 'admin') {
-        try {
-          const snap = await db.ref('config/adminPassword').once('value');
-          const savedPass = snap.val() || 'admin1234';
-          if (p === String(savedPass)) {
-            err.classList.add('hidden');
-            const s = { role: 'admin', agentId: 'admin', agentName: 'Admin' };
-            try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
-            openStaffChat(s);
-          } else {
-            err.textContent = 'Admin ka galat password.';
-            err.classList.remove('hidden');
-          }
-        } catch (e) {
-          err.textContent = 'Database error: Firebase Rules check karein.';
-          err.classList.remove('hidden');
-        }
-        return;
-      }
-
-      try {
-        const snap = await db.ref('agents/' + sanitizeId(u)).once('value');
-        const ag = snap.val();
-        if (!ag) {
-          err.textContent = 'Access Denied: Ye Agent ID Admin ne assign nahi kiya hai.';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (ag.active === false) {
-          err.textContent = 'Aapka Agent ID Admin ne disable kar diya hai.';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (ag.password !== p) {
-          err.textContent = 'Galat Password.';
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-        const s = { role: 'agent', agentId: u, agentName: ag.name || u };
-        try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
-        openStaffChat(s);
-      } catch (e) {
-        err.textContent = 'Database error: Firebase Rules check karein.';
-        err.classList.remove('hidden');
-      }
+      try{
+        const snap=await db.ref('agents/'+sanitizeId(u)).once('value'),ag=snap.val();
+        if(!ag){err.textContent='Access Denied: Ye Agent ID assign nahi hai.';err.classList.remove('hidden');return;}
+        if(ag.active===false){err.textContent='Ye Agent ID disable hai.';err.classList.remove('hidden');return;}
+        if(ag.password!==p){err.textContent='Galat Password.';err.classList.remove('hidden');return;}
+        err.classList.add('hidden');const s={role:'agent',agentId:u,agentName:ag.name||u};
+        try{localStorage.setItem(LS.session,JSON.stringify(s));}catch(e){}openStaffChat(s);
+      }catch(e){err.textContent='Database error: Firebase Rules check karein.';err.classList.remove('hidden');}
     }
 
-    function openClientChat(s) {
-      currentRole = 'client'; currentSession = s;
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('staffChatView').classList.add('hidden');
-      document.getElementById('clientChatView').classList.remove('hidden');
-      document.getElementById('clientHeaderSub').textContent = 'ID: ' + s.rawId + ' • Live Online';
+    function openClientChat(s){
+      currentRole='client';currentSession=s;
+      document.getElementById('loginView').classList.add('hidden');document.getElementById('staffChatView').classList.add('hidden');document.getElementById('clientChatView').classList.remove('hidden');
+      document.getElementById('clientHeaderSub').textContent='ID: '+s.rawId+' • Live Online';
+      if(!db)return;
+      if(unsubClientMeta)unsubClientMeta.off();unsubClientMeta=db.ref('chats/'+s.id+'/meta');
+      unsubClientMeta.on('value',snap=>{const m=snap.val()||{},blk=!!m.blocked;document.getElementById('clientBlockedBanner').classList.toggle('hidden',!blk);document.getElementById('clientComposer').classList.toggle('hidden',blk);});
+      if(unsubClient)unsubClient.off();unsubClient=db.ref('chats/'+s.id+'/messages');
+      unsubClient.on('value',snap=>{const msgs=snap.val()||{};renderMessages('clientMessages',msgs,'client',s.id,true);Object.entries(msgs).forEach(([k,m])=>{if(m.sender!=='client'&&!m.seen)db.ref('chats/'+s.id+'/messages/'+k).update({seen:true});});});
+    }
 
-      if (!db) return;
-      if (unsubClientMeta) unsubClientMeta.off();
-      unsubClientMeta = db.ref('chats/' + s.id + '/meta');
-      unsubClientMeta.on('value', snap => {
-        const m = snap.val() || {};
-        const blocked = !!m.blocked;
-        document.getElementById('clientBlockedBanner').classList.toggle('hidden', !blocked);
-        document.getElementById('clientComposer').classList.toggle('hidden', blocked);
-      });
+    function openStaffChat(s){
+      currentRole=s.role;currentSession=s;
+      document.getElementById('loginView').classList.add('hidden');document.getElementById('clientChatView').classList.add('hidden');document.getElementById('staffChatView').classList.remove('hidden');
+      document.getElementById('staffPanelTitle').textContent=(currentRole==='admin'?'Admin':'Agent: '+(s.agentName||''))+' — Chat247support';
+      document.getElementById('settingsBtn').classList.toggle('hidden',currentRole!=='admin');
+      if(!db)return;if(unsubList)unsubList.off();unsubList=db.ref('chats');
+      unsubList.on('value',snap=>{allChatsCache=snap.val()||{};renderClientList();});
+    }
 
-      if (unsubClient) unsubClient.off();
-      unsubClient = db.ref('chats/' + s.id + '/messages');
-      unsubClient.on('value', snap => {
-        const msgs = snap.val() || {};
-        renderMessages('clientMessages', msgs, 'client', s.id, true);
-        Object.entries(msgs).forEach(([k, m]) => {
-          if (m.sender !== 'client' && !m.seen) db.ref('chats/' + s.id + '/messages/' + k).update({ seen: true });
-        });
+    function setFilter(f,btn){currentFilter=f;document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');renderClientList();}
+    function renderClientList(){
+      const el=document.getElementById('clientList');el.innerHTML='';
+      const ids=Object.keys(allChatsCache).filter(cid=>{const m=allChatsCache[cid]?.meta||{};if(currentRole!=='admin'&&m.deletedByAgent)return false;const st=m.status||(m.completed?'completed':'pending');if(currentFilter==='blocked')return!!m.blocked;if(currentFilter!=='all')return st===currentFilter&&!m.blocked;return true;}).sort((a,b)=>(allChatsCache[b].meta?.lastActive||0)-(allChatsCache[a].meta?.lastActive||0));
+      if(!ids.length){el.innerHTML='<div style="padding:12px;font-size:12px;color:#94a3b8">No chats found</div>';return;}
+      ids.forEach(cid=>{
+        const m=allChatsCache[cid].meta||{},st=m.status||(m.completed?'completed':'pending'),un=cid===activeClientId?0:(m.unreadForStaff||0);
+        if(cid===activeClientId){activeChatMeta=m;syncTopBarUI();}
+        const d=document.createElement('div');d.className='client-item'+(cid===activeClientId?' active':'')+(m.blocked?' st-blocked':' st-'+st);
+        const bh=m.deletedByAgent?'<span class="badge b-del">Deleted</span>':(m.blocked?'<span class="badge b-blocked">Blocked</span>':`<span class="badge b-${st}">${st}</span>`);
+        d.innerHTML=`<div class="client-row"><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.name||cid}</strong>${un>0?`<span class="unread-badge">${un}</span>`:''}</div><div style="margin-top:2px">${bh}</div><div class="client-preview">${m.lastMsg||m.rawId||cid}</div>`;
+        d.onclick=()=>selectClientChat(cid,m);el.appendChild(d);
       });
     }
 
-    function sendClientMsg() {
-      const inp = document.getElementById('clientMsgInput');
-      const text = inp.value.trim(); if (!text) return;
-      inp.value = '';
-      pushMessage(currentSession.id, { sender: 'client', text, ts: Date
+    function syncTopBarUI(){document.getElementById('statusSelect').value=activeChatMeta.status||(activeChatMeta.completed?'completed':'pending');document.getElementById('blockBtn').textContent=activeChatMeta.blocked?'✅ Unblock':'🚫 Block';}
+    function selectClientChat(cid,meta){
+      activeClientId=cid;activeChatMeta=meta||{};lastMsgCount=0;selectMode=false;selectedKeys.clear();
+      document.getElementById('selectBar').classList.add('hidden');document.getElementById('activeChatTitle').textContent=meta.name||cid;document.getElementById('chatActions').classList.remove('hidden');syncTopBarUI();
+      db.ref('chats/'+cid+'/meta').update({unreadForStaff:0});
+      if(unsubChat)unsubChat.off();unsubChat=db.ref('chats/'+cid+'/messages');
+      unsubChat.on('value',snap=>{const msgs=snap.val()||{};renderMessages('staffMessages',msgs,currentRole,cid,true);Object.entries(msgs).forEach(([k,m])=>{if(m.sender==='client'&&!m.seen)db.ref('chats/'+cid+'/messages/'+k).update({seen:true});});});
+    }
+
+    function pushMessage(cid,obj,preview,fromClient){
+      if(!db)return;db.ref('chats/'+cid+'/messages').push(obj);
+      if(fromClient)db.ref('chats/'+cid+'/meta').transaction(m=>{m=m||{rawId:currentSession.rawId,name:currentSession.name};m.lastActive=Date.now();m.lastMsg=preview;m.deletedByAgent=false;if(!m.status||m.status==='completed')m.status='pending';m.completed=false;m.unreadForStaff=(m.unreadForStaff||0)+1;return m;});
+      else db.ref('chats/'+cid+'/meta').update({lastActive:Date.now(),lastMsg:preview});
+    }
+
+    function sendClientMsg(){const i=document.getElementById('clientMsgInput'),t=i.value.trim();if(!t)return;i.value='';pushMessage(currentSession.id,{sender:'client',text:t,ts:Date.now(),seen:false},t,true);}
+    function sendStaffMsg(){if(!activeClientId){alert('Pehle client chat select karein.');return;}const i=document.getElementById('staffMsgInput'),t=i.value.trim();if(!t)return;i.value='';const sn=currentRole==='admin'?'Admin':(currentSession.agentName||'Agent');pushMessage(activeClientId,{sender:currentRole,senderName:sn,text:t,ts:Date.now(),seen:false},t,false);}
+    function changeChatStatus(v){if(activeClientId)db.ref('chats/'+activeClientId+'/meta').update({status:v,completed:v==='completed'});}
+    function toggleBlockClient(){if(!activeClientId)return;const n=!activeChatMeta.blocked;if(!confirm(n?'Is client ko BLOCK karna hai?':'Is client ko UNBLOCK karna hai?'))return;db.ref('chats/'+activeClientId+'/meta').update({blocked:n});}
+
+    function sendPhoto(ev,side){
+      const f=ev.target.files[0];if(!f)return;ev.target.value='';
+      if(side==='staff'&&!activeClientId){alert('Pehle client chat select karein.');return;}
+      const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,720/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const cid=side==='client'?currentSession.id:activeClientId,sn=side==='client'?currentSession.name:(currentRole==='admin'?'Admin':(currentSession.agentName||'Agent'));pushMessage(cid,{sender:side==='client'?'client':currentRole,senderName:sn,image:c.toDataURL('image/jpeg',.72),text:'📷 Photo',ts:Date.now(),seen:false},'📷 Photo',side==='client');};img.src=e.target.result;};r.readAsDataURL(f);
+    }
+
+    async function toggleVoiceRecord(side){
+      const btn=document.getElementById(side==='client'?'clientMicBtn':'staffMicBtn'),te=document.getElementById(side==='client'?'clientRecTimer':'staffRecTimer');
+      if(side==='staff'&&!activeClientId){alert('Pehle client chat select karein.');return;}
+      if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();btn.classList.remove('recording');clearInterval(recTimerInterval);te.classList.add('hidden');return;}
+      try{
+        const st=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(st);audioChunks=[];recordingSide=side;recSeconds=0;te.innerHTML='<span class="rec-dot"></span>0:00';te.classList.remove('hidden');
+        recTimerInterval=setInterval(()=>{recSeconds++;te.innerHTML=`<span class="rec-dot"></span>${Math.floor(recSeconds/60)}:${String(recSeconds%60).padStart(2,'0')}`;},1000);
+        mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data);};
+        mediaRecorder.onstop=()=>{st.getTracks().forEach(t=>t.stop());const r=new FileReader();r.onloadend=()=>{const cid=recordingSide==='client'?currentSession.id:activeClientId,sn=recordingSide==='client'?currentSession.name:(currentRole==='admin'?'Admin':(currentSession.agentName||'Agent'));pushMessage(cid,{sender:recordingSide==='client'?'client':currentRole,senderName:sn,audio:r.result,text:'🎙 Voice',ts:Date.now(),seen:false},'🎙 Voice',recordingSide==='client');};r.readAsDataURL(new Blob(audioChunks,{type:'audio/webm'}));};
+        mediaRecorder.start();btn.classList.add('recording');
+      }catch{clearInterval(recTimerInterval);te.classList.add('hidden');alert('Microphone permission allow karein.');}
+    }
+
+    function toggleSelectMode(){
+      if(!activeClientId){alert('Pehle koi client chat select karein.');return;}
+      selectMode=!selectMode;selectedKeys.clear();
+      document.getElementById('selectBar').classList.toggle('hidden',!selectMode);
+      document.getElementById('selectedCount').textContent='0 selected';
+      if(db)db.ref('chats/'+activeClientId+'/messages').once('value',snap=>renderMessages('staffMessages',snap.val()||{},currentRole,activeClientId,false));
+    }
+
+    function deleteSelectedMessages(){
+      if(!activeClientId||!selectedKeys.size)return;if(!confirm(selectedKeys.size+' messages delete karne hain?'))return;
+      selectedKeys.forEach(k=>{if(currentRole==='admin')db.ref('chats/'+activeClientId+'/messages/'+k).remove();else db.ref('chats/'+activeClientId+'/messages/'+k).update({deletedByAgent:true,deletedAt:Date.now()});});
+      toggleSelectMode();
+    }
+
+    function deleteMessage(cid,key){if(!confirm('Message delete karein?'))return;if(currentRole==='admin')db.ref('chats/'+cid+'/messages/'+key).remove();else db.ref('chats/'+cid+'/messages/'+key).update({deletedByAgent:true,deletedAt:Date.now()});}
+    function deleteEntireChat(){
+      if(!activeClientId)return;if(!confirm(currentRole==='admin'?'Puri chat permanently delete karni hai?':'Chat delete karni hai? (Admin dekh sakta hai)'))return;
+      if(currentRole==='admin')db.ref('chats/'+activeClientId).remove();else db.ref('chats/'+activeClientId+'/meta').update({deletedByAgent:true,deletedAt:Date.now()});
+      activeClientId=null;document.getElementById('activeChatTitle').textContent='Select a client chat';document.getElementById('chatActions').classList.add('hidden');document.getElementById('staffMessages').innerHTML='';
+    }
+
+    function renderMessages(cidBox,obj,role,cid,sound){
+      const box=document.getElementById(cidBox),list=Object.entries(obj).filter(([_,m])=>role==='admin'||!m.deletedByAgent).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
+      if(sound&&list.length>lastMsgCount&&lastMsgCount>0){const n=list[list.length-1][1];if((role==='client'&&n.sender!=='client')||(role!=='client'&&n.sender==='client'))playPing();}
+      lastMsgCount=list.length;box.innerHTML='';
+      list.forEach(([k,m])=>{
+        const isC=m.sender==='client',div=document.createElement('div');
+        div.className='msg '+(isC?'client':'staff')+(m.deletedByAgent&&role==='admin'?' deleted-admin-view':'')+(selectedKeys.has(k)?' selected-msg':'');
+        if(role!=='client'&&selectMode){const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=selectedKeys.has(k);ch.onchange=()=>{if(ch.checked)selectedKeys.add(k);else selectedKeys.delete(k);div.classList.toggle('selected-msg',ch.checked);document.getElementById('selectedCount').textContent=selectedKeys.size+' selected';};div.appendChild(ch);}
+        if(m.image){const i=document.createElement('img');i.src=m.image;i.className='chat-photo';i.onclick=()=>window.open(m.image,'_blank');div.appendChild(i);}
+        else if(m.audio){const a=document.createElement('audio');a.controls=true;a.src=m.audio;div.appendChild(a);}
+        else{const t=document.createElement('span');t.textContent=m.text;div.appendChild(t);}
+        const meta=document.createElement('div');meta.className='meta';const left=document.createElement('span');
+        const tm=m.ts?new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'';
+        left.textContent=(m.senderName||(m.sender==='admin'?'Admin':m.sender==='agent'?'Agent':'Client'))+(tm?' • '+tm:'');
+        if((role==='client'&&isC)||(role!=='client'&&m.sender===role)){const tk=document.createElement('span');tk.className='tick'+(m.seen?' seen':'');tk.textContent=m.seen?'✓✓':'✓';left.appendChild(tk);}
+        if(m.deletedByAgent&&role==='admin'){const bd=document.createElement('span');bd.className='badge b-del';bd.textContent='Deleted by Agent';left.appendChild(bd);}
+        meta.appendChild(left);
+        if(role!=='client'){const dbn=document.createElement('button');dbn.type='button';dbn.className='del-btn';dbn.textContent='🗑';dbn.onclick=()=>deleteMessage(cid,k);meta.appendChild(dbn);}
+        div.appendChild(meta);box.appendChild(div);
+      });
+      box.scrollTop=box.scrollHeight;
+    }
+
+    function openSettings(){document.getElementById('qrInput').value=getQR().join('\n');document.getElementById('settingsModal').classList.remove('hidden');loadAgentsList();}
+    function closeSettings(){document.getElementById('settingsModal').classList.add('hidden');}
+    function saveSettings(){const qrs=document.getElementById('qrInput').value.split('\n').map(x=>x.trim()).filter(Boolean);if(qrs.length)localStorage.setItem(LS.quickReplies,JSON.stringify(qrs));const ap=document.getElementById('newAdminPass').value.trim();if(ap&&db)db.ref('config/adminPassword').set(ap);buildDrawers();closeSettings();}
+    function createAgent(){const r=document.getElementById('newAgentId').value.trim().toLowerCase(),n=document.getElementById('newAgentName').value.trim()||r,p=document.getElementById('newAgentPassInput').value.trim();if(!r||!p){alert('Agent ID aur Password dono dalein.');return;}if(r==='admin'){alert('"admin" reserved hai.');return;}db.ref('agents/'+sanitizeId(r)).set({id:r,name:n,password:p,active:true,createdAt:Date.now()}).then(()=>{document.getElementById('newAgentId').value='';document.getElementById('newAgentName').value='';document.getElementById('newAgentPassInput').value='';loadAgentsList();});}
+    function toggleAgentStatus(id,cur){db.ref('agents/'+id).update({active:!cur}).then(loadAgentsList);}
+    function deleteAgent(id){if(!confirm('Agent delete karna hai?'))return;db.ref('agents/'+id).remove().then(loadAgentsList);}
+    function loadAgentsList(){const box=document.getElementById('agentListBox');if(!box||!db)return;db.ref('agents').once('value',snap=>{const d=snap.val()||{},ks=Object.keys(d);if(!ks.length){box.innerHTML='<div style="color:#94a3b8">Abhi koi agent assign nahi hai.</div>';return;}box.innerHTML='';ks.forEach(k=>{const a=d[k],row=document.createElement('div');row.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1e293b;gap:6px';row.innerHTML=`<div><strong>${a.name}</strong> <span style="color:#38bdf8">(${a.id})</span> <span class="badge ${a.active!==false?'b-completed':'b-blocked'}">${a.active!==false?'Active':'Disabled'}</span></div><div style="display:flex;gap:4px"><button type="button" class="btn-sm ${a.active!==false?'btn-warn':'btn-ok'}" onclick="toggleAgentStatus('${k}',${a.active!==false})">${a.active!==false?'Disable':'Enable'}</button><button type="button" class="btn-sm btn-danger" onclick="deleteAgent('${k}')">🗑</button></div>`;box.appendChild(row);});});}
+    function logout(){try{localStorage.removeItem(LS.session);}catch(e){}location.reload();}
+
+    buildDrawers();
+    try{const sv=localStorage.getItem(LS.session);if(sv){const s=JSON.parse(sv);if(s.role==='client')openClientChat(s);else if(s.role==='admin'||s.role==='agent')openStaffChat(s);}}catch(e){}
+  </script>
+</body>
+</html>
