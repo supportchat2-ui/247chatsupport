@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#077f5b" />
+  <title>Customer Support</title>
+  <style>
+    /* =====================================================================
+       PURE STANDALONE CSS (Zero blocking CDNs - Instant Load, Anti-Blank)
+       WhatsApp-inspired Emerald Green (#077f5b / #056649) & Clean White UI
+       ===================================================================== */
+    :root {
+      --primary: #077f5b;
+      --primary-dark: #056649;
+      --primary-light: #e6f4ef;
+      --primary-soft: #d2ece3;
+      --accent: #10b981;
+      --bg: #f0f4f2;
+      --chat-bg: #e5ddd5;
+      --surface: #ffffff;
+      --border: #dde5e1;
+      --text: #111827;
+      --text-muted: #5b6b64;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bubble-out: #d9fdd3;
+      --bubble-in: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 6px 20px rgba(7, 127, 91, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Full dynamic viewport height for mobile keyboards & safe areas */
+    .app-shell {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (min-width: 900px) {
+      .app-shell {
+        max-width: 480px;
+        min-height: calc(100dvh - 24px);
+        margin: 12px auto;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .app-shell.wide-mode {
+        max-width: 980px;
+      }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Views */
+    .view {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      background: var(--bg);
+    }
+
+    @media (min-width: 900px) {
+      .view {
+        min-height: calc(100dvh - 24px);
+      }
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .icon-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.28); }
+    .icon-btn.danger-tint { background: rgba(220, 38, 38, 0.85); }
+
+    /* Live Status Badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fde047;
+      display: inline-block;
+    }
+    .status-dot.live { background: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.35); }
+    .status-dot.local { background: #93c5fd; }
+
+    /* Inputs & Buttons (16px font prevents iOS/Android auto-zoom) */
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 44px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(7, 127, 91, 0.14);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); }
+    .btn-warning-soft { background: var(--warning-bg); color: #92400e; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Login View */
+    .login-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 26%, var(--bg) 26%, var(--bg) 100%);
+    }
+
+    .brand-hero {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .brand-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .brand-hero h1 { margin: 0; font-size: 22px; font-weight: 800; }
+    .brand-hero p { margin: 4px 0 0; font-size: 13px; opacity: 0.92; }
+
+    .client-cta-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--primary-soft);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .client-cta-card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--primary-dark);
+    }
+    .client-cta-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .staff-login-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .field-group { margin-bottom: 12px; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 14px 0;
+    }
+    .divider-text::before, .divider-text::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Search & Queue Tabs */
+    .search-bar {
+      background: #fff;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-bar input {
+      background: var(--bg);
+      border-color: transparent;
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-row::-webkit-scrollbar { display: none; }
+
+    .tab-chip {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tab-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-count {
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 11px;
+    }
+    .tab-chip.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Ticket List */
+    .ticket-list {
+      flex: 1;
+      overflow-y: auto;
+      background: #fff;
+    }
+    .ticket-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #eef2f0;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .ticket-item:active, .ticket-item:hover {
+      background: #f4f9f7;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .avatar.blocked { background: var(--danger-bg); color: var(--danger); }
+    .avatar.completed { background: #e5e7eb; color: #374151; }
+
+    .ticket-body { flex: 1; min-width: 0; }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .ticket-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ticket-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .ticket-preview {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .ticket-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badges-wrap { display: flex; gap: 4px; flex-wrap: wrap; }
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .mini-badge.pending { background: var(--warning-bg); color: #92400e; }
+    .mini-badge.completed { background: #e5e7eb; color: #374151; }
+    .mini-badge.blocked { background: var(--danger-bg); color: var(--danger); }
+    .unread-badge {
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* Chat Area */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 16px;
+      background: var(--chat-bg);
+      background-image: radial-gradient(rgba(7, 127, 91, 0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-row {
+      display: flex;
+      width: 100%;
+    }
+    .msg-row.out { justify-content: flex-end; }
+    .msg-row.in { justify-content: flex-start; }
+    .msg-row.sys { justify-content: center; }
+
+    .bubble {
+      max-width: 84%;
+      padding: 8px 11px;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.4;
+      position: relative;
+    }
+    .msg-row.out .bubble {
+      background: var(--bubble-out);
+      border-top-right-radius: 4px;
+    }
+    .msg-row.in .bubble {
+      background: var(--bubble-in);
+      border-top-left-radius: 4px;
+    }
+    .msg-row.sys .bubble {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-align: center;
+      max-width: 92%;
+    }
+
+    .bubble-sender {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .bubble-photo {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 8px;
+      display: block;
+      margin: 4px 0;
+      cursor: pointer;
+    }
+    .bubble-audio {
+      width: 220px;
+      max-width: 100%;
+      height: 38px;
+      margin: 4px 0;
+    }
+    .bubble-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+    .broadcast-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: rgba(7, 127, 91, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-right: 4px;
+    }
+
+    /* Quick Replies Bar */
+    .quick-bar {
+      display: flex;
+      gap: 6px;
+      padding: 7px 10px;
+      background: #f6f9f7;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      flex: 0 0 auto;
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-chip:active { background: var(--primary-light); }
+
+    /* Chat Composer */
+    .composer {
+      background: #f0f2f5;
+      padding: 8px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .composer-input {
+      flex: 1;
+      border-radius: 22px;
+      padding: 10px 14px;
+      min-height: 44px;
+      max-height: 110px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+    }
+    .composer-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .composer-btn.send {
+      background: var(--primary);
+      color: #fff;
+    }
+    .composer-btn.recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Admin Sections */
+    .admin-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f0;
+    }
+    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--primary-light);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+    /* Blocked Banner */
+    .blocked-banner {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      border-top: 1px solid #fecaca;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px max(20px, env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.2);
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 18px; }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+
+    /* Toast Notification */
+    .toast-wrap {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #111827;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      margin-bottom: 8px;
+      animation: fadeSlide 0.2s ease;
+    }
+    .toast.success { background: var(--primary-dark); }
+    .toast.error { background: var(--danger); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state .emoji { font-size: 36px; margin-bottom: 8px; }
+    .empty-state p { margin: 0; font-size: 14px; }
+
+    .mono-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px !important;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ============================================================
+         1. UNIFIED LOGIN VIEW (Client CTA + Staff Login)
+         ============================================================ -->
+    <section id="loginView" class="view">
+      <div class="login-container">
+        <div class="brand-hero">
+          <div class="brand-icon">💬</div>
+          <h1>Customer Support</h1>
+          <p>Fast, friendly &amp; real-time assistance</p>
+        </div>
+
+        <!-- Client Facing Entry (Strict Branding: Customer Support only) -->
+        <div class="client-cta-card">
+          <h2>Need Help? Chat With Support</h2>
+          <p>Start a live chat with our Customer Support team. Send messages, photos, or voice notes instantly.</p>
+          <button type="button" id="btnClientStart" class="btn btn-primary btn-block" style="min-height: 50px; font-size: 16px;">
+            💬 Chat With Support
+          </button>
+        </div>
+
+        <div class="divider-text">Team Login</div>
+
+        <!-- Agent / Admin Login -->
+        <div class="staff-login-card">
+          <form id="staffLoginForm" autocomplete="off">
+            <div class="field-group">
+              <label class="field-label" for="loginUserId">User ID</label>
+              <input id="loginUserId" type="text" placeholder="Enter ID (e.g., admin, agent1)" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="loginPassword">Password</label>
+              <input id="loginPassword" type="password" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-soft btn-block">Sign In</button>
+          </form>
+          <div style="margin-top: 12px; text-align: center;">
+            <span id="loginStatusBadge" class="status-badge" style="background: var(--primary-light); color: var(--primary-dark);">
+              <span class="status-dot local"></span> Local Mode (Tabs Sync)
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. CLIENT CHAT VIEW (Strict Branding: "Customer Support" ONLY)
+         ============================================================ -->
+    <section id="clientView" class="view hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="clientBackBtn" class="icon-btn" title="Back">←</button>
+          <div class="header-title-wrap">
+            <h1 class="header-title">Customer Support</h1>
+            <div class="header-subtitle">
+              <span id="clientHeaderDot" class="status-dot local"></span>
+              <span id="clientStatusText">Online • Ready to help</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="clientProfileBtn" class="icon-btn" title="My Info">👤</button>
+        </div>
+      </header>
+
+      <div id="clientMessages" class="chat-scroll"></div>
+
+      <div id="clientBlockedBanner" class="blocked-banner hidden">
+        Messaging is currently disabled for this account.
+      </div>
+
+      <form id="clientComposer" class="composer">
+        <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" />
+        <button type="button" id="clientPhotoBtn" class="composer-btn" title="Send Photo">📷</button>
+        <button type="button" id="clientMicBtn" class="composer-btn" title="Voice Note">🎤</button>
+        <textarea id="clientMsgInput" class="composer-input" rows="1" placeholder="Type a message..."></textarea>
+        <button type="submit" id="clientSendBtn" class="composer-btn send" title="Send">➤</button>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         3. AGENT / ADMIN DASHBOARD (Queues + Broadcast + Admin Panel)
+         ============================================================ -->
+    <section id="dashboardView" class="view hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="header-title-wrap">
+            <h1 class="header-title" id="dashHeaderTitle">Support Dashboard</h1>
+            <div class="header-subtitle">
+              <span id="dashSyncBadge" class="status-badge">
+                <span class="status-dot local"></span> Local Mode
+              </span>
+              <span id="dashUserLabel"></span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="openBroadcastBtn" class="icon-btn" title="Bulk Broadcast">📢</button>
+          <button type="button" id="openAdminBtn" class="icon-btn hidden" title="Admin Panel">⚙️</button>
+          <button type="button" id="logoutBtn" class="icon-btn" title="Sign Out">🚪</button>
+        </div>
+      </header>
+
+      <div class="search-bar">
+        <input id="ticketSearchInput" type="search" placeholder="Search clients by name, ID, or message..." />
+      </div>
+
+      <div id="queueTabs" class="tabs-row">
+        <button type="button" class="tab-chip active" data-queue="all">All <span class="tab-count" id="cntAll">0</span></button>
+        <button type="button" class="tab-chip" data-queue="mine">Mine <span class="tab-count" id="cntMine">0</span></button>
+        <button type="button" class="tab-chip" data-queue="pending">Pending <span class="tab-count" id="cntPending">0</span></button>
+        <button type="button" class="tab-chip" data-queue="completed">Completed <span class="tab-count" id="cntCompleted">0</span></button>
+        <button type="button" class="tab-chip" data-queue="blocked">Blocked <span class="tab-count" id="cntBlocked">0</span></button>
+      </div>
+
+      <div id="ticketList" class="ticket-list"></div>
+    </section>
+
+    <!-- ============================================================
+         4. AGENT CHAT THREAD VIEW
+         ============================================================ -->
+    <section id="agentChatView" class="view hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="agentChatBackBtn" class="icon-btn" title="Back">←</button>
+          <div class="header-title-wrap">
+            <h1 class="header-title" id="chatClientName">Client</h1>
+            <div class="header-subtitle" id="chatClientSub">Pending</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="callLogBtn" class="icon-btn" title="Log Call">📞</button>
+          <button type="button" id="toggleCompleteBtn" class="icon-btn" title="Complete / Reopen">✓</button>
+          <button type="button" id="toggleBlockBtn" class="icon-btn" title="Block / Unblock">🚫</button>
+        </div>
+      </header>
+
+      <div id="agentMessages" class="chat-scroll"></div>
+
+      <div id="quickReplyBar" class="quick-bar"></div>
+
+      <form id="agentComposer" class="composer">
+        <input id="agentPhotoInput" type="file" accept="image/*" class="hidden" />
+        <button type="button" id="agentPhotoBtn" class="composer-btn" title="Send Photo">📷</button>
+        <button type="button" id="agentMicBtn" class="composer-btn" title="Voice Note">🎤</button>
+        <textarea id="agentMsgInput" class="composer-input" rows="1" placeholder="Reply as Customer Support..."></textarea>
+        <button type="submit" id="agentSendBtn" class="composer-btn send" title="Send">➤</button>
+      </form>
+    </section>
+
+    <!-- ============================================================
+         5. ADMIN PANEL VIEW
+         ============================================================ -->
+    <section id="adminView" class="view hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="adminBackBtn" class="icon-btn" title="Back">←</button>
+          <div class="header-title-wrap">
+            <h1 class="header-title">Admin Panel</h1>
+            <div class="header-subtitle">Security, Agents, Broadcasts &amp; Firebase</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="adminSyncBadge" class="status-badge">
+            <span class="status-dot local"></span> Local
+          </span>
+        </div>
+      </header>
+
+      <div class="admin-body">
+        <!-- Quick Overview Stats -->
+        <div class="card">
+          <h2 class="section-title">Live Overview</h2>
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total Clients</div></div>
+            <div class="stat-box"><div class="stat-num" id="statPending">0</div><div class="stat-lbl">Pending</div></div>
+            <div class="stat-box"><div class="stat-num" id="statAgents">0</div><div class="stat-lbl">Agents</div></div>
+            <div class="stat-box"><div class="stat-num" id="statBroadcasts">0</div><div class="stat-lbl">Broadcasts</div></div>
+          </div>
+        </div>
+
+        <!-- Bulk Message / Broadcast Card -->
+        <div class="card">
+          <h2 class="section-title">📢 Bulk Message (All Clients)</h2>
+          <p style="margin: 0 0 10px; font-size: 13px; color: var(--text-muted);">
+            Send one message or photo to all active clients at the exact same timestamp. Blocked clients are skipped automatically.
+          </p>
+          <button type="button" id="adminOpenBroadcastBtn" class="btn btn-primary btn-block">Open Broadcast Tool</button>
+        </div>
+
+        <!-- Firebase Real-Time Setup -->
+        <div class="card">
+          <h2 class="section-title">
+            🔥 Firebase Real-Time Setup
+            <span id="fbStatePill" class="mini-badge">Local Mode</span>
+          </h2>
+          <p style="margin: 0 0 8px; font-size: 13px; color: var(--text-muted);">
+            Paste your <strong>firebaseConfig</strong> JSON object below to sync messages, clients, agents, broadcasts &amp; blocklists across different phones in real time. Leave empty to use Local Mode (multi-tab sync).
+          </p>
+          <div class="field-group">
+            <textarea id="firebaseConfigInput" class="mono-box" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="saveFirebaseBtn" class="btn btn-primary btn-sm" style="flex: 1;">Save &amp; Connect</button>
+            <button type="button" id="resetFirebaseBtn" class="btn btn-danger-soft btn-sm">Reset to Local Mode</button>
+          </div>
+        </div>
+
+        <!-- Admin Account Security -->
+        <div class="card">
+          <h2 class="section-title">🔐 Admin Account Security</h2>
+          <form id="adminPassForm">
+            <div class="field-group">
+              <label class="field-label" for="newAdminPass">New Admin Password</label>
+              <input id="newAdminPass" type="password" placeholder="Enter strong password" required />
+            </div>
+            <button type="submit" class="btn btn-soft btn-block btn-sm">Update Admin Password</button>
+          </form>
+        </div>
+
+        <!-- Manage Agents -->
+        <div class="card">
+          <h2 class="section-title">👥 Manage Agents</h2>
+          <form id="addAgentForm" style="margin-bottom: 12px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+              <input id="agentIdInput" type="text" placeholder="Agent ID (e.g. agent3)" required />
+              <input id="agentNameInput" type="text" placeholder="Name (e.g. Suresh)" required />
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input id="agentPassInput" type="text" placeholder="Password" required />
+              <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink: 0;">Save</button>
+            </div>
+          </form>
+          <div id="agentsList"></div>
+        </div>
+
+        <!-- Manage Quick Replies -->
+        <div class="card">
+          <h2 class="section-title">⚡ Quick-Reply Buttons</h2>
+          <form id="addQuickReplyForm" style="display: flex; gap: 8px; margin-bottom: 10px;">
+            <input id="quickReplyInput" type="text" placeholder="e.g. Done ✅ Please check" required />
+            <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink: 0;">Add</button>
+          </form>
+          <div id="quickRepliesAdminList"></div>
+        </div>
+
+        <!-- Recent Broadcast History -->
+        <div class="card">
+          <h2 class="section-title">📜 Recent Broadcast History</h2>
+          <div id="adminBroadcastHistory"></div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+          <h2 class="section-title">🧰 Data Tools</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="exportDataBtn" class="btn btn-outline btn-sm" style="flex: 1;">Export JSON Backup</button>
+            <button type="button" id="clearDemoBtn" class="btn btn-danger-soft btn-sm">Clear Local Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       MODAL: BROADCAST / BULK MESSAGE
+       ============================================================ -->
+  <div id="broadcastModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>📢 Bulk Broadcast</h3>
+        <button type="button" class="icon-btn" id="closeBroadcastBtn" style="background: var(--bg); color: var(--text);">✕</button>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="broadcastAudience">Target Audience (Blocked skipped automatically)</label>
+        <select id="broadcastAudience">
+          <option value="all">All Active Clients</option>
+          <option value="pending">Pending Only</option>
+          <option value="completed">Completed Only</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Quick Insert</label>
+        <div id="broadcastQuickInsert" class="quick-bar" style="border: 1px solid var(--border); border-radius: 10px;"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="broadcastText">Message</label>
+        <textarea id="broadcastText" rows="3" placeholder="Type broadcast message to send simultaneously..."></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Optional Photo Attachment</label>
+        <input id="broadcastPhotoInput" type="file" accept="image/*" />
+        <div id="broadcastPhotoPreviewWrap" class="hidden" style="margin-top: 8px; position: relative; display: inline-block;">
+          <img id="broadcastPhotoPreview" src="" alt="Preview" style="max-height: 120px; border-radius: 8px; border: 1px solid var(--border);" />
+          <button type="button" id="removeBroadcastPhotoBtn" class="btn btn-danger btn-sm" style="margin-left: 8px; vertical-align: top;">Remove</button>
+        </div>
+      </div>
+      <button type="button" id="sendBroadcastBtn" class="btn btn-primary btn-block">Send to All Now</button>
+      <div style="margin-top: 16px;">
+        <h4 style="margin: 0 0 8px; font-size: 14px; color: var(--text-muted);">Recent Broadcast History</h4>
+        <div id="modalBroadcastHistory"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: CLIENT PROFILE (Optional Name / Phone)
+       ============================================================ -->
+  <div id="clientProfileModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>My Support Details</h3>
+        <button type="button" class="icon-btn" id="closeClientProfileBtn" style="background: var(--bg); color: var(--text);">✕</button>
+      </div>
+      <form id="clientProfileForm">
+        <div class="field-group">
+          <label class="field-label" for="clientNameInput">Your Name (optional)</label>
+          <input id="clientNameInput" type="text" placeholder="e.g. Amit Kumar" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="clientPhoneInput">Phone / WhatsApp (optional)</label>
+          <input id="clientPhoneInput" type="tel" placeholder="e.g. 9876543210" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save &amp; Continue Chat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: PHOTO VIEWER
+       ============================================================ -->
+  <div id="photoViewerModal" class="modal-backdrop hidden" style="align-items: center;">
+    <div style="position: relative; max-width: 94vw; max-height: 90dvh; text-align: center;">
+      <img id="photoViewerImg" src="" alt="Full view" style="max-width: 94vw; max-height: 82dvh; border-radius: 12px;" />
+      <div style="margin-top: 10px;">
+        <button type="button" id="closePhotoViewerBtn" class="btn btn-primary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN APPLICATION SCRIPT (100% Error-Safe & Anti-Blank-Screen)
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe localStorage keys
+      var STORE_KEY = 'cs_crm_state_v1';
+      var FB_CONFIG_KEY = 'cs_crm_firebase_config_v1';
+      var CLIENT_ID_KEY = 'cs_crm_client_id_v1';
+      var SESSION_KEY = 'cs_crm_session_v1';
+
+      // Multi-tab real-time channel (works offline & locally with zero setup)
+      var broadcastCh = null;
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          broadcastCh = new BroadcastChannel('cs_crm_realtime_channel');
+        }
+      } catch (e) {
+        broadcastCh = null;
+      }
+
+      // Firebase runtime refs (loaded dynamically only if config is provided)
+      var fbApp = null;
+      var fbDb = null;
+      var fbUnsub = null;
+      var syncMode = 'local'; // 'local' | 'firebase'
+      var isApplyingRemote = false;
+
+      // Default pre-seeded application state
+      function createDefaultState() {
+        var now = Date.now();
+        return {
+          adminPassword: 'admin123',
+          agents: [
+            { id: 'agent1', name: 'Manish', password: '1234' },
+            { id: 'agent2', name: 'Rahul', password: '1234' }
+          ],
+          quickReplies: [
+            'Hello! How can I help you today?',
+            'Done ✅ Please check now.',
+            'Please share a screenshot.',
+            'Thank you for contacting Customer Support!'
+          ],
+          broadcasts: [],
+          clients: {
+            'cli_demo1': {
+              id: 'cli_demo1',
+              name: 'Demo Client',
+              phone: '',
+              status: 'pending',
+              blocked: false,
+              assignedTo: 'agent1',
+              unreadForAgent: 1,
+              updatedAt: now - 120000,
+              messages: [
+                {
+                  id: 'm_demo1',
+                  sender: 'client',
+                  senderName: 'Demo Client',
+                  type: 'text',
+                  text: 'Hi! I need help with my account.',
+                  ts: now - 120000
+                }
+              ]
+            }
+          },
+          updatedAt: now
+        };
+      }
+
+      var state = loadLocalState();
+      var session = loadSession();
+      var currentQueue = 'all';
+      var activeChatClientId = null;
+      var pendingBroadcastPhoto = '';
+      var mediaRecorder = null;
+      var audioChunks = [];
+      var recordingTarget = null; // 'client' | 'agent'
+
+      // Helper: safe DOM getter
+      function $(id) { return document.getElementById(id); }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTime(ts) {
+        try {
+          var d = new Date(ts || Date.now());
+          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function formatDateTime(ts) {
+        try {
+          var d = new Date(ts || Date.now());
+          return d.toLocaleDateString([], { day: '2-digit', month: 'short' }) + ' ' +
+            d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function showToast(msg, type) {
+        var wrap = $('toastWrap');
+        if (!wrap) return;
+        var el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2800);
+      }
+
+      function loadLocalState() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return createDefaultState();
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || !parsed.clients) return createDefaultState();
+          if (!Array.isArray(parsed.agents)) parsed.agents = createDefaultState().agents;
+          if (!Array.isArray(parsed.quickReplies)) parsed.quickReplies = createDefaultState().quickReplies;
+          if (!Array.isArray(parsed.broadcasts)) parsed.broadcasts = [];
+          if (!parsed.adminPassword) parsed.adminPassword = 'admin123';
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function loadSession() {
+        try {
+          var raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSession(s) {
+        session = s;
+        try {
+          if (s) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function persistState() {
+        state.updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Storage almost full. Try clearing old data.', 'error');
+        }
+        if (broadcastCh && !isApplyingRemote) {
+          try {
+            broadcastCh.postMessage({ type: 'STATE_SYNC', payload: state });
+          } catch (e) {}
+        }
+        if (syncMode === 'firebase' && fbDb && !isApplyingRemote) {
+          pushStateToFirebase();
+        }
+      }
+
+      // Listen for real-time updates from other browser tabs
+      if (broadcastCh) {
+        broadcastCh.onmessage = function (ev) {
+          if (ev.data && ev.data.type === 'STATE_SYNC' && ev.data.payload) {
+            isApplyingRemote = true;
+            state = ev.data.payload;
+            renderCurrentView();
+            isApplyingRemote = false;
+          }
+        };
+      }
+
+      // Also listen to storage event for browsers without BroadcastChannel
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === STORE_KEY && ev.newValue) {
+          try {
+            isApplyingRemote = true;
+            state = JSON.parse(ev.newValue);
+            renderCurrentView();
+            isApplyingRemote = false;
+          } catch (e) {}
+        }
+      });
+
+      // ============================================================
+      // FIREBASE DYNAMIC LOADER (Safe try/catch, zero blank screen)
+      // ============================================================
+      function updateSyncBadges() {
+        var isLive = syncMode === 'firebase';
+        var label = isLive ? 'Live (Firebase)' : 'Local Mode (Tabs Sync)';
+        var shortLbl = isLive ? 'Live' : 'Local Mode';
+        var dotCls = isLive ? 'status-dot live' : 'status-dot local';
+
+        var loginBadge = $('loginStatusBadge');
+        if (loginBadge) loginBadge.innerHTML = '<span class="' + dotCls + '"></span> ' + label;
+
+        var dashBadge = $('dashSyncBadge');
+        if (dashBadge) dashBadge.innerHTML = '<span class="' + dotCls + '"></span> ' + shortLbl;
+
+        var adminBadge = $('adminSyncBadge');
+        if (adminBadge) adminBadge.innerHTML = '<span class="' + dotCls + '"></span> ' + (isLive ? 'Live' : 'Local');
+
+        var pill = $('fbStatePill');
+        if (pill) {
+          pill.textContent = isLive ? 'Live (Firebase)' : 'Local Mode';
+          pill.className = 'mini-badge' + (isLive ? '' : ' pending');
+        }
+
+        var cDot = $('clientHeaderDot');
+        if (cDot) cDot.className = dotCls;
+      }
+
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var existing = document.querySelector('script[src="' + src + '"]');
+          if (existing) { resolve(); return; }
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+          document.head.appendChild(s);
+        });
+      }
+
+      function initFirebaseIfConfigured() {
+        var raw = '';
+        try { raw = localStorage.getItem(FB_CONFIG_KEY) || ''; } catch (e) {}
+        if (!raw) {
+          syncMode = 'local';
+          updateSyncBadges();
+          return Promise.resolve(false);
+        }
+
+        var cfg;
+        try {
+          cfg = JSON.parse(raw);
+          if (!cfg || !cfg.apiKey || !cfg.projectId) throw new Error('Invalid config');
+        } catch (e) {
+          syncMode = 'local';
+          updateSyncBadges();
+          return Promise.resolve(false);
+        }
+
+        var input = $('firebaseConfigInput');
+        if (input && !input.value) input.value = JSON.stringify(cfg, null, 2);
+
+        return loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+          .then(function () {
+            return loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+          })
+          .then(function () {
+            if (!window.firebase) throw new Error('Firebase SDK unavailable');
+            try {
+              if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+              if (window.firebase.apps && window.firebase.apps.length > 0) {
+                fbApp = window.firebase.apps[0];
+              } else {
+                fbApp = window.firebase.initializeApp(cfg);
+              }
+              fbDb = window.firebase.firestore();
+              var docRef = fbDb.collection('cs_crm_shared').doc('live_state');
+
+              fbUnsub = docRef.onSnapshot(function (snap) {
+                syncMode = 'firebase';
+                updateSyncBadges();
+                if (snap.exists) {
+                  var data = snap.data();
+                  if (data && data.json) {
+                    try {
+                      var remote = JSON.parse(data.json);
+                      if (remote && (remote.updatedAt || 0) >= (state.updatedAt || 0)) {
+                        isApplyingRemote = true;
+                        state = remote;
+                        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+                        renderCurrentView();
+                        isApplyingRemote = false;
+                      }
+                    } catch (e) {}
+                  }
+                } else {
+                  pushStateToFirebase();
+                }
+              }, function () {
+                syncMode = 'local';
+                updateSyncBadges();
+              });
+
+              syncMode = 'firebase';
+              updateSyncBadges();
+              return true;
+            } catch (e) {
+              syncMode = 'local';
+              updateSyncBadges();
+              return false;
+            }
+          })
+          .catch(function () {
+            syncMode = 'local';
+            updateSyncBadges();
+            return false;
+          });
+      }
+
+      function pushStateToFirebase() {
+        if (!fbDb) return;
+        try {
+          fbDb.collection('cs_crm_shared').doc('live_state').set({
+            json: JSON.stringify(state),
+            updatedAt: state.updatedAt || Date.now()
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // IMAGE COMPRESSION (keeps base64 small for localStorage/Firestore)
+      // ============================================================
+      function compressImage(file, callback) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var maxW = 720;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              var dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+              callback(dataUrl);
+            } catch (err) {
+              callback(e.target.result);
+            }
+          };
+          img.onerror = function () { callback(e.target.result); };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ============================================================
+      // VIEW ROUTING
+      // ============================================================
+      function showView(viewId) {
+        var ids = ['loginView', 'clientView', 'dashboardView', 'agentChatView', 'adminView'];
+        ids.forEach(function (id) {
+          var el = $(id);
+          if (el) el.classList.toggle('hidden', id !== viewId);
+        });
+        updateSyncBadges();
+      }
+
+      function renderCurrentView() {
+        if (!session) {
+          showView('loginView');
+          return;
+        }
+        if (session.role === 'client') {
+          showView('clientView');
+          renderClientChat();
+        } else if (session.role === 'admin' || session.role === 'agent') {
+          if (!$('adminView').classList.contains('hidden')) {
+            renderAdminPanel();
+          } else if (!$('agentChatView').classList.contains('hidden') && activeChatClientId) {
+            renderAgentChat();
+          } else {
+            showView('dashboardView');
+            renderDashboard();
+          }
+        }
+      }
+
+      // ============================================================
+      // CLIENT HELPERS & RENDERING (Strict "Customer Support" branding)
+      // ============================================================
+      function getOrCreateClientId() {
+        var cid = '';
+        try { cid = localStorage.getItem(CLIENT_ID_KEY) || ''; } catch (e) {}
+        if (!cid) {
+          cid = 'cli_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+          try { localStorage.setItem(CLIENT_ID_KEY, cid); } catch (e) {}
+        }
+        if (!state.clients[cid]) {
+          state.clients[cid] = {
+            id: cid,
+            name: 'Client ' + cid.slice(-4).toUpperCase(),
+            phone: '',
+            status: 'pending',
+            blocked: false,
+            assignedTo: '',
+            unreadForAgent: 0,
+            updatedAt: Date.now(),
+            messages: [
+              {
+                id: 'sys_welcome_' + cid,
+                sender: 'system',
+                type: 'text',
+                text: 'Welcome to Customer Support! Send a message, photo, or voice note and we will reply shortly.',
+                ts: Date.now()
+              }
+            ]
+          };
+          persistState();
+        }
+        return cid;
+      }
+
+      function renderMessagesList(container, messages, viewerRole) {
+        if (!container) return;
+        if (!messages || messages.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="emoji">💬</div><p>No messages yet.</p></div>';
+          return;
+        }
+        var html = '';
+        messages.forEach(function (m) {
+          if (m.sender === 'system') {
+            html += '<div class="msg-row sys"><div class="bubble">' + escapeHtml(m.text) + '</div></div>';
+            return;
+          }
+          var isOut = (viewerRole === 'client') ? (m.sender === 'client') : (m.sender !== 'client');
+          var rowCls = isOut ? 'out' : 'in';
+          var senderLabel = '';
+          if (viewerRole === 'client' && m.sender !== 'client') {
+            senderLabel = '<div class="bubble-sender">Customer Support</div>';
+          } else if (viewerRole !== 'client' && m.sender !== 'client' && m.senderName) {
+            senderLabel = '<div class="bubble-sender">' + escapeHtml(m.senderName) + '</div>';
+          }
+
+          var bodyHtml = '';
+          if (m.type === 'photo' && m.media) {
+            bodyHtml += '<img class="bubble-photo" data-full="' + m.media + '" src="' + m.media + '" alt="Photo" />';
+          } else if (m.type === 'audio' && m.media) {
+            bodyHtml += '<audio class="bubble-audio" controls src="' + m.media + '"></audio>';
+          } else if (m.type === 'call') {
+            bodyHtml += '<div>📞 ' + escapeHtml(m.text || 'Support Call Logged') + '</div>';
+          }
+          if (m.text && m.type !== 'call') {
+            bodyHtml += '<div>' + escapeHtml(m.text).replace(/\n/g, '<br>') + '</div>';
+          }
+
+          var bTag = (m.broadcast && viewerRole !== 'client') ? '<span class="broadcast-tag">BROADCAST</span>' : '';
+          html += '<div class="msg-row ' + rowCls + '">' +
+            '<div class="bubble">' + senderLabel + bodyHtml +
+            '<div class="bubble-footer">' + bTag + '<span>' + formatTime(m.ts) + '</span>' + (isOut ? '<span>✓✓</span>' : '') + '</div>' +
+            '</div></div>';
+        });
+        container.innerHTML = html;
+        container.scrollTop = container.scrollHeight;
+
+        // Photo lightbox click handlers
+        var imgs = container.querySelectorAll('.bubble-photo');
+        imgs.forEach(function (img) {
+          img.addEventListener('click', function () {
+            $('photoViewerImg').src = img.getAttribute('data-full');
+            $('photoViewerModal').classList.remove('hidden');
+          });
+        });
+      }
+
+      function renderClientChat() {
+        var cid = getOrCreateClientId();
+        var client = state.clients[cid];
+        if (!client) return;
+        renderMessagesList($('clientMessages'), client.messages, 'client');
+        var isBlocked = !!client.blocked;
+        $('clientBlockedBanner').classList.toggle('hidden', !isBlocked);
+        $('clientComposer').classList.toggle('hidden', isBlocked);
+        $('clientStatusText').textContent = isBlocked ? 'Account restricted' : 'Online • Ready to help';
+      }
+
+      function sendMessage(clientId, msgObj) {
+        var client = state.clients[clientId];
+        if (!client) return;
+        if (msgObj.sender === 'client' && client.blocked) {
+          showToast('Messaging is disabled for this account.', 'error');
+          return;
+        }
+        msgObj.id = 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        msgObj.ts = Date.now();
+        if (!Array.isArray(client.messages)) client.messages = [];
+        client.messages.push(msgObj);
+        client.updatedAt = msgObj.ts;
+        if (msgObj.sender === 'client') {
+          client.status = 'pending';
+          client.unreadForAgent = (client.unreadForAgent || 0) + 1;
+        } else if (session && (session.role === 'agent' || session.role === 'admin')) {
+          if (!client.assignedTo) client.assignedTo = session.id;
+        }
+        persistState();
+        renderCurrentView();
+      }
+
+      // ============================================================
+      // DASHBOARD & AGENT CHAT
+      // ============================================================
+      function getTicketStats() {
+        var keys = Object.keys(state.clients || {});
+        var counts = { all: 0, mine: 0, pending: 0, completed: 0, blocked: 0 };
+        keys.forEach(function (k) {
+          var c = state.clients[k];
+          if (!c) return;
+          counts.all++;
+          if (c.blocked) counts.blocked++;
+          else if (c.status === 'completed') counts.completed++;
+          else counts.pending++;
+          if (session && c.assignedTo === session.id) counts.mine++;
+        });
+        return counts;
+      }
+
+      function renderDashboard() {
+        if (!session) return;
+        $('dashHeaderTitle').textContent = session.role === 'admin' ? 'Admin Dashboard' : 'Agent Dashboard';
+        $('dashUserLabel').textContent = '• ' + (session.name || session.id);
+        $('openAdminBtn').classList.toggle('hidden', session.role !== 'admin');
+
+        var counts = getTicketStats();
+        $('cntAll').textContent = counts.all;
+        $('cntMine').textContent = counts.mine;
+        $('cntPending').textContent = counts.pending;
+        $('cntCompleted').textContent = counts.completed;
+        $('cntBlocked').textContent = counts.blocked;
+
+        var chips = $('queueTabs').querySelectorAll('.tab-chip');
+        chips.forEach(function (ch) {
+          ch.classList.toggle('active', ch.getAttribute('data-queue') === currentQueue);
+        });
+
+        var q = ($('ticketSearchInput').value || '').trim().toLowerCase();
+        var list = Object.keys(state.clients || {}).map(function (k) { return state.clients[k]; }).filter(function (c) {
+          if (!c) return false;
+          if (currentQueue === 'mine' && c.assignedTo !== session.id) return false;
+          if (currentQueue === 'pending' && (c.blocked || c.status === 'completed')) return false;
+          if (currentQueue === 'completed' && (c.blocked || c.status !== 'completed')) return false;
+          if (currentQueue === 'blocked' && !c.blocked) return false;
+          if (q) {
+            var lastText = c.messages && c.messages.length ? (c.messages[c.messages.length - 1].text || '') : '';
+            var hay = (c.name + ' ' + c.id + ' ' + (c.phone || '') + ' ' + lastText).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+
+        var container = $('ticketList');
+        if (list.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="emoji">📭</div><p>No chats found in this queue.</p></div>';
+          return;
+        }
+
+        var html = '';
+        list.forEach(function (c) {
+          var lastMsg = (c.messages && c.messages.length) ? c.messages[c.messages.length - 1] : null;
+          var preview = 'No messages yet';
+          if (lastMsg) {
+            if (lastMsg.type === 'photo') preview = '📷 Photo' + (lastMsg.text ? ' — ' + lastMsg.text : '');
+            else if (lastMsg.type === 'audio') preview = '🎤 Voice note';
+            else if (lastMsg.type === 'call') preview = '📞 ' + (lastMsg.text || 'Call logged');
+            else preview = lastMsg.text || '';
+          }
+          var initial = (c.name || 'C').charAt(0).toUpperCase();
+          var avCls = c.blocked ? ' blocked' : (c.status === 'completed' ? ' completed' : '');
+          var statusBadge = c.blocked
+            ? '<span class="mini-badge blocked">Blocked</span>'
+            : (c.status === 'completed' ? '<span class="mini-badge completed">Completed</span>' : '<span class="mini-badge pending">Pending</span>');
+          var assignBadge = c.assignedTo ? '<span class="mini-badge">' + escapeHtml(c.assignedTo) + '</span>' : '';
+          var unread = c.unreadForAgent > 0 ? '<span class="unread-badge">' + c.unreadForAgent + '</span>' : '';
+
+          html += '<div class="ticket-item" data-cid="' + escapeHtml(c.id) + '">' +
+            '<div class="avatar' + avCls + '">' + escapeHtml(initial) + '</div>' +
+            '<div class="ticket-body">' +
+              '<div class="ticket-top">' +
+                '<div class="ticket-name">' + escapeHtml(c.name || c.id) + '</div>' +
+                '<div class="ticket-time">' + formatTime(c.updatedAt) + '</div>' +
+              '</div>' +
+              '<div class="ticket-preview">' + escapeHtml(preview) + '</div>' +
+              '<div class="ticket-meta"><div class="badges-wrap">' + statusBadge + assignBadge + '</div>' + unread + '</div>' +
+            '</div></div>';
+        });
+        container.innerHTML = html;
+
+        var items = container.querySelectorAll('.ticket-item');
+        items.forEach(function (it) {
+          it.addEventListener('click', function () {
+            openAgentChat(it.getAttribute('data-cid'));
+          });
+        });
+      }
+
+      function openAgentChat(cid) {
+        activeChatClientId = cid;
+        var c = state.clients[cid];
+        if (!c) return;
+        c.unreadForAgent = 0;
+        persistState();
+        showView('agentChatView');
+        renderAgentChat();
+      }
+
+      function renderAgentChat() {
+        var c = state.clients[activeChatClientId];
+        if (!c) { showView('dashboardView'); renderDashboard(); return; }
+        $('chatClientName').textContent = c.name || c.id;
+        var subParts = [];
+        if (c.phone) subParts.push(c.phone);
+        subParts.push(c.blocked ? 'Blocked' : (c.status === 'completed' ? 'Completed' : 'Pending'));
+        $('chatClientSub').textContent = subParts.join(' • ');
+
+        $('toggleCompleteBtn').textContent = c.status === 'completed' ? '↺' : '✓';
+        $('toggleCompleteBtn').title = c.status === 'completed' ? 'Reopen Ticket' : 'Mark Completed';
+        $('toggleBlockBtn').classList.toggle('danger-tint', !!c.blocked);
+        $('toggleBlockBtn').title = c.blocked ? 'Unblock Client' : 'Block Client';
+
+        renderMessagesList($('agentMessages'), c.messages, session ? session.role : 'agent');
+
+        // Quick Replies bar
+        var qBar = $('quickReplyBar');
+        qBar.innerHTML = (state.quickReplies || []).map(function (qr) {
+          return '<button type="button" class="quick-chip" data-qr="' + escapeHtml(qr) + '">' + escapeHtml(qr) + '</button>';
+        }).join('');
+        qBar.querySelectorAll('.quick-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sendMessage(activeChatClientId, {
+              sender: session.role,
+              senderName: session.name || session.id,
+              type: 'text',
+              text: btn.getAttribute('data-qr')
+            });
+          });
+        });
+      }
+
+      // ============================================================
+      // VOICE NOTE RECORDING (MediaRecorder with graceful fallback)
+      // ============================================================
+      function toggleVoiceRecording(target) {
+        var btn = target === 'client' ? $('clientMicBtn') : $('agentMicBtn');
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          btn.classList.remove('recording');
+          btn.textContent = '🎤';
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          showToast('Voice recording not supported on this browser.', 'error');
+          return;
+        }
+        recordingTarget = target;
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = function (e) {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = function () {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            var blob = new Blob(audioChunks, { type: 'audio/webm' });
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              if (recordingTarget === 'client') {
+                var cid = getOrCreateClientId();
+                var c = state.clients[cid];
+                sendMessage(cid, { sender: 'client', senderName: c ? c.name : 'Client', type: 'audio', media: ev.target.result, text: '' });
+              } else if (activeChatClientId) {
+                sendMessage(activeChatClientId, { sender: session.role, senderName: session.name || session.id, type: 'audio', media: ev.target.result, text: '' });
+              }
+            };
+            reader.readAsDataURL(blob);
+          };
+          mediaRecorder.start();
+          btn.classList.add('recording');
+          btn.textContent = '⏹';
+          showToast('Recording... Tap stop when done.', 'success');
+        }).catch(function () {
+          showToast('Microphone permission denied.', 'error');
+        });
+      }
+
+      // ============================================================
+      // BROADCAST / BULK MESSAGING
+      // ============================================================
+      function renderBroadcastHistory(targetEl) {
+        if (!targetEl) return;
+        var list = state.broadcasts || [];
+        if (!list.length) {
+          targetEl.innerHTML = '<p style="margin:0;font-size:13px;color:var(--text-muted);">No broadcasts sent yet.</p>';
+          return;
+        }
+        targetEl.innerHTML = list.slice(0, 10).map(function (b) {
+          return '<div class="list-row" style="align-items:flex-start;flex-direction:column;gap:3px;">' +
+            '<div style="width:100%;display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);">' +
+              '<strong>' + escapeHtml(b.audience.toUpperCase()) + ' • ' + b.sentCount + ' clients</strong>' +
+              '<span>' + formatDateTime(b.ts) + '</span>' +
+            '</div>' +
+            '<div style="font-size:13px;">' + (b.hasPhoto ? '📷 ' : '') + escapeHtml(b.text || '(Photo)') + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openBroadcastModal() {
+        var bq = $('broadcastQuickInsert');
+        bq.innerHTML = (state.quickReplies || []).map(function (qr) {
+          return '<button type="button" class="quick-chip" data-qr="' + escapeHtml(qr) + '">' + escapeHtml(qr) + '</button>';
+        }).join('');
+        bq.querySelectorAll('.quick-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            $('broadcastText').value = btn.getAttribute('data-qr');
+          });
+        });
+        renderBroadcastHistory($('modalBroadcastHistory'));
+        $('broadcastModal').classList.remove('hidden');
+      }
+
+      function sendBroadcast() {
+        var text = ($('broadcastText').value || '').trim();
+        if (!text && !pendingBroadcastPhoto) {
+          showToast('Enter a message or attach a photo.', 'error');
+          return;
+        }
+        var audience = $('broadcastAudience').value;
+        var exactTs = Date.now();
+        var count = 0;
+        Object.keys(state.clients || {}).forEach(function (cid) {
+          var c = state.clients[cid];
+          if (!c || c.blocked) return; // Automatically skip blocked clients
+          if (audience === 'pending' && c.status === 'completed') return;
+          if (audience === 'completed' && c.status !== 'completed') return;
+          if (!Array.isArray(c.messages)) c.messages = [];
+          c.messages.push({
+            id: 'bc_' + exactTs + '_' + cid,
+            sender: session.role,
+            senderName: session.name || session.id,
+            type: pendingBroadcastPhoto ? 'photo' : 'text',
+            media: pendingBroadcastPhoto || '',
+            text: text,
+            broadcast: true,
+            ts: exactTs
+          });
+          c.updatedAt = exactTs;
+          count++;
+        });
+        state.broadcasts.unshift({
+          id: 'b_' + exactTs,
+          audience: audience,
+          sentCount: count,
+          text: text,
+          hasPhoto: !!pendingBroadcastPhoto,
+          ts: exactTs
+        });
+        $('broadcastText').value = '';
+        pendingBroadcastPhoto = '';
+        $('broadcastPhotoInput').value = '';
+        $('broadcastPhotoPreviewWrap').classList.add('hidden');
+        persistState();
+        renderBroadcastHistory($('modalBroadcastHistory'));
+        showToast('Broadcast sent to ' + count + ' client(s)!', 'success');
+        renderCurrentView();
+      }
+
+      // ============================================================
+      // ADMIN PANEL RENDERING
+      // ============================================================
+      function renderAdminPanel() {
+        var counts = getTicketStats();
+        $('statTotal').textContent = counts.all;
+        $('statPending').textContent = counts.pending;
+        $('statAgents').textContent = (state.agents || []).length;
+        $('statBroadcasts').textContent = (state.broadcasts || []).length;
+
+        // Agents list
+        var agentsEl = $('agentsList');
+        agentsEl.innerHTML = (state.agents || []).map(function (ag) {
+          return '<div class="list-row">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-weight:700;">' + escapeHtml(ag.name) + ' <span style="font-size:12px;color:var(--text-muted);">(' + escapeHtml(ag.id) + ')</span></div>' +
+              '<div style="font-size:12px;color:var(--text-muted);">Password: ' + escapeHtml(ag.password) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn btn-soft btn-sm copy-agent-btn" data-id="' + escapeHtml(ag.id) + '">Copy</button>' +
+              '<button type="button" class="btn btn-danger-soft btn-sm del-agent-btn" data-id="' + escapeHtml(ag.id) + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') || '<p style="font-size:13px;color:var(--text-muted);">No agents added.</p>';
+
+        agentsEl.querySelectorAll('.copy-agent-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var ag = state.agents.find(function (x) { return x.id === id; });
+            if (!ag) return;
+            var msg = 'Customer Support Login\nLink: ' + window.location.href + '\nID: ' + ag.id + '\nPassword: ' + ag.password;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(msg).then(function () {
+                showToast('Login details copied!', 'success');
+              }).catch(function () { fallbackCopy(msg); });
+            } else {
+              fallbackCopy(msg);
+            }
+          });
+        });
+
+        agentsEl.querySelectorAll('.del-agent-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            state.agents = state.agents.filter(function (x) { return x.id !== id; });
+            persistState();
+            renderAdminPanel();
+            showToast('Agent removed.');
+          });
+        });
+
+        // Quick Replies list
+        var qrEl = $('quickRepliesAdminList');
+        qrEl.innerHTML = (state.quickReplies || []).map(function (qr, idx) {
+          return '<div class="list-row">' +
+            '<div style="font-size:14px;">' + escapeHtml(qr) + '</div>' +
+            '<button type="button" class="btn btn-danger-soft btn-sm del-qr-btn" data-idx="' + idx + '">✕</button>' +
+          '</div>';
+        }).join('') || '<p style="font-size:13px;color:var(--text-muted);">No quick replies.</p>';
+
+        qrEl.querySelectorAll('.del-qr-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-idx'), 10);
+            state.quickReplies.splice(idx, 1);
+            persistState();
+            renderAdminPanel();
+          });
+        });
+
+        renderBroadcastHistory($('adminBroadcastHistory'));
+        updateSyncBadges();
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied!', 'success');
+        } catch (e) {
+          showToast('Copy failed. Please copy manually.', 'error');
+        }
+      }
+
+      // ============================================================
+      // EVENT LISTENERS (Wired safely inside DOMContentLoaded)
+      // ============================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        // Client CTA button
+        $('btnClientStart').addEventListener('click', function () {
+          var cid = getOrCreateClientId();
+          saveSession({ role: 'client', id: cid, name: state.clients[cid].name });
+          showView('clientView');
+          renderClientChat();
+        });
+
+        // Staff Login
+        $('staffLoginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var uid = ($('loginUserId').value || '').trim();
+          var pass = ($('loginPassword').value || '').trim();
+
+          if (uid.toLowerCase() === 'admin' && pass === state.adminPassword) {
+            saveSession({ role: 'admin', id: 'admin', name: 'Admin' });
+            $('loginPassword').value = '';
+            showView('dashboardView');
+            renderDashboard();
+            showToast('Welcome back, Admin!', 'success');
+            return;
+          }
+
+          var found = (state.agents || []).find(function (a) {
+            return a.id.toLowerCase() === uid.toLowerCase() && a.password === pass;
+          });
+          if (found) {
+            saveSession({ role: 'agent', id: found.id, name: found.name });
+            $('loginPassword').value = '';
+            showView('dashboardView');
+            renderDashboard();
+            showToast('Welcome, ' + found.name + '!', 'success');
+            return;
+          }
+
+          showToast('Invalid ID or Password.', 'error');
+        });
+
+        // Logout
+        $('logoutBtn').addEventListener('click', function () {
+          saveSession(null);
+          activeChatClientId = null;
+          showView('loginView');
+        });
+
+        // Client view actions
+        $('clientBackBtn').addEventListener('click', function () {
+          saveSession(null);
+          showView('loginView');
+        });
+        $('clientProfileBtn').addEventListener('click', function () {
+          var c = state.clients[getOrCreateClientId()];
+          $('clientNameInput').value = (c && c.name) || '';
+          $('clientPhoneInput').value = (c && c.phone) || '';
+          $('clientProfileModal').classList.remove('hidden');
+        });
+        $('closeClientProfileBtn').addEventListener('click', function () {
+          $('clientProfileModal').classList.add('hidden');
+        });
+        $('clientProfileForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var c = state.clients[getOrCreateClientId()];
+          if (c) {
+            c.name = ($('clientNameInput').value || '').trim() || c.name;
+            c.phone = ($('clientPhoneInput').value || '').trim();
+            persistState();
+          }
+          $('clientProfileModal').classList.add('hidden');
+          showToast('Details saved!', 'success');
+        });
+
+        $('clientComposer').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = ($('clientMsgInput').value || '').trim();
+          if (!text) return;
+          var cid = getOrCreateClientId();
+          sendMessage(cid, { sender: 'client', senderName: state.clients[cid].name, type: 'text', text: text });
+          $('clientMsgInput').value = '';
+        });
+
+        $('clientPhotoBtn').addEventListener('click', function () { $('clientPhotoInput').click(); });
+        $('clientPhotoInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImage(file, function (dataUrl) {
+            var cid = getOrCreateClientId();
+            sendMessage(cid, { sender: 'client', senderName: state.clients[cid].name, type: 'photo', media: dataUrl, text: '' });
+          });
+          e.target.value = '';
+        });
+        $('clientMicBtn').addEventListener('click', function () { toggleVoiceRecording('client'); });
+
+        // Dashboard actions
+        $('ticketSearchInput').addEventListener('input', renderDashboard);
+        $('queueTabs').querySelectorAll('.tab-chip').forEach(function (ch) {
+          ch.addEventListener('click', function () {
+            currentQueue = ch.getAttribute('data-queue');
+            renderDashboard();
+          });
+        });
+
+        $('openBroadcastBtn').addEventListener('click', openBroadcastModal);
+        $('adminOpenBroadcastBtn').addEventListener('click', openBroadcastModal);
+        $('closeBroadcastBtn').addEventListener('click', function () { $('broadcastModal').classList.add('hidden'); });
+        $('broadcastPhotoInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImage(file, function (dataUrl) {
+            pendingBroadcastPhoto = dataUrl;
+            $('broadcastPhotoPreview').src = dataUrl;
+            $('broadcastPhotoPreviewWrap').classList.remove('hidden');
+          });
+        });
+        $('removeBroadcastPhotoBtn').addEventListener('click', function () {
+          pendingBroadcastPhoto = '';
+          $('broadcastPhotoInput').value = '';
+          $('broadcastPhotoPreviewWrap').classList.add('hidden');
+        });
+        $('sendBroadcastBtn').addEventListener('click', sendBroadcast);
+
+        // Agent Chat actions
+        $('agentChatBackBtn').addEventListener('click', function () {
+          activeChatClientId = null;
+          showView('dashboardView');
+          renderDashboard();
+        });
+        $('agentComposer').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = ($('agentMsgInput').value || '').trim();
+          if (!text || !activeChatClientId) return;
+          sendMessage(activeChatClientId, {
+            sender: session.role,
+            senderName: session.name || session.id,
+            type: 'text',
+            text: text
+          });
+          $('agentMsgInput').value = '';
+        });
+        $('agentPhotoBtn').addEventListener('click', function () { $('agentPhotoInput').click(); });
+        $('agentPhotoInput').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file || !activeChatClientId) return;
+          compressImage(file, function (dataUrl) {
+            sendMessage(activeChatClientId, {
+              sender: session.role,
+              senderName: session.name || session.id,
+              type: 'photo',
+              media: dataUrl,
+              text: ''
+            });
+          });
+          e.target.value = '';
+        });
+        $('agentMicBtn').addEventListener('click', function () { toggleVoiceRecording('agent'); });
+
+        $('callLogBtn').addEventListener('click', function () {
+          if (!activeChatClientId) return;
+          sendMessage(activeChatClientId, {
+            sender: session.role,
+            senderName: session.name || session.id,
+            type: 'call',
+            text: 'Voice Call logged by ' + (session.name || session.id)
+          });
+          showToast('Call logged in chat.', 'success');
+        });
+
+        $('toggleCompleteBtn').addEventListener('click', function () {
+          var c = state.clients[activeChatClientId];
+          if (!c) return;
+          c.status = c.status === 'completed' ? 'pending' : 'completed';
+          c.updatedAt = Date.now();
+          persistState();
+          renderAgentChat();
+          showToast(c.status === 'completed' ? 'Marked as Completed ✓' : 'Ticket Reopened');
+        });
+
+        $('toggleBlockBtn').addEventListener('click', function () {
+          var c = state.clients[activeChatClientId];
+          if (!c) return;
+          c.blocked = !c.blocked;
+          c.updatedAt = Date.now();
+          persistState();
+          renderAgentChat();
+          showToast(c.blocked ? 'Client Blocked.' : 'Client Unblocked.', c.blocked ? 'error' : 'success');
+        });
+
+        // Admin Panel actions
+        $('openAdminBtn').addEventListener('click', function () {
+          showView('adminView');
+          renderAdminPanel();
+        });
+        $('adminBackBtn').addEventListener('click', function () {
+          showView('dashboardView');
+          renderDashboard();
+        });
+
+        $('adminPassForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var np = ($('newAdminPass').value || '').trim();
+          if (np.length < 4) { showToast('Password must be at least 4 characters.', 'error'); return; }
+          state.adminPassword = np;
+          $('newAdminPass').value = '';
+          persistState();
+          showToast('Admin password updated!', 'success');
+        });
+
+        $('addAgentForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var id = ($('agentIdInput').value || '').trim();
+          var name = ($('agentNameInput').value || '').trim();
+          var pass = ($('agentPassInput').value || '').trim();
+          if (!id || !name || !pass) return;
+          var existing = state.agents.find(function (a) { return a.id.toLowerCase() === id.toLowerCase(); });
+          if (existing) {
+            existing.name = name;
+            existing.password = pass;
+          } else {
+            state.agents.push({ id: id, name: name, password: pass });
+          }
+          $('agentIdInput').value = '';
+          $('agentNameInput').value = '';
+          $('agentPassInput').value = '';
+          persistState();
+          renderAdminPanel();
+          showToast('Agent saved!', 'success');
+        });
+
+        $('addQuickReplyForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var qr = ($('quickReplyInput').value || '').trim();
+          if (!qr) return;
+          state.quickReplies.push(qr);
+          $('quickReplyInput').value = '';
+          persistState();
+          renderAdminPanel();
+        });
+
+        // Firebase Setup save & reset
+        $('saveFirebaseBtn').addEventListener('click', function () {
+          var raw = ($('firebaseConfigInput').value || '').trim();
+          if (!raw) { showToast('Paste your firebaseConfig JSON first.', 'error'); return; }
+          try {
+            var parsed = JSON.parse(raw);
+            if (!parsed.apiKey || !parsed.projectId) throw new Error('Missing apiKey or projectId');
+            localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+            showToast('Connecting to Firebase...', 'success');
+            initFirebaseIfConfigured().then(function (ok) {
+              showToast(ok ? 'Firebase Live Sync Connected!' : 'Could not connect. Staying in Local Mode.', ok ? 'success' : 'error');
+            });
+          } catch (err) {
+            showToast('Invalid JSON config. Check brackets & quotes.', 'error');
+          }
+        });
+
+        $('resetFirebaseBtn').addEventListener('click', function () {
+          try { localStorage.removeItem(FB_CONFIG_KEY); } catch (e) {}
+          if (fbUnsub) { try { fbUnsub(); } catch (e) {} fbUnsub = null; }
+          fbDb = null;
+          syncMode = 'local';
+          $('firebaseConfigInput').value = '';
+          updateSyncBadges();
+          showToast('Switched to Local Mode (Tabs Sync).');
+        });
+
+        // Export & Clear Data
+        $('exportDataBtn').addEventListener('click', function () {
+          try {
+            var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'support-crm-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+          } catch (e) {
+            showToast('Export failed.', 'error');
+          }
+        });
+
+        $('clearDemoBtn').addEventListener('click', function () {
+          state = createDefaultState();
+          persistState();
+          renderAdminPanel();
+          showToast('Local data reset to defaults.');
+        });
+
+        // Photo viewer close
+        $('closePhotoViewerBtn').addEventListener('click', function () {
+          $('photoViewerModal').classList.add('hidden');
+        });
+        $('photoViewerModal').addEventListener('click', function (e) {
+          if (e.target === $('photoViewerModal')) $('photoViewerModal').classList.add('hidden');
+        });
+
+        // Boot app immediately (never blocks on external network)
+        renderCurrentView();
+        initFirebaseIfConfigured();
+      });
+    })();
+  </script>
+</body>
+</html>
