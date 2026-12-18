@@ -53,7 +53,7 @@
       top: 12px;
       right: 12px;
       font-size: 11px;
-      color: #94a3b8;
+      color: #cbd5e1;
       background: #1e293b;
       padding: 3px 9px;
       border-radius: 999px;
@@ -135,6 +135,7 @@
     .msg.staff { background: #334155; color: #f8fafc; align-self: flex-start; border-bottom-left-radius: 4px; }
     .msg.deleted-admin-view { background: #450a0a; border: 1px dashed #ef4444; color: #fecaca; }
     .msg .meta { font-size: 10px; opacity: 0.9; margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .msg audio { max-width: 220px; height: 34px; margin-top: 2px; border-radius: 999px; outline: none; }
 
     /* Sent & Blue Double Tick (Seen) */
     .tick { margin-left: 5px; font-weight: 700; color: #cbd5e1; font-size: 11px; letter-spacing: -1px; }
@@ -144,25 +145,60 @@
     .badge-del { background: #dc2626; color: #fff; font-size: 9px; padding: 2px 5px; border-radius: 4px; margin-left: 4px; }
     .badge-done { background: #10b981; color: #052e16; font-weight: 700; font-size: 9px; padding: 2px 6px; border-radius: 999px; margin-left: 4px; }
 
-    .banner-local {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      font-size: 11px;
-      padding: 6px 12px;
-      text-align: center;
-      border-bottom: 1px solid rgba(245,158,11,0.3);
+    /* Modern Composer & Sleek Mic Button */
+    .composer { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0f172a; border-top: 1px solid #334155; }
+    .composer input { flex: 1; padding: 11px 14px; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 14px; outline: none; }
+    .composer input:focus { border-color: #38bdf8; }
+    .composer .send-btn { padding: 0 18px; height: 42px; border-radius: 999px; border: none; background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
+    .composer .send-btn:active { transform: scale(0.96); }
+
+    .mic-btn {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 50%;
+      border: 1px solid #38bdf844;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+      padding: 0;
+    }
+    .mic-btn:hover {
+      background: linear-gradient(145deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+      transform: translateY(-1px);
+    }
+    .mic-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .mic-btn.recording {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      border-color: #fca5a5;
+      animation: micPulse 1.2s infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    .composer { display: flex; gap: 8px; padding: 10px; background: #0f172a; border-top: 1px solid #334155; }
-    .composer input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #fff; font-size: 15px; outline: none; }
-    .composer button { padding: 0 18px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
-    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
-    .status-dot.online { background: #22c55e; }
+    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
     @media (max-width: 600px) {
       .app-card { height: 95vh; }
       .sidebar { width: 135px; }
       .msg { max-width: 88%; }
+      .msg audio { max-width: 190px; }
     }
   </style>
 </head>
@@ -171,7 +207,7 @@
   <!-- CLEAN UNIFIED OPENING & LOGIN SCREEN -->
   <div id="loginView" class="card">
     <div class="hero-header">
-      <span id="connBadge" class="conn-pill"><span id="connDot" class="status-dot"></span>Local</span>
+      <span id="connBadge" class="conn-pill"><span id="connDot" class="status-dot"></span>Live Sync</span>
       <div class="hero-icon">💬</div>
       <h1>Welcome to Chat247support</h1>
       <p>Customer care</p>
@@ -219,11 +255,15 @@
       </div>
       <button class="btn btn-sm btn-ghost" onclick="logout()">Switch User</button>
     </div>
-    <div id="clientLocalBanner" class="banner-local hidden">⚠️ Local Mode: Alag-alag phones par live message lene ke liye Admin Settings mein Firebase connect karein.</div>
     <div id="clientMessages" class="messages"></div>
     <div class="composer">
+      <button id="clientMicBtn" class="mic-btn" title="Voice Message Record karein" onclick="toggleVoiceRecord('client')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+        </svg>
+      </button>
       <input id="clientMsgInput" type="text" placeholder="Apna message likhein..." onkeydown="if(event.key==='Enter') sendClientMsg()" />
-      <button onclick="sendClientMsg()">Send</button>
+      <button class="send-btn" onclick="sendClientMsg()">Send</button>
     </div>
   </div>
 
@@ -236,7 +276,6 @@
         <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
       </div>
     </div>
-    <div id="staffLocalBanner" class="banner-local hidden">⚠️ Local Mode active — alag-alag phones par real-time sync ke liye Settings → Firebase Config paste karein.</div>
     <div class="chat-wrap">
       <div id="clientList" class="sidebar"></div>
       <div class="chat-main">
@@ -249,8 +288,13 @@
         </div>
         <div id="staffMessages" class="messages"></div>
         <div class="composer">
+          <button id="staffMicBtn" class="mic-btn" title="Voice Reply Record karein" onclick="toggleVoiceRecord('staff')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+            </svg>
+          </button>
           <input id="staffMsgInput" type="text" placeholder="Reply likhein..." onkeydown="if(event.key==='Enter') sendStaffMsg()" />
-          <button onclick="sendStaffMsg()">Reply</button>
+          <button class="send-btn" onclick="sendStaffMsg()">Reply</button>
         </div>
       </div>
     </div>
@@ -260,13 +304,13 @@
   <div id="settingsModal" class="modal-bg hidden">
     <div class="card">
       <div class="header">
-        <h2>Admin & Firebase Settings</h2>
+        <h2>Admin Settings</h2>
         <button class="btn btn-sm btn-ghost" onclick="closeSettings()">✕</button>
       </div>
       <div class="form-body">
         <div class="field">
-          <label>Firebase Config JSON (Alag-alag phones real-time sync)</label>
-          <textarea id="fbConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"...","projectId":"..."}'></textarea>
+          <label>Custom Database URL (optional override)</label>
+          <input id="fbDbUrlInput" type="text" placeholder="https://chat247support-default-rtdb.firebaseio.com" />
         </div>
         <div class="field">
           <label>New Admin Password (optional)</label>
@@ -287,15 +331,25 @@
 
   <script>
     const LS_KEYS = {
-      session: 'chat_session_v4',
-      adminPass: 'chat_admin_pass_v4',
-      agentPass: 'chat_agent_pass_v4',
-      fbConfig: 'chat_fb_config_v4',
-      localData: 'chat_local_data_v4'
+      session: 'chat_session_v5',
+      adminPass: 'chat_admin_pass_v5',
+      agentPass: 'chat_agent_pass_v5',
+      fbDbUrl: 'chat_fb_dburl_v5'
+    };
+
+    // Permanent Firebase Config
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD5YEVVGu20eGxapjQjieG0uPotq0IoB_M",
+      authDomain: "chat247support.firebaseapp.com",
+      databaseURL: "https://chat247support-default-rtdb.firebaseio.com",
+      projectId: "chat247support",
+      storageBucket: "chat247support.firebasestorage.app",
+      messagingSenderId: "300711791750",
+      appId: "1:300711791750:web:c849e27cc442ea51d75507",
+      measurementId: "G-XBK5EXZHB8"
     };
 
     let db = null;
-    let usingFirebase = false;
     let currentRole = null;
     let currentSession = null;
     let activeClientId = null;
@@ -304,6 +358,11 @@
     let unsubList = null;
     let unsubChat = null;
     let lastMsgCount = 0;
+
+    // Voice recording state
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordingSide = null;
 
     function playPing() {
       try {
@@ -322,29 +381,12 @@
     }
 
     function initFirebase() {
-      const saved = localStorage.getItem(LS_KEYS.fbConfig);
-      if (!saved) return;
-      try {
-        const cfg = JSON.parse(saved);
-        if (cfg && cfg.databaseURL) {
-          firebase.initializeApp(cfg);
-          db = firebase.database();
-          usingFirebase = true;
-          document.getElementById('connBadge').innerHTML = '<span class="status-dot online"></span>Live Sync';
-        }
-      } catch (e) { console.warn('Invalid Firebase config', e); }
+      const customUrl = localStorage.getItem(LS_KEYS.fbDbUrl);
+      const cfg = { ...DEFAULT_FIREBASE_CONFIG };
+      if (customUrl) cfg.databaseURL = customUrl;
+      firebase.initializeApp(cfg);
+      db = firebase.database();
     }
-
-    window.addEventListener('storage', (e) => {
-      if (e.key !== LS_KEYS.localData || usingFirebase) return;
-      const d = getLocalData();
-      if (currentRole === 'client' && currentSession) {
-        renderMessages('clientMessages', d[currentSession.id]?.messages || {}, 'client', currentSession.id, true);
-      } else if (currentRole === 'admin' || currentRole === 'agent') {
-        renderClientList(d);
-        if (activeClientId) renderMessages('staffMessages', d[activeClientId]?.messages || {}, currentRole, activeClientId, true);
-      }
-    });
 
     function switchTab(tab) {
       document.getElementById('tabClient').classList.toggle('active', tab === 'client');
@@ -354,8 +396,6 @@
     }
 
     function sanitizeId(str) { return str.trim().replace(/[^a-zA-Z0-9_-]/g, '_'); }
-    function getLocalData() { try { return JSON.parse(localStorage.getItem(LS_KEYS.localData) || '{}'); } catch { return {}; } }
-    function setLocalData(d) { localStorage.setItem(LS_KEYS.localData, JSON.stringify(d)); }
 
     function loginClient() {
       const rawId = document.getElementById('clientIdInput').value.trim();
@@ -366,13 +406,7 @@
       const cid = sanitizeId(rawId);
       const session = { role: 'client', id: cid, rawId, name };
       localStorage.setItem(LS_KEYS.session, JSON.stringify(session));
-      if (usingFirebase) {
-        db.ref('chats/' + cid + '/meta').update({ rawId, name, lastActive: Date.now() });
-      } else {
-        const d = getLocalData();
-        if (!d[cid]) d[cid] = { meta: { rawId, name, lastActive: Date.now(), unreadForStaff: 0 }, messages: {} };
-        setLocalData(d);
-      }
+      db.ref('chats/' + cid + '/meta').update({ rawId, name, lastActive: Date.now() });
       openClientChat(session);
     }
 
@@ -405,31 +439,18 @@
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('staffChatView').classList.add('hidden');
       document.getElementById('clientChatView').classList.remove('hidden');
-      document.getElementById('clientLocalBanner').classList.toggle('hidden', usingFirebase);
-      document.getElementById('clientHeaderSub').textContent = 'ID: ' + session.rawId + (usingFirebase ? ' • Real-time Online' : ' • Local Tab Sync');
+      document.getElementById('clientHeaderSub').textContent = 'ID: ' + session.rawId + ' • Live Online';
 
-      if (usingFirebase) {
-        const ref = db.ref('chats/' + session.id + '/messages');
-        if (unsubClient) unsubClient.off();
-        unsubClient = ref;
-        ref.on('value', snap => {
-          const msgs = snap.val() || {};
-          renderMessages('clientMessages', msgs, 'client', session.id, true);
-          Object.entries(msgs).forEach(([k, m]) => {
-            if (m.sender !== 'client' && !m.seen) db.ref('chats/' + session.id + '/messages/' + k).update({ seen: true });
-          });
+      const ref = db.ref('chats/' + session.id + '/messages');
+      if (unsubClient) unsubClient.off();
+      unsubClient = ref;
+      ref.on('value', snap => {
+        const msgs = snap.val() || {};
+        renderMessages('clientMessages', msgs, 'client', session.id, true);
+        Object.entries(msgs).forEach(([k, m]) => {
+          if (m.sender !== 'client' && !m.seen) db.ref('chats/' + session.id + '/messages/' + k).update({ seen: true });
         });
-      } else {
-        const d = getLocalData();
-        let changed = false;
-        if (d[session.id]?.messages) {
-          Object.values(d[session.id].messages).forEach(m => {
-            if (m.sender !== 'client' && !m.seen) { m.seen = true; changed = true; }
-          });
-          if (changed) setLocalData(d);
-        }
-        renderMessages('clientMessages', d[session.id]?.messages || {}, 'client', session.id, false);
-      }
+      });
     }
 
     function sendClientMsg() {
@@ -439,28 +460,71 @@
       const msg = { sender: 'client', text, ts: Date.now(), seen: false };
       input.value = '';
 
-      if (usingFirebase) {
-        db.ref('chats/' + currentSession.id + '/messages').push(msg);
-        db.ref('chats/' + currentSession.id + '/meta').transaction(meta => {
-          meta = meta || { rawId: currentSession.rawId, name: currentSession.name };
-          meta.lastActive = Date.now();
-          meta.lastMsg = text;
-          meta.deletedByAgent = false;
-          meta.completed = false;
-          meta.unreadForStaff = (meta.unreadForStaff || 0) + 1;
-          return meta;
-        });
-      } else {
-        const d = getLocalData();
-        if (!d[currentSession.id]) d[currentSession.id] = { meta: { rawId: currentSession.rawId, name: currentSession.name }, messages: {} };
-        d[currentSession.id].meta.lastActive = Date.now();
-        d[currentSession.id].meta.lastMsg = text;
-        d[currentSession.id].meta.deletedByAgent = false;
-        d[currentSession.id].meta.completed = false;
-        d[currentSession.id].meta.unreadForStaff = (d[currentSession.id].meta.unreadForStaff || 0) + 1;
-        d[currentSession.id].messages['m_' + Date.now()] = msg;
-        setLocalData(d);
-        renderMessages('clientMessages', d[currentSession.id].messages, 'client', currentSession.id, false);
+      db.ref('chats/' + currentSession.id + '/messages').push(msg);
+      db.ref('chats/' + currentSession.id + '/meta').transaction(meta => {
+        meta = meta || { rawId: currentSession.rawId, name: currentSession.name };
+        meta.lastActive = Date.now();
+        meta.lastMsg = text;
+        meta.deletedByAgent = false;
+        meta.completed = false;
+        meta.unreadForStaff = (meta.unreadForStaff || 0) + 1;
+        return meta;
+      });
+    }
+
+    async function toggleVoiceRecord(side) {
+      const btn = document.getElementById(side === 'client' ? 'clientMicBtn' : 'staffMicBtn');
+      if (side === 'staff' && !activeClientId) {
+        alert('Pehle koi client chat select karein.');
+        return;
+      }
+
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        btn.classList.remove('recording');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        recordingSide = side;
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64Audio = reader.result;
+            const msg = { sender: recordingSide === 'client' ? 'client' : currentRole, audio: base64Audio, text: '🎙 Voice message', ts: Date.now(), seen: false };
+            if (recordingSide === 'client') {
+              db.ref('chats/' + currentSession.id + '/messages').push(msg);
+              db.ref('chats/' + currentSession.id + '/meta').transaction(meta => {
+                meta = meta || { rawId: currentSession.rawId, name: currentSession.name };
+                meta.lastActive = Date.now();
+                meta.lastMsg = '🎙 Voice message';
+                meta.deletedByAgent = false;
+                meta.completed = false;
+                meta.unreadForStaff = (meta.unreadForStaff || 0) + 1;
+                return meta;
+              });
+            } else if (activeClientId) {
+              db.ref('chats/' + activeClientId + '/messages').push(msg);
+              db.ref('chats/' + activeClientId + '/meta').update({ lastActive: Date.now(), lastMsg: '🎙 Voice message' });
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        btn.classList.add('recording');
+      } catch (err) {
+        alert('Mic access nahi mila. Browser settings mein microphone allow karein.');
       }
     }
 
@@ -470,18 +534,13 @@
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('clientChatView').classList.add('hidden');
       document.getElementById('staffChatView').classList.remove('hidden');
-      document.getElementById('staffLocalBanner').classList.toggle('hidden', usingFirebase);
       document.getElementById('staffPanelTitle').textContent = (currentRole === 'admin' ? 'Admin' : 'Agent') + ' — Chat247support';
       document.getElementById('settingsBtn').classList.toggle('hidden', currentRole !== 'admin');
 
-      if (usingFirebase) {
-        const ref = db.ref('chats');
-        if (unsubList) unsubList.off();
-        unsubList = ref;
-        ref.on('value', snap => renderClientList(snap.val() || {}));
-      } else {
-        renderClientList(getLocalData());
-      }
+      const ref = db.ref('chats');
+      if (unsubList) unsubList.off();
+      unsubList = ref;
+      ref.on('value', snap => renderClientList(snap.val() || {}));
     }
 
     function updateCompleteButtonUI(isCompleted) {
@@ -533,32 +592,17 @@
       document.getElementById('completeChatBtn').classList.remove('hidden');
       updateCompleteButtonUI(!!meta.completed);
 
-      if (usingFirebase) {
-        db.ref('chats/' + cid + '/meta').update({ unreadForStaff: 0 });
-        if (unsubChat) unsubChat.off();
-        const ref = db.ref('chats/' + cid + '/messages');
-        unsubChat = ref;
-        ref.on('value', snap => {
-          const msgs = snap.val() || {};
-          renderMessages('staffMessages', msgs, currentRole, cid, true);
-          Object.entries(msgs).forEach(([k, m]) => {
-            if (m.sender === 'client' && !m.seen) db.ref('chats/' + cid + '/messages/' + k).update({ seen: true });
-          });
+      db.ref('chats/' + cid + '/meta').update({ unreadForStaff: 0 });
+      if (unsubChat) unsubChat.off();
+      const ref = db.ref('chats/' + cid + '/messages');
+      unsubChat = ref;
+      ref.on('value', snap => {
+        const msgs = snap.val() || {};
+        renderMessages('staffMessages', msgs, currentRole, cid, true);
+        Object.entries(msgs).forEach(([k, m]) => {
+          if (m.sender === 'client' && !m.seen) db.ref('chats/' + cid + '/messages/' + k).update({ seen: true });
         });
-      } else {
-        const d = getLocalData();
-        if (d[cid]) {
-          d[cid].meta.unreadForStaff = 0;
-          if (d[cid].messages) {
-            Object.values(d[cid].messages).forEach(m => {
-              if (m.sender === 'client' && !m.seen) m.seen = true;
-            });
-          }
-          setLocalData(d);
-          renderClientList(d);
-        }
-        renderMessages('staffMessages', d[cid]?.messages || {}, currentRole, cid, false);
-      }
+      });
     }
 
     function toggleChatCompleted() {
@@ -566,12 +610,7 @@
       const newStatus = !activeChatMeta.completed;
       activeChatMeta.completed = newStatus;
       updateCompleteButtonUI(newStatus);
-      if (usingFirebase) {
-        db.ref('chats/' + activeClientId + '/meta').update({ completed: newStatus, completedAt: newStatus ? Date.now() : null });
-      } else {
-        const d = getLocalData();
-        if (d[activeClientId]) { d[activeClientId].meta.completed = newStatus; setLocalData(d); renderClientList(d); }
-      }
+      db.ref('chats/' + activeClientId + '/meta').update({ completed: newStatus, completedAt: newStatus ? Date.now() : null });
     }
 
     function sendStaffMsg() {
@@ -582,40 +621,16 @@
       const msg = { sender: currentRole, text, ts: Date.now(), seen: false };
       input.value = '';
 
-      if (usingFirebase) {
-        db.ref('chats/' + activeClientId + '/messages').push(msg);
-        db.ref('chats/' + activeClientId + '/meta').update({ lastActive: Date.now(), lastMsg: text });
-      } else {
-        const d = getLocalData();
-        if (!d[activeClientId]) return;
-        d[activeClientId].meta.lastActive = Date.now();
-        d[activeClientId].meta.lastMsg = text;
-        d[activeClientId].messages['m_' + Date.now()] = msg;
-        setLocalData(d);
-        renderMessages('staffMessages', d[activeClientId].messages, currentRole, activeClientId, false);
-      }
+      db.ref('chats/' + activeClientId + '/messages').push(msg);
+      db.ref('chats/' + activeClientId + '/meta').update({ lastActive: Date.now(), lastMsg: text });
     }
 
     function deleteMessage(cid, msgKey) {
       if (!confirm('Is message ko delete karna chahte hain?')) return;
       if (currentRole === 'admin') {
-        if (usingFirebase) db.ref('chats/' + cid + '/messages/' + msgKey).remove();
-        else {
-          const d = getLocalData();
-          if (d[cid]?.messages) delete d[cid].messages[msgKey];
-          setLocalData(d);
-          renderMessages('staffMessages', d[cid]?.messages || {}, currentRole, cid, false);
-        }
+        db.ref('chats/' + cid + '/messages/' + msgKey).remove();
       } else if (currentRole === 'agent') {
-        if (usingFirebase) db.ref('chats/' + cid + '/messages/' + msgKey).update({ deletedByAgent: true, deletedAt: Date.now() });
-        else {
-          const d = getLocalData();
-          if (d[cid]?.messages?.[msgKey]) {
-            d[cid].messages[msgKey].deletedByAgent = true;
-            setLocalData(d);
-            renderMessages('staffMessages', d[cid].messages, currentRole, cid, false);
-          }
-        }
+        db.ref('chats/' + cid + '/messages/' + msgKey).update({ deletedByAgent: true, deletedAt: Date.now() });
       }
     }
 
@@ -627,21 +642,9 @@
       if (!confirm(warn)) return;
 
       if (currentRole === 'admin') {
-        if (usingFirebase) db.ref('chats/' + activeClientId).remove();
-        else {
-          const d = getLocalData();
-          delete d[activeClientId];
-          setLocalData(d);
-          renderClientList(d);
-        }
+        db.ref('chats/' + activeClientId).remove();
       } else {
-        if (usingFirebase) db.ref('chats/' + activeClientId + '/meta').update({ deletedByAgent: true, deletedAt: Date.now() });
-        else {
-          const d = getLocalData();
-          if (d[activeClientId]) d[activeClientId].meta.deletedByAgent = true;
-          setLocalData(d);
-          renderClientList(d);
-        }
+        db.ref('chats/' + activeClientId + '/meta').update({ deletedByAgent: true, deletedAt: Date.now() });
       }
       activeClientId = null;
       document.getElementById('activeChatTitle').textContent = 'Select a client chat';
@@ -671,9 +674,16 @@
         if (m.deletedByAgent && viewerRole === 'admin') cls += ' deleted-admin-view';
         div.className = cls;
 
-        const textEl = document.createElement('div');
-        textEl.textContent = m.text;
-        div.appendChild(textEl);
+        if (m.audio) {
+          const audioEl = document.createElement('audio');
+          audioEl.controls = true;
+          audioEl.src = m.audio;
+          div.appendChild(audioEl);
+        } else {
+          const textEl = document.createElement('div');
+          textEl.textContent = m.text;
+          div.appendChild(textEl);
+        }
 
         const time = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
         const senderLabel = m.sender === 'admin' ? 'Admin' : (m.sender === 'agent' ? 'Agent' : 'Client');
@@ -715,15 +725,15 @@
     }
 
     function openSettings() {
-      document.getElementById('fbConfigInput').value = localStorage.getItem(LS_KEYS.fbConfig) || '';
+      document.getElementById('fbDbUrlInput').value = localStorage.getItem(LS_KEYS.fbDbUrl) || DEFAULT_FIREBASE_CONFIG.databaseURL;
       document.getElementById('settingsModal').classList.remove('hidden');
     }
     function closeSettings() { document.getElementById('settingsModal').classList.add('hidden'); }
     function saveSettings() {
-      const fb = document.getElementById('fbConfigInput').value.trim();
+      const dbUrl = document.getElementById('fbDbUrlInput').value.trim();
       const ap = document.getElementById('newAdminPass').value.trim();
       const agp = document.getElementById('newAgentPass').value.trim();
-      if (fb) localStorage.setItem(LS_KEYS.fbConfig, fb);
+      if (dbUrl) localStorage.setItem(LS_KEYS.fbDbUrl, dbUrl);
       if (ap) localStorage.setItem(LS_KEYS.adminPass, ap);
       if (agp) localStorage.setItem(LS_KEYS.agentPass, agp);
       location.reload();
