@@ -13,7 +13,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
     }
     .card {
       background: #1e293b;
@@ -26,13 +26,11 @@
     }
     .app-card {
       max-width: 960px;
-      height: calc(100dvh - 20px);
+      height: calc(100dvh - 16px);
       display: flex;
       flex-direction: column;
       border-radius: 16px;
     }
-
-    /* Hero Header */
     .hero-header {
       background: #0f172a;
       padding: 26px 20px 20px;
@@ -58,7 +56,6 @@
       display: inline-flex; align-items: center; gap: 5px;
     }
     .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-
     .header {
       background: #0f172a; padding: 10px 14px;
       display: flex; align-items: center; justify-content: space-between;
@@ -123,8 +120,6 @@
       min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
       display: inline-flex; align-items: center; justify-content: center;
     }
-
-    /* Badges */
     .badge { font-size: 9px; padding: 2px 5px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
     .b-pending { background: #334155; color: #e2e8f0; }
     .b-complaint { background: #f59e0b; color: #1c1917; }
@@ -145,7 +140,6 @@
       background: #1e293b; color: #f8fafc; border: 1px solid #475569;
       border-radius: 8px; padding: 4px 6px; font-size: 11px; outline: none;
     }
-
     .messages {
       flex: 1; padding: 12px; overflow-y: auto;
       display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth;
@@ -205,7 +199,7 @@
       color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Modern Glass SVG Icon Buttons (Camera, Mic, Emoji, Quick Reply) */
+    /* Modern Glass SVG Icon Buttons */
     .icon-btn {
       width: 38px; height: 38px; min-width: 38px; border-radius: 50%;
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -279,14 +273,14 @@
   <!-- LOGIN SCREEN -->
   <div id="loginView" class="card">
     <div class="hero-header">
-      <span class="conn-pill"><span class="status-dot"></span>Live Sync</span>
+      <span class="conn-pill"><span id="connDot" class="status-dot"></span>Live Sync</span>
       <div class="hero-icon">💬</div>
       <h1>Welcome to Chat247support</h1>
       <p>Customer care</p>
     </div>
     <div class="tabs">
-      <button id="tabClient" class="tab-btn active" onclick="switchTab('client')">Client Login</button>
-      <button id="tabStaff" class="tab-btn" onclick="switchTab('staff')">Admin / Agent</button>
+      <button type="button" id="tabClient" class="tab-btn active" onclick="switchTab('client')">Client Login</button>
+      <button type="button" id="tabStaff" class="tab-btn" onclick="switchTab('staff')">Admin / Agent</button>
     </div>
     <div id="clientForm" class="form-body">
       <div id="clientErr" class="error hidden"></div>
@@ -298,7 +292,7 @@
         <label>Your Name (optional)</label>
         <input id="clientNameInput" type="text" placeholder="e.g. Rahul" />
       </div>
-      <button class="btn" onclick="loginClient()">Start / Resume Chat →</button>
+      <button type="button" class="btn" onclick="loginClient()">Start / Resume Chat →</button>
       <p class="note">Koi password nahi chahiye. Aapki purani chat wahin se khulegi jahan chhodi thi.</p>
     </div>
     <div id="staffForm" class="form-body hidden">
@@ -311,7 +305,7 @@
         <label>Password</label>
         <input id="staffPassInput" type="password" placeholder="••••••" />
       </div>
-      <button class="btn" onclick="loginStaff()">Login</button>
+      <button type="button" class="btn" onclick="loginStaff()">Login</button>
       <p class="note">Sirf Admin ke dwara assign kiye gaye Agent ID se hi login hoga.</p>
     </div>
   </div>
@@ -323,23 +317,23 @@
         <h2>Chat247support • Customer care</h2>
         <small id="clientHeaderSub" style="color:#94a3b8; font-size:11px;"></small>
       </div>
-      <button class="btn-sm btn-ghost" onclick="logout()">Switch User</button>
+      <button type="button" class="btn-sm btn-ghost" onclick="logout()">Switch User</button>
     </div>
     <div id="clientMessages" class="messages"></div>
     <div id="clientEmojiDrawer" class="drawer hidden"></div>
     <div id="clientBlockedBanner" class="blocked-banner hidden">🚫 Your account has been blocked by support for policy violation.</div>
     <div id="clientComposer" class="composer">
-      <button class="icon-btn" title="Emoji" onclick="toggleDrawer('clientEmojiDrawer')">😊</button>
-      <button class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('clientPhotoInput').click()">
+      <button type="button" class="icon-btn" title="Emoji" onclick="toggleDrawer('clientEmojiDrawer')">😊</button>
+      <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('clientPhotoInput').click()">
         <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </button>
       <input id="clientPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event, 'client')" />
-      <button id="clientMicBtn" class="icon-btn mic-btn" title="Voice Message" onclick="toggleVoiceRecord('client')">
+      <button type="button" id="clientMicBtn" class="icon-btn mic-btn" title="Voice Message" onclick="toggleVoiceRecord('client')">
         <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
       </button>
       <span id="clientRecTimer" class="rec-timer hidden"><span class="rec-dot"></span>0:00</span>
       <input id="clientMsgInput" type="text" placeholder="Message likhein..." onkeydown="if(event.key==='Enter') sendClientMsg()" />
-      <button class="send-btn" onclick="sendClientMsg()">Send</button>
+      <button type="button" class="send-btn" onclick="sendClientMsg()">Send</button>
     </div>
   </div>
 
@@ -348,18 +342,18 @@
     <div class="header">
       <h2 id="staffPanelTitle">Admin — Chat247support</h2>
       <div style="display:flex; gap:5px;">
-        <button id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
-        <button class="btn-sm btn-danger" onclick="logout()">Logout</button>
+        <button type="button" id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
+        <button type="button" class="btn-sm btn-danger" onclick="logout()">Logout</button>
       </div>
     </div>
     <div class="chat-wrap">
       <div class="sidebar">
         <div class="filter-bar">
-          <button class="filter-chip active" data-f="all" onclick="setFilter('all', this)">All</button>
-          <button class="filter-chip" data-f="pending" onclick="setFilter('pending', this)">Pending</button>
-          <button class="filter-chip" data-f="complaint" onclick="setFilter('complaint', this)">Complaint</button>
-          <button class="filter-chip" data-f="completed" onclick="setFilter('completed', this)">Completed</button>
-          <button class="filter-chip" data-f="blocked" onclick="setFilter('blocked', this)">Blocked</button>
+          <button type="button" class="filter-chip active" data-f="all" onclick="setFilter('all', this)">All</button>
+          <button type="button" class="filter-chip" data-f="pending" onclick="setFilter('pending', this)">Pending</button>
+          <button type="button" class="filter-chip" data-f="complaint" onclick="setFilter('complaint', this)">Complaint</button>
+          <button type="button" class="filter-chip" data-f="completed" onclick="setFilter('completed', this)">Completed</button>
+          <button type="button" class="filter-chip" data-f="blocked" onclick="setFilter('blocked', this)">Blocked</button>
         </div>
         <div id="clientList" class="client-list-scroll"></div>
       </div>
@@ -373,17 +367,17 @@
               <option value="complaint">⚠️ Complaint</option>
               <option value="completed">✅ Completed</option>
             </select>
-            <button id="selectModeBtn" class="btn-sm btn-ghost" onclick="toggleSelectMode()">☑ Select</button>
-            <button id="blockBtn" class="btn-sm btn-warn" onclick="toggleBlockClient()">🚫 Block</button>
-            <button class="btn-sm btn-danger" onclick="deleteEntireChat()">🗑 Chat</button>
+            <button type="button" id="selectModeBtn" class="btn-sm btn-ghost" onclick="toggleSelectMode()">☑ Select</button>
+            <button type="button" id="blockBtn" class="btn-sm btn-warn" onclick="toggleBlockClient()">🚫 Block</button>
+            <button type="button" class="btn-sm btn-danger" onclick="deleteEntireChat()">🗑 Chat</button>
           </div>
         </div>
 
         <div id="selectBar" class="select-bar hidden">
           <span id="selectedCount">0 selected</span>
           <div style="display:flex; gap:6px;">
-            <button class="btn-sm btn-danger" onclick="deleteSelectedMessages()">🗑 Delete Selected</button>
-            <button class="btn-sm btn-ghost" onclick="toggleSelectMode()">Cancel</button>
+            <button type="button" class="btn-sm btn-danger" onclick="deleteSelectedMessages()">🗑 Delete Selected</button>
+            <button type="button" class="btn-sm btn-ghost" onclick="toggleSelectMode()">Cancel</button>
           </div>
         </div>
 
@@ -392,18 +386,18 @@
         <div id="staffEmojiDrawer" class="drawer hidden"></div>
 
         <div class="composer">
-          <button class="icon-btn" title="Quick Reply" onclick="toggleDrawer('quickReplyDrawer')">⚡</button>
-          <button class="icon-btn" title="Emoji" onclick="toggleDrawer('staffEmojiDrawer')">😊</button>
-          <button class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('staffPhotoInput').click()">
+          <button type="button" class="icon-btn" title="Quick Reply" onclick="toggleDrawer('quickReplyDrawer')">⚡</button>
+          <button type="button" class="icon-btn" title="Emoji" onclick="toggleDrawer('staffEmojiDrawer')">😊</button>
+          <button type="button" class="icon-btn cam-btn" title="Send Photo" onclick="document.getElementById('staffPhotoInput').click()">
             <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </button>
           <input id="staffPhotoInput" type="file" accept="image/*" class="hidden" onchange="sendPhoto(event, 'staff')" />
-          <button id="staffMicBtn" class="icon-btn mic-btn" title="Voice Reply" onclick="toggleVoiceRecord('staff')">
+          <button type="button" id="staffMicBtn" class="icon-btn mic-btn" title="Voice Reply" onclick="toggleVoiceRecord('staff')">
             <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
           </button>
           <span id="staffRecTimer" class="rec-timer hidden"><span class="rec-dot"></span>0:00</span>
           <input id="staffMsgInput" type="text" placeholder="Reply likhein..." onkeydown="if(event.key==='Enter') sendStaffMsg()" />
-          <button class="send-btn" onclick="sendStaffMsg()">Reply</button>
+          <button type="button" class="send-btn" onclick="sendStaffMsg()">Reply</button>
         </div>
       </div>
     </div>
@@ -414,7 +408,7 @@
     <div class="card">
       <div class="header">
         <h2>Admin Settings & Agents</h2>
-        <button class="btn-sm btn-ghost" onclick="closeSettings()">✕</button>
+        <button type="button" class="btn-sm btn-ghost" onclick="closeSettings()">✕</button>
       </div>
       <div class="form-body">
         <div class="field">
@@ -425,7 +419,7 @@
           <label>New Admin Password (optional)</label>
           <input id="newAdminPass" type="password" placeholder="Leave blank to keep current" />
         </div>
-        <button class="btn" onclick="saveSettings()">Save Settings</button>
+        <button type="button" class="btn" onclick="saveSettings()">Save Settings</button>
 
         <hr style="border:0; border-top:1px solid #334155; margin:16px 0;">
 
@@ -451,9 +445,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const LS = {
-      session: 'c247_session_v7',
-      adminPass: 'c247_admin_pass_v7',
-      quickReplies: 'c247_qr_v7'
+      session: 'c247_session_v8',
+      adminPass: 'c247_admin_pass_v8',
+      quickReplies: 'c247_qr_v8'
     };
 
     const DEFAULT_QR = [
@@ -476,8 +470,13 @@
       measurementId: "G-XBK5EXZHB8"
     };
 
-    firebase.initializeApp(FIREBASE_CONFIG);
-    const db = firebase.database();
+    let db = null;
+    try {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+    } catch (e) {
+      console.error('Firebase init error:', e);
+    }
 
     let currentRole = null, currentSession = null, activeClientId = null, activeChatMeta = {};
     let allChatsCache = {}, currentFilter = 'all';
@@ -505,9 +504,11 @@
     function buildDrawers() {
       ['clientEmojiDrawer', 'staffEmojiDrawer'].forEach(id => {
         const el = document.getElementById(id);
+        if (!el) return;
         el.innerHTML = '';
         EMOJIS.forEach(em => {
           const b = document.createElement('button');
+          b.type = 'button';
           b.className = 'emoji-btn'; b.textContent = em;
           b.onclick = () => {
             const inp = document.getElementById(id.startsWith('client') ? 'clientMsgInput' : 'staffMsgInput');
@@ -518,9 +519,11 @@
       });
 
       const qrEl = document.getElementById('quickReplyDrawer');
+      if (!qrEl) return;
       qrEl.innerHTML = '';
       getQR().forEach(text => {
         const b = document.createElement('button');
+        b.type = 'button';
         b.className = 'qr-chip'; b.textContent = text;
         b.onclick = () => {
           document.getElementById('staffMsgInput').value = text;
@@ -547,6 +550,7 @@
 
     function sanitizeId(s) { return s.trim().replace(/[^a-zA-Z0-9_-]/g, '_'); }
 
+    // Safe instant Client Login
     function loginClient() {
       const rawId = document.getElementById('clientIdInput').value.trim();
       const name = document.getElementById('clientNameInput').value.trim() || rawId;
@@ -560,9 +564,11 @@
       err.classList.add('hidden');
       const cid = sanitizeId(rawId);
       const s = { role: 'client', id: cid, rawId, name };
-      localStorage.setItem(LS.session, JSON.stringify(s));
-      db.ref('chats/' + cid + '/meta').update({ rawId, name, lastActive: Date.now() });
+      try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
       openClientChat(s);
+      if (db) {
+        db.ref('chats/' + cid + '/meta').update({ rawId, name, lastActive: Date.now() }).catch(e => console.error(e));
+      }
     }
 
     async function loginStaff() {
@@ -577,16 +583,20 @@
         return;
       }
 
-      // Admin Login
       if (u === 'admin' && p === adminPass) {
         err.classList.add('hidden');
         const s = { role: 'admin', agentId: 'admin', agentName: 'Admin' };
-        localStorage.setItem(LS.session, JSON.stringify(s));
+        try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
         openStaffChat(s);
         return;
       }
 
-      // Assigned Agent Login (Checked in Firebase)
+      if (!db) {
+        err.textContent = 'Firebase database connect nahi hua.';
+        err.classList.remove('hidden');
+        return;
+      }
+
       try {
         const snap = await db.ref('agents/' + sanitizeId(u)).once('value');
         const ag = snap.val();
@@ -607,10 +617,10 @@
         }
         err.classList.add('hidden');
         const s = { role: 'agent', agentId: u, agentName: ag.name || u };
-        localStorage.setItem(LS.session, JSON.stringify(s));
+        try { localStorage.setItem(LS.session, JSON.stringify(s)); } catch (e) {}
         openStaffChat(s);
       } catch (e) {
-        err.textContent = 'Database check karne mein error aaya.';
+        err.textContent = 'Database error: Firebase Rules check karein.';
         err.classList.remove('hidden');
       }
     }
@@ -622,6 +632,7 @@
       document.getElementById('clientChatView').classList.remove('hidden');
       document.getElementById('clientHeaderSub').textContent = 'ID: ' + s.rawId + ' • Live Online';
 
+      if (!db) return;
       if (unsubClientMeta) unsubClientMeta.off();
       unsubClientMeta = db.ref('chats/' + s.id + '/meta');
       unsubClientMeta.on('value', snap => {
@@ -658,6 +669,7 @@
       document.getElementById('staffPanelTitle').textContent = label + ' — Chat247support';
       document.getElementById('settingsBtn').classList.toggle('hidden', currentRole !== 'admin');
 
+      if (!db) return;
       if (unsubList) unsubList.off();
       unsubList = db.ref('chats');
       unsubList.on('value', snap => {
@@ -763,6 +775,7 @@
     }
 
     function pushMessage(cid, msgObj, previewText, fromClient) {
+      if (!db) { alert('Firebase connect nahi hai.'); return; }
       db.ref('chats/' + cid + '/messages').push(msgObj);
       if (fromClient) {
         db.ref('chats/' + cid + '/meta').transaction(m => {
@@ -782,4 +795,259 @@
     function sendPhoto(event, side) {
       const file = event.target.files[0]; if (!file) return;
       event.target.value = '';
-      if (side === 'staff' && !activeClientId
+      if (side === 'staff' && !activeClientId) { alert('Pehle client chat select karein.'); return; }
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 720;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const cid = side === 'client' ? currentSession.id : activeClientId;
+          const senderName = side === 'client' ? currentSession.name : (currentRole === 'admin' ? 'Admin' : (currentSession.agentName || 'Agent'));
+          pushMessage(cid, { sender: side === 'client' ? 'client' : currentRole, senderName, image: dataUrl, text: '📷 Photo', ts: Date.now(), seen: false }, '📷 Photo', side === 'client');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleVoiceRecord(side) {
+      const btn = document.getElementById(side === 'client' ? 'clientMicBtn' : 'staffMicBtn');
+      const timerEl = document.getElementById(side === 'client' ? 'clientRecTimer' : 'staffRecTimer');
+      if (side === 'staff' && !activeClientId) { alert('Pehle client chat select karein.'); return; }
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        btn.classList.remove('recording');
+        clearInterval(recTimerInterval);
+        timerEl.classList.add('hidden');
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream); audioChunks = []; recordingSide = side;
+        recSeconds = 0;
+        timerEl.innerHTML = '<span class="rec-dot"></span>0:00';
+        timerEl.classList.remove('hidden');
+        recTimerInterval = setInterval(() => {
+          recSeconds++;
+          const m = Math.floor(recSeconds / 60), s = String(recSeconds % 60).padStart(2, '0');
+          timerEl.innerHTML = `<span class="rec-dot"></span>${m}:${s}`;
+        }, 1000);
+
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const r = new FileReader();
+          r.onloadend = () => {
+            const cid = recordingSide === 'client' ? currentSession.id : activeClientId;
+            const senderName = recordingSide === 'client' ? currentSession.name : (currentRole === 'admin' ? 'Admin' : (currentSession.agentName || 'Agent'));
+            pushMessage(cid, { sender: recordingSide === 'client' ? 'client' : currentRole, senderName, audio: r.result, text: '🎙 Voice message', ts: Date.now(), seen: false }, '🎙 Voice message', recordingSide === 'client');
+          };
+          r.readAsDataURL(new Blob(audioChunks, { type: 'audio/webm' }));
+        };
+        mediaRecorder.start(); btn.classList.add('recording');
+      } catch {
+        clearInterval(recTimerInterval);
+        timerEl.classList.add('hidden');
+        alert('Browser settings mein microphone allow karein.');
+      }
+    }
+
+    function toggleSelectMode() {
+      selectMode = !selectMode; selectedKeys.clear();
+      document.getElementById('selectBar').classList.toggle('hidden', !selectMode);
+      document.getElementById('selectedCount').textContent = '0 selected';
+      if (activeClientId) {
+        db.ref('chats/' + activeClientId + '/messages').once('value', snap => {
+          renderMessages('staffMessages', snap.val() || {}, currentRole, activeClientId, false);
+        });
+      }
+    }
+
+    function deleteSelectedMessages() {
+      if (!activeClientId || !selectedKeys.size) return;
+      if (!confirm(selectedKeys.size + ' messages delete karne hain?')) return;
+      selectedKeys.forEach(k => {
+        if (currentRole === 'admin') db.ref('chats/' + activeClientId + '/messages/' + k).remove();
+        else db.ref('chats/' + activeClientId + '/messages/' + k).update({ deletedByAgent: true, deletedAt: Date.now() });
+      });
+      toggleSelectMode();
+    }
+
+    function deleteMessage(cid, key) {
+      if (!confirm('Message delete karein?')) return;
+      if (currentRole === 'admin') db.ref('chats/' + cid + '/messages/' + key).remove();
+      else db.ref('chats/' + cid + '/messages/' + key).update({ deletedByAgent: true, deletedAt: Date.now() });
+    }
+
+    function deleteEntireChat() {
+      if (!activeClientId) return;
+      const warn = currentRole === 'admin' ? 'Puri chat permanently delete karni hai?' : 'Chat delete karni hai? (Admin ise dekh sakta hai)';
+      if (!confirm(warn)) return;
+      if (currentRole === 'admin') db.ref('chats/' + activeClientId).remove();
+      else db.ref('chats/' + activeClientId + '/meta').update({ deletedByAgent: true, deletedAt: Date.now() });
+      activeClientId = null;
+      document.getElementById('activeChatTitle').textContent = 'Select a client chat';
+      document.getElementById('chatActions').classList.add('hidden');
+      document.getElementById('staffMessages').innerHTML = '';
+    }
+
+    function renderMessages(containerId, msgsObj, viewerRole, cid, allowSound) {
+      const box = document.getElementById(containerId);
+      const entries = Object.entries(msgsObj)
+        .filter(([_, m]) => viewerRole === 'admin' || !m.deletedByAgent)
+        .sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+
+      if (allowSound && entries.length > lastMsgCount && lastMsgCount > 0) {
+        const newest = entries[entries.length - 1][1];
+        const incoming = (viewerRole === 'client' && newest.sender !== 'client') || (viewerRole !== 'client' && newest.sender === 'client');
+        if (incoming) playPing();
+      }
+      lastMsgCount = entries.length;
+
+      box.innerHTML = '';
+      entries.forEach(([key, m]) => {
+        const isClientMsg = m.sender === 'client';
+        const div = document.createElement('div');
+        div.className = 'msg ' + (isClientMsg ? 'client' : 'staff')
+          + (m.deletedByAgent && viewerRole === 'admin' ? ' deleted-admin-view' : '')
+          + (selectedKeys.has(key) ? ' selected-msg' : '');
+
+        if (viewerRole !== 'client' && selectMode) {
+          const chk = document.createElement('input');
+          chk.type = 'checkbox'; chk.className = 'msg-chk'; chk.checked = selectedKeys.has(key);
+          chk.onchange = () => {
+            if (chk.checked) selectedKeys.add(key); else selectedKeys.delete(key);
+            div.classList.toggle('selected-msg', chk.checked);
+            document.getElementById('selectedCount').textContent = selectedKeys.size + ' selected';
+          };
+          div.appendChild(chk);
+        }
+
+        if (m.image) {
+          const img = document.createElement('img'); img.src = m.image; img.className = 'chat-photo';
+          img.onclick = () => window.open(m.image, '_blank');
+          div.appendChild(img);
+        } else if (m.audio) {
+          const au = document.createElement('audio'); au.controls = true; au.src = m.audio;
+          div.appendChild(au);
+        } else {
+          const tx = document.createElement('span'); tx.textContent = m.text;
+          div.appendChild(tx);
+        }
+
+        const meta = document.createElement('div'); meta.className = 'meta';
+        const left = document.createElement('span');
+        const t = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+        const senderLabel = m.senderName || (m.sender === 'admin' ? 'Admin' : m.sender === 'agent' ? 'Agent' : 'Client');
+        left.textContent = senderLabel + (t ? ' • ' + t : '');
+
+        const isMine = (viewerRole === 'client' && isClientMsg) || (viewerRole !== 'client' && m.sender === viewerRole);
+        if (isMine) {
+          const tk = document.createElement('span'); tk.className = 'tick' + (m.seen ? ' seen' : '');
+          tk.textContent = m.seen ? '✓✓' : '✓'; left.appendChild(tk);
+        }
+        if (m.deletedByAgent && viewerRole === 'admin') {
+          const bd = document.createElement('span'); bd.className = 'badge b-del'; bd.textContent = 'Deleted by Agent';
+          left.appendChild(bd);
+        }
+        meta.appendChild(left);
+
+        if (viewerRole !== 'client') {
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'del-btn'; del.textContent = '🗑';
+          del.onclick = () => deleteMessage(cid, key);
+          meta.appendChild(del);
+        }
+        div.appendChild(meta);
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Admin Settings & Agent Management
+    function openSettings() {
+      document.getElementById('qrInput').value = getQR().join('\n');
+      document.getElementById('settingsModal').classList.remove('hidden');
+      loadAgentsList();
+    }
+    function closeSettings() { document.getElementById('settingsModal').classList.add('hidden'); }
+    function saveSettings() {
+      const qrs = document.getElementById('qrInput').value.split('\n').map(x => x.trim()).filter(Boolean);
+      if (qrs.length) localStorage.setItem(LS.quickReplies, JSON.stringify(qrs));
+      const ap = document.getElementById('newAdminPass').value.trim();
+      if (ap) localStorage.setItem(LS.adminPass, ap);
+      buildDrawers(); closeSettings();
+    }
+
+    function createAgent() {
+      const rawId = document.getElementById('newAgentId').value.trim().toLowerCase();
+      const name = document.getElementById('newAgentName').value.trim() || rawId;
+      const pass = document.getElementById('newAgentPassInput').value.trim();
+      if (!rawId || !pass) { alert('Agent ID aur Password dono dalein.'); return; }
+      if (rawId === 'admin') { alert('"admin" ID reserved hai, koi dusra ID dalein.'); return; }
+      const id = sanitizeId(rawId);
+      db.ref('agents/' + id).set({ id: rawId, name, password: pass, active: true, createdAt: Date.now() }).then(() => {
+        document.getElementById('newAgentId').value = '';
+        document.getElementById('newAgentName').value = '';
+        document.getElementById('newAgentPassInput').value = '';
+        loadAgentsList();
+      });
+    }
+
+    function toggleAgentStatus(id, currentActive) {
+      db.ref('agents/' + id).update({ active: !currentActive }).then(loadAgentsList);
+    }
+
+    function deleteAgent(id) {
+      if (!confirm('Is Agent ID ko permanently delete karna hai?')) return;
+      db.ref('agents/' + id).remove().then(loadAgentsList);
+    }
+
+    function loadAgentsList() {
+      const box = document.getElementById('agentListBox');
+      if (!box || !db) return;
+      db.ref('agents').once('value', snap => {
+        const data = snap.val() || {};
+        const keys = Object.keys(data);
+        if (!keys.length) { box.innerHTML = '<div style="color:#94a3b8;">Abhi koi agent assign nahi hai.</div>'; return; }
+        box.innerHTML = '';
+        keys.forEach(k => {
+          const ag = data[k];
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #1e293b;gap:6px;';
+          row.innerHTML = `
+            <div>
+              <strong>${ag.name}</strong> <span style="color:#38bdf8;">(${ag.id})</span>
+              <span class="badge ${ag.active !== false ? 'b-completed' : 'b-blocked'}">${ag.active !== false ? 'Active' : 'Disabled'}</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn-sm ${ag.active !== false ? 'btn-warn' : 'btn-ok'}" onclick="toggleAgentStatus('${k}', ${ag.active !== false})">${ag.active !== false ? 'Disable' : 'Enable'}</button>
+              <button type="button" class="btn-sm btn-danger" onclick="deleteAgent('${k}')">🗑</button>
+            </div>
+          `;
+          box.appendChild(row);
+        });
+      });
+    }
+
+    function logout() {
+      try { localStorage.removeItem(LS.session); } catch (e) {}
+      location.reload();
+    }
+
+    buildDrawers();
+    try {
+      const saved = localStorage.getItem(LS.session);
+      if (saved) {
+        const s = JSON.parse(saved);
+        if (s.role === 'client') openClientChat(s);
+        else if (s.role === 'admin' || s.role === 'agent') openStaffChat(s);
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
