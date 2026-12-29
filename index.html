@@ -142,9 +142,10 @@
       <div id="clientErr" class="error hidden"></div>
       <div class="field"><label>Mobile Number / User ID</label><input id="clientIdInput" type="text" placeholder="e.g. 9876543210" autocomplete="tel" /></div>
       <div class="field"><label>Your Name (optional)</label><input id="clientNameInput" type="text" placeholder="e.g. Rahul" /></div>
+      <div class="field"><label>4-Digit Chat PIN (Password)</label><input id="clientPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" /></div>
       <button type="button" class="btn" onclick="loginClient()">Start / Resume Chat →</button>
       <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="triggerInstallApp()">📲 Install App / Add to Home Screen</button>
-      <p class="note">Purani chat dekhne ke liye wahi ID/Number dalein. (7 din ki history safe rehti hai)</p>
+      <p class="note">Purani chat dekhne ke liye wahi ID aur 4-Digit PIN dalein. (7 din ki history safe rehti hai)</p>
     </div>
     <div id="staffForm" class="form-body hidden">
       <div id="staffErr" class="error hidden"></div>
@@ -388,6 +389,13 @@
             <button type="button" class="btn-sm btn-ok" onclick="saveClientCustomName()">Save</button>
           </div>
         </div>
+        <div id="profPinRow" class="field hidden" style="text-align:left">
+          <label>Client 4-Digit Login PIN (Admin Only)</label>
+          <div style="display:flex;gap:6px">
+            <input id="profPinInput" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" style="flex:1" />
+            <button type="button" class="btn-sm btn-warn" onclick="resetClientPin()">Reset PIN</button>
+          </div>
+        </div>
         <div style="background:#202c33;border-radius:10px;padding:12px;text-align:left;font-size:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;justify-content:space-between"><span style="color:#8696a0">Status</span><strong id="profStatus" style="color:#00a884">Pending</strong></div>
           <div style="display:flex;justify-content:space-between"><span style="color:#8696a0">Assigned To</span><strong id="profAssigned" style="color:#60a5fa">Unassigned</strong></div>
@@ -457,10 +465,9 @@
     function getAgents(){if(agentsList.length)return agentsList;try{return JSON.parse(localStorage.getItem(LS.agents))||[];}catch{return [];}}
 
     function cleanupExpiredMessages(cid, msgs, role){
-      if(!msgs)return;
+      if(!msgs || role!=='admin')return;
       const now=Date.now();
-      const maxAge=(role==='admin')?getRetentionMs('admin'):getRetentionMs('admin');
-      if(role!=='admin')return;
+      const maxAge=getRetentionMs('admin');
       Object.entries(msgs).forEach(([k,m])=>{
         if(m&&m.ts&&(now-m.ts)>maxAge){
           db.ref('chats/'+cid+'/messages/'+k).remove();
@@ -583,22 +590,32 @@
     async function loginClient(){
       const rawId=document.getElementById('clientIdInput').value.trim(),
             name=document.getElementById('clientNameInput').value.trim(),
+            pin=document.getElementById('clientPinInput').value.trim(),
             err=document.getElementById('clientErr');
       if(!rawId){err.textContent='Mobile Number ya User ID dalein.';err.classList.remove('hidden');return;}
+      if(!/^\d{4}$/.test(pin)){err.textContent='4-digit ka numeric PIN dalein (e.g. 1234).';err.classList.remove('hidden');return;}
       err.classList.add('hidden');
       try{
         const cred=await auth.signInAnonymously();
         const chatKey=sanitizeClientKey(rawId);
         if('Notification'in window&&Notification.permission==='default')Notification.requestPermission();
-        localStorage.setItem(LS.clientId, rawId);
-        if(name) localStorage.setItem(LS.clientName, name);
         const snap=await db.ref('chats/'+chatKey+'/meta').once('value');
         const isNew=!snap.exists();
         const existing=snap.val()||{};
+
+        if(!isNew && existing.clientPin && existing.clientPin !== pin){
+          err.textContent='Wrong PIN';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        localStorage.setItem(LS.clientId, rawId);
+        if(name) localStorage.setItem(LS.clientName, name);
         const finalName=name||existing.name||rawId;
         await db.ref('chats/'+chatKey+'/meta').update({
           rawId,
           name:finalName,
+          clientPin:pin,
           lastActive:Date.now(),
           ownerUid:cred.user.uid
         });
@@ -906,6 +923,13 @@
       document.getElementById('profName').textContent=nm;
       document.getElementById('profId').textContent=m.rawId||activeClientId;
       document.getElementById('profCustomName').value=m.savedName||m.name||'';
+      const pinRow=document.getElementById('profPinRow');
+      if(currentRole==='admin'){
+        pinRow.classList.remove('hidden');
+        document.getElementById('profPinInput').value=m.clientPin||'';
+      }else{
+        pinRow.classList.add('hidden');
+      }
       const st=m.blocked?'Blocked':(m.status||(m.completed?'completed':'pending'));
       document.getElementById('profStatus').textContent=st.toUpperCase();
       document.getElementById('profAssigned').textContent=m.assignedTo?m.assignedTo:'Unassigned';
@@ -916,6 +940,15 @@
       document.getElementById('profileModal').classList.remove('hidden');
     }
     function closeClientProfile(){document.getElementById('profileModal').classList.add('hidden');}
+    function resetClientPin(){
+      if(!activeClientId||currentRole!=='admin')return;
+      const newPin=document.getElementById('profPinInput').value.trim();
+      if(!/^\d{4}$/.test(newPin)){alert('Sahi 4-digit numeric PIN dalein.');return;}
+      db.ref('chats/'+activeClientId+'/meta').update({clientPin:newPin}).then(()=>{
+        activeChatMeta.clientPin=newPin;
+        alert('✅ Client PIN update ho gaya: '+newPin);
+      });
+    }
     function saveClientCustomName(){
       if(!activeClientId)return;
       const sn=document.getElementById('profCustomName').value.trim();
