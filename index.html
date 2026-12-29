@@ -32,6 +32,8 @@
     .btn{width:100%;padding:12px;border:none;border-radius:8px;background:#00a884;color:#111b21;font-weight:700;font-size:14px;cursor:pointer}
     .btn-sm{padding:6px 10px;font-size:11px;width:auto;border-radius:8px;background:#00a884;border:none;color:#111b21;font-weight:700;cursor:pointer}
     .btn-danger{background:#ea0038;color:#fff}.btn-ghost{background:#2a3942;color:#e9edef}.btn-warn{background:#d97706;color:#fff}.btn-ok{background:#00a884;color:#111b21}.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111b21}
+    .btn-completed-green{background:#00a884;color:#111b21;font-weight:800;border:1px solid #00cf9d;box-shadow:0 0 8px rgba(0,168,132,.4)}
+    .btn-completed-green:hover{background:#00cf9d}
     .btn-complaint{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;box-shadow:0 0 12px rgba(239,68,68,.45);animation:compPulse 2s infinite}
     @keyframes compPulse{0%,100%{box-shadow:0 0 6px rgba(239,68,68,.45)}50%{box-shadow:0 0 16px rgba(249,115,22,.75)}}
     .note{font-size:12px;color:#8696a0;margin-top:10px;text-align:center}
@@ -245,6 +247,7 @@
               <option value="complaint">⚠️ Complaint</option>
               <option value="completed">✅ Completed</option>
             </select>
+            <button type="button" id="quickCompleteBtn" class="btn-sm btn-completed-green" onclick="markChatCompleted()">✅ Completed</button>
             <button type="button" class="btn-sm btn-ghost" onclick="toggleSelectMode()">☑ Select</button>
             <button type="button" id="blockBtn" class="btn-sm btn-warn" onclick="toggleBlockClient()">🚫 Block</button>
             <button type="button" class="btn-sm btn-danger" onclick="deleteEntireChat()">🗑 Chat</button>
@@ -650,9 +653,9 @@
       el.innerHTML='';
       const ids=Object.keys(allChatsCache).filter(cid=>{
         const m=allChatsCache[cid]?.meta||{};
+        // Shared queue: all agents see all active/pending chats (only hide chats deleted by agent)
         if(currentRole!=='admin'){
           if(m.deletedByAgent)return false;
-          if((m.assignedTo||'').toLowerCase()!==(currentSession.email||'').toLowerCase())return false;
         }
         const st=m.status||(m.completed?'completed':'pending');
         if(currentFilter==='unassigned'&&m.assignedTo)return false;
@@ -661,7 +664,7 @@
         if(q&&!(String(m.name||'').toLowerCase().includes(q)||String(m.rawId||'').toLowerCase().includes(q)))return false;
         return true;
       }).sort((a,b)=>(allChatsCache[b].meta?.lastActive||0)-(allChatsCache[a].meta?.lastActive||0));
-      if(!ids.length){el.innerHTML=`<div style="padding:14px;font-size:12px;color:#8696a0;text-align:center">${currentRole==='admin'?'No chats found':'Aapko abhi koi chat assign nahi ki gayi hai'}</div>`;return;}
+      if(!ids.length){el.innerHTML='<div style="padding:14px;font-size:12px;color:#8696a0;text-align:center">No chats found</div>';return;}
       ids.forEach(cid=>{
         const m=allChatsCache[cid].meta||{},st=m.status||(m.completed?'completed':'pending'),un=cid===activeClientId?0:(m.unreadForStaff||0);
         if(cid===activeClientId){activeChatMeta=m;syncTopBarUI();}
@@ -677,6 +680,12 @@
       document.getElementById('statusSelect').value=activeChatMeta.status||(activeChatMeta.completed?'completed':'pending');
       document.getElementById('blockBtn').textContent=activeChatMeta.blocked?'✅ Unblock':'🚫 Block';
       document.getElementById('staffTypingLbl').textContent=activeChatMeta.clientTyping?'typing...':(activeChatMeta.rawId||'');
+      const cBtn=document.getElementById('quickCompleteBtn');
+      if(cBtn){
+        const isDone=(activeChatMeta.status==='completed'||activeChatMeta.completed);
+        cBtn.textContent=isDone?'✔ Done':'✅ Completed';
+        cBtn.style.opacity=isDone?'0.6':'1';
+      }
       if(currentRole==='admin')populateAssignDropdown();
     }
 
@@ -723,6 +732,7 @@
     function sendClientMsg(){const i=document.getElementById('clientMsgInput'),t=i.value.trim();if(!t)return;i.value='';pushMessage(currentSession.id,{sender:'client',text:t,ts:Date.now(),seen:false},t,true);}
     function sendStaffMsg(){if(!activeClientId){alert('Pehle client chat select karein.');return;}const i=document.getElementById('staffMsgInput'),t=i.value.trim();if(!t)return;i.value='';const sn=currentRole==='admin'?'Admin':currentSession.agentName;pushMessage(activeClientId,{sender:currentRole,senderName:sn,text:t,ts:Date.now(),seen:false},t,false);}
     function changeChatStatus(v){if(activeClientId)db.ref('chats/'+activeClientId+'/meta').update({status:v,completed:v==='completed'});}
+    function markChatCompleted(){if(!activeClientId)return;db.ref('chats/'+activeClientId+'/meta').update({status:'completed',completed:true,unreadForStaff:0});}
     function toggleBlockClient(){if(!activeClientId)return;const n=!activeChatMeta.blocked;if(!confirm(n?'Block this client?':'Unblock this client?'))return;db.ref('chats/'+activeClientId+'/meta').update({blocked:n});}
 
     function sendPhoto(ev,side){
@@ -812,7 +822,24 @@
     function saveSettings(){const qrs=document.getElementById('qrInput').value.split('\n').map(x=>x.trim()).filter(Boolean);if(qrs.length)localStorage.setItem(LS.quickReplies,JSON.stringify(qrs));const w=document.getElementById('welcomeInput').value.trim();if(w)localStorage.setItem(LS.welcome,w);buildDrawers();closeSettings();}
     function openBulkModal(){document.getElementById('bulkStatus').textContent='';document.getElementById('bulkModal').classList.remove('hidden');}
     function closeBulkModal(){document.getElementById('bulkModal').classList.add('hidden');}
-    function sendBulkMessage(){const target=document.getElementById('bulkTarget').value,text=document.getElementById('bulkText').value.trim(),stEl=document.getElementById('bulkStatus');if(!text){alert('Enter message first.');return;}const ids=Object.keys(allChatsCache).filter(cid=>{const m=allChatsCache[cid]?.meta||{};if(m.blocked)return false;if(currentRole!=='admin'){if(m.deletedByAgent)return false;if((m.assignedTo||'').toLowerCase()!==(currentSession.email||'').toLowerCase())return false;}const st=m.status||(m.completed?'completed':'pending');return target==='all'||st===target;});if(!ids.length){stEl.textContent='No clients in this category.';return;}if(!confirm('Send to '+ids.length+' clients?'))return;const sn=currentRole==='admin'?'Admin':currentSession.agentName;ids.forEach(cid=>pushMessage(cid,{sender:currentRole,senderName:sn,text,ts:Date.now(),seen:false},text,false));document.getElementById('bulkText').value='';stEl.textContent='✅ Sent to '+ids.length+' clients!';setTimeout(closeBulkModal,1200);}
+    function sendBulkMessage(){
+      const target=document.getElementById('bulkTarget').value,text=document.getElementById('bulkText').value.trim(),stEl=document.getElementById('bulkStatus');
+      if(!text){alert('Enter message first.');return;}
+      const ids=Object.keys(allChatsCache).filter(cid=>{
+        const m=allChatsCache[cid]?.meta||{};
+        if(m.blocked)return false;
+        if(currentRole!=='admin'){
+          if(m.deletedByAgent)return false;
+        }
+        const st=m.status||(m.completed?'completed':'pending');
+        return target==='all'||st===target;
+      });
+      if(!ids.length){stEl.textContent='No clients in this category.';return;}
+      if(!confirm('Send to '+ids.length+' clients?'))return;
+      const sn=currentRole==='admin'?'Admin':currentSession.agentName;
+      ids.forEach(cid=>pushMessage(cid,{sender:currentRole,senderName:sn,text,ts:Date.now(),seen:false},text,false));
+      document.getElementById('bulkText').value='';stEl.textContent='✅ Sent to '+ids.length+' clients!';setTimeout(closeBulkModal,1200);
+    }
     function openClientProfile(){if(!activeClientId)return;const m=allChatsCache[activeClientId]?.meta||activeChatMeta||{},msgs=Object.values(allChatsCache[activeClientId]?.messages||{}),nm=m.name||m.rawId||activeClientId;document.getElementById('profAvatar').textContent=nm.trim().charAt(0).toUpperCase();document.getElementById('profName').textContent=nm;document.getElementById('profId').textContent=m.rawId||activeClientId;const st=m.blocked?'Blocked':(m.status||(m.completed?'completed':'pending'));document.getElementById('profStatus').textContent=st.toUpperCase();document.getElementById('profAssigned').textContent=m.assignedTo?m.assignedTo:'Unassigned';document.getElementById('profLast').textContent=m.lastActive?new Date(m.lastActive).toLocaleString():'—';document.getElementById('profMsgs').textContent=msgs.length;document.getElementById('profPhotos').textContent=msgs.filter(x=>x.image).length;document.getElementById('profNote').value=m.internalNote||'';document.getElementById('profileModal').classList.remove('hidden');}
     function closeClientProfile(){document.getElementById('profileModal').classList.add('hidden');}
     function saveClientNote(){if(!activeClientId)return;db.ref('chats/'+activeClientId+'/meta').update({internalNote:document.getElementById('profNote').value.trim()}).then(()=>{alert('✅ Note saved!');closeClientProfile();});}
