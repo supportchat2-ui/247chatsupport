@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00a884" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/134/134914.png" />
   <title>Chat247support — Customer care</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -15,6 +18,7 @@
     .hero-header p{font-size:13px;color:#00a884;font-weight:500}
     .conn-pill{position:absolute;top:12px;right:12px;font-size:11px;color:#aebac1;background:#111b21;padding:3px 9px;border-radius:999px;border:1px solid #2a3942;display:inline-flex;align-items:center;gap:5px}
     .status-dot{width:7px;height:7px;border-radius:50%;background:#00a884;display:inline-block}
+    .install-banner{background:#0a332c;border-bottom:1px solid #00a884;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#e9edef}
     .header{background:#202c33;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a3942;gap:8px;flex-shrink:0}
     .header h2{font-size:15px;color:#e9edef;font-weight:600}
     .tabs{display:flex;background:#202c33;border-bottom:1px solid #2a3942}
@@ -102,6 +106,10 @@
 </head>
 <body>
   <div id="loginView" class="card">
+    <div id="installBanner" class="install-banner hidden">
+      <span>📲 Install <strong>Chat247support</strong> App on your phone</span>
+      <button type="button" class="btn-sm btn-ok" onclick="triggerInstallApp()">Install App</button>
+    </div>
     <div class="hero-header">
       <span class="conn-pill"><span class="status-dot"></span>Live Sync</span>
       <div class="hero-icon">💬</div>
@@ -117,11 +125,12 @@
       <div class="field"><label>Mobile Number / User ID</label><input id="clientIdInput" type="text" placeholder="e.g. 9876543210" autocomplete="tel" /></div>
       <div class="field"><label>Your Name (optional)</label><input id="clientNameInput" type="text" placeholder="e.g. Rahul" /></div>
       <button type="button" class="btn" onclick="loginClient()">Start / Resume Chat →</button>
+      <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="triggerInstallApp()">📲 Install App / Add to Home Screen</button>
       <p class="note">Koi password ya email nahi chahiye. Secure private chat.</p>
     </div>
     <div id="staffForm" class="form-body hidden">
       <div id="staffErr" class="error hidden"></div>
-      <div class="field"><label>Admin / Agent Email</label><input id="staffUserInput" type="email" placeholder="e.g. supportchat2@gmail.com" /></div>
+      <div class="field"><label>Admin / Agent Email</label><input id="staffUserInput" type="email" placeholder="Enter your email" /></div>
       <div class="field"><label>Password</label><input id="staffPassInput" type="password" placeholder="••••••" /></div>
       <button type="button" class="btn" onclick="loginStaff()">Login</button>
       <p class="note" style="margin-top:12px"><a href="javascript:void(0)" onclick="forgotAdminPass()" style="color:#00a884;text-decoration:none;font-weight:600">Forgot Password?</a></p>
@@ -131,7 +140,18 @@
   <div id="clientChatView" class="card app-card hidden">
     <div class="header">
       <div><h2>Chat247support • Customer care</h2><small id="clientTypingLbl" class="typing-lbl">Online</small></div>
-      <button type="button" class="btn-sm btn-ghost" onclick="logout()">Logout</button>
+      <div style="display:flex;gap:5px">
+        <button type="button" class="btn-sm btn-ok" onclick="triggerInstallApp()" title="Install App">📲</button>
+        <button type="button" class="btn-sm btn-ghost" onclick="toggleClientSelectMode()">☑ Select</button>
+        <button type="button" class="btn-sm btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <div id="clientSelectBar" class="select-bar hidden">
+      <span id="clientSelectedCount">0 selected</span>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn-sm btn-danger" onclick="deleteClientSelectedMessages()">🗑 Delete Selected</button>
+        <button type="button" class="btn-sm btn-ghost" onclick="toggleClientSelectMode()">Cancel</button>
+      </div>
     </div>
     <div id="clientMessages" class="messages"></div>
     <div id="clientEmojiDrawer" class="drawer hidden"></div>
@@ -151,7 +171,8 @@
     <div class="header">
       <h2 id="staffPanelTitle">Admin — Chat247support</h2>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
-        <button type="button" id="bulkBtn" class="btn-sm btn-ok hidden" onclick="openBulkModal()">📢 Bulk Msg</button>
+        <button type="button" class="btn-sm btn-ghost" onclick="triggerInstallApp()" title="Install App">📲 Install</button>
+        <button type="button" id="bulkBtn" class="btn-sm btn-ok" onclick="openBulkModal()">📢 Bulk Msg</button>
         <button type="button" id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
         <button type="button" class="btn-sm btn-danger" onclick="logout()">Logout</button>
       </div>
@@ -282,9 +303,32 @@
     const EMOJIS=["👍","❤️","😊","🙏","✅","⚠️","🔥","📞","⏳","🎉","😔","💯"];
     const FIREBASE_CONFIG={apiKey:"AIzaSyD5YEVVGu20eGxapjQjieG0uPotq0IoB_M",authDomain:"chat247support.firebaseapp.com",databaseURL:"https://chat247support-default-rtdb.firebaseio.com",projectId:"chat247support",storageBucket:"chat247support.firebasestorage.app",messagingSenderId:"300711791750",appId:"1:300711791750:web:c849e27cc442ea51d75507",measurementId:"G-XBK5EXZHB8"};
 
+    // PWA Install Setup
+    let deferredPrompt = null;
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner')?.classList.remove('hidden');
+    });
+    async function triggerInstallApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          deferredPrompt = null;
+          document.getElementById('installBanner')?.classList.add('hidden');
+        }
+      } else {
+        alert('App install karne ke liye:\n\n• Android Chrome: Upar 3 dots (⋮) → "Install app" ya "Add to Home screen" dabayein.\n• iPhone Safari: Share icon (↑) → "Add to Home Screen" dabayein.');
+      }
+    }
+
     firebase.initializeApp(FIREBASE_CONFIG);
     const auth=firebase.auth(), db=firebase.database();
-    let currentRole=null,currentSession=null,activeClientId=null,activeChatMeta={},allChatsCache={},currentFilter='all',selectMode=false,selectedKeys=new Set(),lastMsgCount=0,unsubList=null,unsubChat=null,unsubClient=null,unsubClientMeta=null,mediaRecorder=null,audioChunks=[],recordingSide=null,recTimerInterval=null,recSeconds=0,typingTimeout=null;
+    let currentRole=null,currentSession=null,activeClientId=null,activeChatMeta={},allChatsCache={},currentFilter='all',selectMode=false,selectedKeys=new Set(),clientSelectMode=false,clientSelectedKeys=new Set(),lastMsgCount=0,unsubList=null,unsubChat=null,unsubClient=null,unsubClientMeta=null,mediaRecorder=null,audioChunks=[],recordingSide=null,recTimerInterval=null,recSeconds=0,typingTimeout=null;
 
     function playPing(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.16);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16);}catch(e){}}
     function notifyBrowser(title,body){if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification(title,{body});}
@@ -362,7 +406,7 @@
       document.getElementById('loginView').classList.add('hidden');document.getElementById('clientChatView').classList.add('hidden');document.getElementById('staffChatView').classList.remove('hidden');
       document.getElementById('staffPanelTitle').textContent=(currentRole==='admin'?'Admin':'Agent: '+s.agentName)+' — Chat247support';
       document.getElementById('settingsBtn').classList.toggle('hidden',currentRole!=='admin');
-      document.getElementById('bulkBtn').classList.toggle('hidden',currentRole!=='admin');
+      document.getElementById('bulkBtn').classList.remove('hidden');
       if(unsubList)unsubList.off();unsubList=db.ref('chats');
       unsubList.on('value',snap=>{allChatsCache=snap.val()||{};renderClientList();});
     }
@@ -385,7 +429,7 @@
         const m=allChatsCache[cid].meta||{},st=m.status||(m.completed?'completed':'pending'),un=cid===activeClientId?0:(m.unreadForStaff||0);
         if(cid===activeClientId){activeChatMeta=m;syncTopBarUI();}
         const d=document.createElement('div');d.className='client-item'+(cid===activeClientId?' active':'')+(m.blocked?' st-blocked':' st-'+st);
-        const bh=m.deletedByAgent?'<span class="badge b-del">Deleted</span>':(m.blocked?'<span class="badge b-blocked">Blocked</span>':`<span class="badge b-${st}">${st}</span>`);
+        const bh=m.deletedByAgent?'<span class="badge b-del">Deleted by Agent</span>':(m.blocked?'<span class="badge b-blocked">Blocked</span>':`<span class="badge b-${st}">${st}</span>`);
         d.innerHTML=`<div class="client-row"><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.name||m.rawId||cid}</strong>${un>0?`<span class="unread-badge">${un}</span>`:''}</div><div style="margin-top:2px">${bh}</div><div class="client-preview">${m.clientTyping?'<span style="color:#00a884">typing...</span>':(m.lastMsg||m.rawId||'')}</div>`;
         d.onclick=()=>selectClientChat(cid,m);el.appendChild(d);
       });
@@ -444,22 +488,55 @@
       }catch{clearInterval(recTimerInterval);te.classList.add('hidden');alert('Microphone permission allow karein.');}
     }
 
+    function toggleClientSelectMode(){
+      clientSelectMode=!clientSelectMode;clientSelectedKeys.clear();
+      document.getElementById('clientSelectBar').classList.toggle('hidden',!clientSelectMode);
+      document.getElementById('clientSelectedCount').textContent='0 selected';
+      if(currentSession?.id)db.ref('chats/'+currentSession.id+'/messages').once('value',snap=>renderMessages('clientMessages',snap.val()||{},'client',currentSession.id,false));
+    }
+    function deleteClientSelectedMessages(){
+      if(!currentSession?.id||!clientSelectedKeys.size)return;
+      if(!confirm(clientSelectedKeys.size+' messages delete karein?'))return;
+      clientSelectedKeys.forEach(k=>db.ref('chats/'+currentSession.id+'/messages/'+k).update({deletedByClient:true,deletedAt:Date.now()}));
+      toggleClientSelectMode();
+    }
+
     function toggleSelectMode(){if(!activeClientId)return;selectMode=!selectMode;selectedKeys.clear();document.getElementById('selectBar').classList.toggle('hidden',!selectMode);document.getElementById('selectedCount').textContent='0 selected';db.ref('chats/'+activeClientId+'/messages').once('value',snap=>renderMessages('staffMessages',snap.val()||{},currentRole,activeClientId,false));}
     function deleteSelectedMessages(){if(!activeClientId||!selectedKeys.size)return;if(!confirm(selectedKeys.size+' messages delete karein?'))return;selectedKeys.forEach(k=>{if(currentRole==='admin')db.ref('chats/'+activeClientId+'/messages/'+k).remove();else db.ref('chats/'+activeClientId+'/messages/'+k).update({deletedByAgent:true,deletedAt:Date.now()});});toggleSelectMode();}
-    function deleteMessage(cid,key){if(!confirm('Delete message?'))return;if(currentRole==='admin')db.ref('chats/'+cid+'/messages/'+key).remove();else db.ref('chats/'+cid+'/messages/'+key).update({deletedByAgent:true,deletedAt:Date.now()});}
+    function deleteMessage(cid,key){
+      if(!confirm('Delete message?'))return;
+      if(currentRole==='admin')db.ref('chats/'+cid+'/messages/'+key).remove();
+      else if(currentRole==='agent')db.ref('chats/'+cid+'/messages/'+key).update({deletedByAgent:true,deletedAt:Date.now()});
+      else db.ref('chats/'+cid+'/messages/'+key).update({deletedByClient:true,deletedAt:Date.now()});
+    }
     function deleteEntireChat(){if(!activeClientId)return;if(!confirm(currentRole==='admin'?'Delete entire chat permanently?':'Hide chat? (Admin can still see)'))return;if(currentRole==='admin')db.ref('chats/'+activeClientId).remove();else db.ref('chats/'+activeClientId+'/meta').update({deletedByAgent:true,deletedAt:Date.now()});activeClientId=null;document.getElementById('activeChatName').textContent='Select a client chat';document.getElementById('activeAvatar').textContent='?';document.getElementById('chatActions').classList.add('hidden');document.getElementById('staffMessages').innerHTML='';document.getElementById('chatWrap').classList.remove('mobile-chat-open');}
 
     function renderMessages(cidBox,obj,role,cid,sound){
-      const box=document.getElementById(cidBox),list=Object.entries(obj).filter(([_,m])=>role==='admin'||!m.deletedByAgent).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
+      const box=document.getElementById(cidBox),
+        list=Object.entries(obj).filter(([_,m])=>{
+          if(role==='admin')return true;
+          if(role==='agent')return !m.deletedByAgent;
+          return !m.deletedByClient;
+        }).sort((a,b)=>(a[1].ts||0)-(b[1].ts||0));
       if(sound&&list.length>lastMsgCount&&lastMsgCount>0){
         const n=list[list.length-1][1];
         if((role==='client'&&n.sender!=='client')||(role!=='client'&&n.sender==='client')){playPing();notifyBrowser('New message — Chat247support',n.text||'Media received');}
       }
       lastMsgCount=list.length;box.innerHTML='';
       list.forEach(([k,m])=>{
-        const isC=m.sender==='client',div=document.createElement('div');
-        div.className='msg '+(isC?'client':'staff')+(m.deletedByAgent&&role==='admin'?' deleted-admin-view':'')+(selectedKeys.has(k)?' selected-msg':'');
-        if(role!=='client'&&selectMode){const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=selectedKeys.has(k);ch.onchange=()=>{if(ch.checked)selectedKeys.add(k);else selectedKeys.delete(k);div.classList.toggle('selected-msg',ch.checked);document.getElementById('selectedCount').textContent=selectedKeys.size+' selected';};div.appendChild(ch);}
+        const isC=m.sender==='client',isDel=(m.deletedByAgent||m.deletedByClient)&&role==='admin',
+          isSel=(role==='client'?clientSelectedKeys:selectedKeys).has(k),div=document.createElement('div');
+        div.className='msg '+(isC?'client':'staff')+(isDel?' deleted-admin-view':'')+(isSel?' selected-msg':'');
+        if((role!=='client'&&selectMode)||(role==='client'&&clientSelectMode)){
+          const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=isSel;
+          ch.onchange=()=>{
+            const set=role==='client'?clientSelectedKeys:selectedKeys;
+            if(ch.checked)set.add(k);else set.delete(k);
+            div.classList.toggle('selected-msg',ch.checked);
+            document.getElementById(role==='client'?'clientSelectedCount':'selectedCount').textContent=set.size+' selected';
+          };
+          div.appendChild(ch);
+        }
         if(m.image){const i=document.createElement('img');i.src=m.image;i.className='chat-photo';i.onclick=()=>window.open(m.image,'_blank');div.appendChild(i);}
         else if(m.audio){const a=document.createElement('audio');a.controls=true;a.src=m.audio;div.appendChild(a);}
         else{const t=document.createElement('span');t.textContent=m.text;div.appendChild(t);}
@@ -468,8 +545,9 @@
         left.textContent=(m.senderName||(m.sender==='admin'?'Admin':m.sender==='agent'?'Agent':'Client'))+(tm?' • '+tm:'');
         if((role==='client'&&isC)||(role!=='client'&&m.sender===role)){const tk=document.createElement('span');tk.className='tick'+(m.seen?' seen':'');tk.textContent=m.seen?'✓✓':'✓';left.appendChild(tk);}
         if(m.deletedByAgent&&role==='admin'){const bd=document.createElement('span');bd.className='badge b-del';bd.textContent='Deleted by Agent';left.appendChild(bd);}
+        if(m.deletedByClient&&role==='admin'){const bd=document.createElement('span');bd.className='badge b-del';bd.textContent='Deleted by Client';left.appendChild(bd);}
         meta.appendChild(left);
-        if(role!=='client'){const dbn=document.createElement('button');dbn.type='button';dbn.className='del-btn';dbn.textContent='🗑';dbn.onclick=()=>deleteMessage(cid,k);meta.appendChild(dbn);}
+        if(role!=='client'||isC){const dbn=document.createElement('button');dbn.type='button';dbn.className='del-btn';dbn.textContent='🗑';dbn.onclick=()=>deleteMessage(cid,k);meta.appendChild(dbn);}
         div.appendChild(meta);box.appendChild(div);
       });
       box.scrollTop=box.scrollHeight;
@@ -480,7 +558,22 @@
     function saveSettings(){const qrs=document.getElementById('qrInput').value.split('\n').map(x=>x.trim()).filter(Boolean);if(qrs.length)localStorage.setItem(LS.quickReplies,JSON.stringify(qrs));const w=document.getElementById('welcomeInput').value.trim();if(w)localStorage.setItem(LS.welcome,w);buildDrawers();closeSettings();}
     function openBulkModal(){document.getElementById('bulkStatus').textContent='';document.getElementById('bulkModal').classList.remove('hidden');}
     function closeBulkModal(){document.getElementById('bulkModal').classList.add('hidden');}
-    function sendBulkMessage(){const target=document.getElementById('bulkTarget').value,text=document.getElementById('bulkText').value.trim(),stEl=document.getElementById('bulkStatus');if(!text){alert('Enter message first.');return;}const ids=Object.keys(allChatsCache).filter(cid=>{const m=allChatsCache[cid]?.meta||{};if(m.blocked)return false;const st=m.status||(m.completed?'completed':'pending');return target==='all'||st===target;});if(!ids.length){stEl.textContent='No clients in this category.';return;}if(!confirm('Send to '+ids.length+' clients?'))return;ids.forEach(cid=>pushMessage(cid,{sender:'admin',senderName:'Admin',text,ts:Date.now(),seen:false},text,false));document.getElementById('bulkText').value='';stEl.textContent='✅ Sent to '+ids.length+' clients!';setTimeout(closeBulkModal,1200);}
+    function sendBulkMessage(){
+      const target=document.getElementById('bulkTarget').value,text=document.getElementById('bulkText').value.trim(),stEl=document.getElementById('bulkStatus');
+      if(!text){alert('Enter message first.');return;}
+      const ids=Object.keys(allChatsCache).filter(cid=>{
+        const m=allChatsCache[cid]?.meta||{};
+        if(m.blocked)return false;
+        if(currentRole!=='admin'&&m.deletedByAgent)return false;
+        const st=m.status||(m.completed?'completed':'pending');
+        return target==='all'||st===target;
+      });
+      if(!ids.length){stEl.textContent='No clients in this category.';return;}
+      if(!confirm('Send to '+ids.length+' clients?'))return;
+      const sn=currentRole==='admin'?'Admin':currentSession.agentName;
+      ids.forEach(cid=>pushMessage(cid,{sender:currentRole,senderName:sn,text,ts:Date.now(),seen:false},text,false));
+      document.getElementById('bulkText').value='';stEl.textContent='✅ Sent to '+ids.length+' clients!';setTimeout(closeBulkModal,1200);
+    }
     function openClientProfile(){if(!activeClientId)return;const m=allChatsCache[activeClientId]?.meta||activeChatMeta||{},msgs=Object.values(allChatsCache[activeClientId]?.messages||{}),nm=m.name||m.rawId||activeClientId;document.getElementById('profAvatar').textContent=nm.trim().charAt(0).toUpperCase();document.getElementById('profName').textContent=nm;document.getElementById('profId').textContent=m.rawId||activeClientId;const st=m.blocked?'Blocked':(m.status||(m.completed?'completed':'pending'));document.getElementById('profStatus').textContent=st.toUpperCase();document.getElementById('profLast').textContent=m.lastActive?new Date(m.lastActive).toLocaleString():'—';document.getElementById('profMsgs').textContent=msgs.length;document.getElementById('profPhotos').textContent=msgs.filter(x=>x.image).length;document.getElementById('profNote').value=m.internalNote||'';document.getElementById('profileModal').classList.remove('hidden');}
     function closeClientProfile(){document.getElementById('profileModal').classList.add('hidden');}
     function saveClientNote(){if(!activeClientId)return;db.ref('chats/'+activeClientId+'/meta').update({internalNote:document.getElementById('profNote').value.trim()}).then(()=>{alert('✅ Note saved!');closeClientProfile();});}
