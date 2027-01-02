@@ -18,8 +18,8 @@
     .hero-header p{font-size:13px;color:#00a884;font-weight:500}
     .conn-pill{position:absolute;top:12px;right:12px;font-size:11px;color:#aebac1;background:#111b21;padding:3px 9px;border-radius:999px;border:1px solid #2a3942;display:inline-flex;align-items:center;gap:5px}
     .status-dot{width:7px;height:7px;border-radius:50%;background:#00a884;display:inline-block}
-    .install-banner{background:#0a332c;border-bottom:1px solid #00a884;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#e9edef}
-    .header{background:#202c33;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a3942;gap:8px;flex-shrink:0}
+    .install-banner{background:linear-gradient(90deg,#064e3b,#0a332c);border-bottom:1.5px solid #00cf9d;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:#ecfdf5}
+    .header{background:#202c33;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a3942;gap:8px;flex-shrink:0;flex-wrap:wrap}
     .header h2{font-size:15px;color:#e9edef;font-weight:600}
     .tabs{display:flex;background:#202c33;border-bottom:1px solid #2a3942}
     .tab-btn{flex:1;padding:13px;background:none;border:none;color:#8696a0;font-weight:600;font-size:14px;cursor:pointer;border-bottom:3px solid transparent}
@@ -30,16 +30,31 @@
     .field input,.field textarea,.field select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #2a3942;background:#2a3942;color:#e9edef;font-size:14px;outline:none}
     .field input:focus,.field textarea:focus{border-color:#00a884}
     .btn{width:100%;padding:12px;border:none;border-radius:8px;background:#00a884;color:#111b21;font-weight:700;font-size:14px;cursor:pointer}
-    .btn-sm{padding:6px 10px;font-size:11px;width:auto;border-radius:8px;background:#00a884;border:none;color:#111b21;font-weight:700;cursor:pointer}
+    .btn-sm{padding:6px 10px;font-size:11px;width:auto;border-radius:8px;background:#00a884;border:none;color:#111b21;font-weight:700;cursor:pointer;white-space:nowrap}
     .btn-danger{background:#ea0038;color:#fff}.btn-ghost{background:#2a3942;color:#e9edef}.btn-warn{background:#d97706;color:#fff}.btn-ok{background:#00a884;color:#111b21}.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111b21}
+    .btn-install-prominent{background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px;border:1.5px solid #6ee7b7;box-shadow:0 0 12px rgba(16,185,129,.45);display:inline-flex;align-items:center;gap:5px}
+    .btn-ref-highlight{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);color:#111b21;font-weight:900;font-size:12px;padding:8px 13px;border-radius:999px;border:1.5px solid #fef08a;box-shadow:0 0 16px rgba(245,158,11,.65);animation:refGlow 2s infinite;display:inline-flex;align-items:center;gap:5px;letter-spacing:.2px}
+    @keyframes refGlow{0%,100%{box-shadow:0 0 10px rgba(245,158,11,.55);transform:scale(1)}50%{box-shadow:0 0 22px rgba(251,191,36,.95);transform:scale(1.03)}}
     .btn-completed-green{background:#00a884;color:#111b21;font-weight:800;border:1px solid #00cf9d;box-shadow:0 0 8px rgba(0,168,132,.4)}
     .btn-completed-green:hover{background:#00cf9d}
     .btn-complaint{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;box-shadow:0 0 12px rgba(239,68,68,.45);animation:compPulse 2s infinite}
     @keyframes compPulse{0%,100%{box-shadow:0 0 6px rgba(239,68,68,.45)}50%{box-shadow:0 0 16px rgba(249,115,22,.75)}}
+    .ref-strip{background:linear-gradient(90deg,#3f2204,#582f04,#3f2204);border-bottom:1.5px solid #f59e0b;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;flex-shrink:0}
+    .ref-strip strong{color:#fde68a;font-size:12.5px}
+    .ref-strip span{color:#fef3c7;font-size:11.5px}
     .note{font-size:12px;color:#8696a0;margin-top:10px;text-align:center}
     .hidden{display:none!important}
     .error{color:#f15c6d;font-size:13px;margin-bottom:10px;text-align:center}
     .agent-row{display:flex;align-items:center;justify-content:space-between;background:#202c33;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:12.5px;gap:6px;flex-wrap:wrap}
+    .ref-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+    .ref-stat{background:#202c33;border:1px solid #f59e0b55;border-radius:10px;padding:12px 10px;text-align:center}
+    .ref-stat small{display:block;font-size:11px;color:#aebac1;margin-bottom:3px}
+    .ref-stat strong{font-size:18px;color:#00a884}
+    .ref-row{background:#202c33;border:1px solid #2a3942;border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .ref-info{min-width:0;flex:1}
+    .ref-name{font-size:13.5px;font-weight:700;color:#e9edef}
+    .ref-sub{font-size:11.5px;color:#8696a0;margin-top:2px}
+    .ref-bonus{font-size:12px;font-weight:800;color:#fbbf24;background:rgba(245,158,11,.15);padding:3px 8px;border-radius:6px;display:inline-block;margin-top:4px}
     .chat-wrap{flex:1;display:flex;overflow:hidden;min-height:0;position:relative}
     .sidebar{width:290px;background:#111b21;border-right:1px solid #222e35;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
     .search-box{padding:8px;background:#111b21;border-bottom:1px solid #222e35}
@@ -66,10 +81,15 @@
     .topbar-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
     .status-select{background:#2a3942;color:#e9edef;border:none;border-radius:8px;padding:5px 8px;font-size:11px;outline:none;max-width:135px}
     .typing-lbl{font-size:11px;color:#00a884;font-weight:500;display:block;min-height:14px}
-    .messages{flex:1;padding:12px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
-    .msg{max-width:75%;padding:7px 10px 6px;border-radius:8px;font-size:14px;line-height:1.4;word-wrap:break-word;position:relative;box-shadow:0 1px 0.5px rgba(0,0,0,.25)}
+    .messages{flex:1;padding:12px 16px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+    .msg{max-width:76%;padding:7px 10px 6px;border-radius:8px;font-size:14px;line-height:1.4;word-wrap:break-word;position:relative;box-shadow:0 1px 0.5px rgba(0,0,0,.25);touch-action:pan-y;transition:transform .12s ease-out}
     .msg.client{background:#005c4b;color:#e9edef;align-self:flex-end;border-top-right-radius:0}
     .msg.staff{background:#202c33;color:#e9edef;align-self:flex-start;border-top-left-radius:0}
+    .quoted-box{background:rgba(0,0,0,.28);border-left:3px solid #00a884;border-radius:6px;padding:5px 8px;margin-bottom:5px;font-size:12px;color:#d1d5db}
+    .quoted-box strong{display:block;color:#00cf9d;font-size:11px;margin-bottom:1px}
+    .reply-preview-bar{background:#182229;border-top:1px solid #2a3942;border-left:4px solid #00a884;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+    .reply-preview-text{font-size:12px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .reply-preview-text strong{color:#00cf9d;display:block;font-size:11px}
     .msg.offer-msg{align-self:center;max-width:90%;width:100%;background:linear-gradient(135deg,#2e1a05,#452707);border:1.5px solid #f59e0b;border-radius:12px;padding:12px 14px;box-shadow:0 4px 16px rgba(245,158,11,.25);color:#fef3c7}
     .msg.offer-msg.expired-offer{background:#2a241d;border-color:#6b7280;box-shadow:none;opacity:.75}
     .offer-tag{display:inline-block;background:#f59e0b;color:#111b21;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.5px;margin-bottom:6px}
@@ -90,7 +110,8 @@
     .msg .meta{font-size:10.5px;color:rgba(233,237,239,.65);margin-top:2px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
     .tick{margin-left:3px;font-weight:700;color:#8696a0;font-size:12px}.tick.seen{color:#53bdeb}
     .msg-chk{margin-right:6px;transform:scale(1.1);accent-color:#00a884;cursor:pointer}
-    .del-btn{background:none;border:none;color:#f15c6d;cursor:pointer;font-size:11px;padding:0 2px}
+    .del-btn,.reply-icon-btn{background:none;border:none;cursor:pointer;font-size:12px;padding:0 3px}
+    .del-btn{color:#f15c6d}.reply-icon-btn{color:#38bdf8}
     .select-bar{background:#0a332c;border-bottom:1px solid #00a884;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#e9edef;gap:6px;flex-shrink:0}
     .drawer{background:#202c33;border-top:1px solid #2a3942;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap;max-height:120px;overflow-y:auto;flex-shrink:0}
     .qr-chip{background:#2a3942;border:none;color:#e9edef;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer}
@@ -124,9 +145,9 @@
 </head>
 <body>
   <div id="loginView" class="card">
-    <div id="installBanner" class="install-banner hidden">
-      <span>📲 Install <strong>Chat247support</strong> App on your phone</span>
-      <button type="button" class="btn-sm btn-ok" onclick="triggerInstallApp()">Install App</button>
+    <div id="installBanner" class="install-banner">
+      <span>📲 <strong>Install Chat247support App</strong> on your phone</span>
+      <button type="button" class="btn-sm btn-install-prominent" onclick="triggerInstallApp()">Install App</button>
     </div>
     <div class="hero-header">
       <span class="conn-pill"><span class="status-dot"></span>Live Sync</span>
@@ -144,7 +165,7 @@
       <div class="field"><label>Your Name (optional)</label><input id="clientNameInput" type="text" placeholder="e.g. Rahul" /></div>
       <div class="field"><label>4-Digit Chat PIN (Password)</label><input id="clientPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234" /></div>
       <button type="button" class="btn" onclick="loginClient()">Start / Resume Chat →</button>
-      <button type="button" class="btn btn-ghost" style="margin-top:8px" onclick="triggerInstallApp()">📲 Install App / Add to Home Screen</button>
+      <button type="button" class="btn btn-install-prominent" style="width:100%;justify-content:center;margin-top:10px;padding:12px;font-size:14px" onclick="triggerInstallApp()">📲 Install App on Home Screen</button>
       <p class="note">Purani chat dekhne ke liye wahi ID aur 4-Digit PIN dalein. (7 din ki history safe rehti hai)</p>
     </div>
     <div id="staffForm" class="form-body hidden">
@@ -175,12 +196,19 @@
   <div id="clientChatView" class="card app-card hidden">
     <div class="header">
       <div><h2>Chat247support • Customer care</h2><small id="clientTypingLbl" class="typing-lbl">Online</small></div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
-        <button type="button" id="raiseComplaintBtn" class="btn-sm btn-complaint" onclick="openComplaintModal()">⚠️ Raise Complaint</button>
-        <button type="button" class="btn-sm btn-ok" onclick="triggerInstallApp()" title="Install App">📲</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center">
+        <button type="button" class="btn-sm btn-install-prominent" onclick="triggerInstallApp()">📲 Install App</button>
+        <button type="button" id="raiseComplaintBtn" class="btn-sm btn-complaint" onclick="openComplaintModal()">⚠️ Complaint</button>
         <button type="button" class="btn-sm btn-ghost" onclick="toggleClientSelectMode()">☑ Select</button>
         <button type="button" class="btn-sm btn-ghost" onclick="logout()">Logout</button>
       </div>
+    </div>
+    <div class="ref-strip" onclick="openReferralModal()">
+      <div>
+        <strong>🎁 My Referrals & 5% Total Earnings</strong><br/>
+        <span>Tap to view permanent referral history (never deleted)</span>
+      </div>
+      <button type="button" class="btn-sm btn-ref-highlight">View Earnings →</button>
     </div>
     <div id="clientSelectBar" class="select-bar hidden">
       <span id="clientSelectedCount">0 selected</span>
@@ -190,6 +218,10 @@
       </div>
     </div>
     <div id="clientMessages" class="messages"></div>
+    <div id="clientReplyBar" class="reply-preview-bar hidden">
+      <div class="reply-preview-text"><strong id="clientReplyName">Replying to</strong><span id="clientReplySnippet"></span></div>
+      <button type="button" class="btn-sm btn-ghost" onclick="cancelReply('client')">✕</button>
+    </div>
     <div id="clientEmojiDrawer" class="drawer hidden"></div>
     <div id="clientBlockedBanner" class="blocked-banner hidden">🚫 Your account has been blocked by support.</div>
     <div id="clientComposer" class="composer">
@@ -206,9 +238,9 @@
   <div id="staffChatView" class="card app-card hidden">
     <div class="header">
       <h2 id="staffPanelTitle">Admin — Chat247support</h2>
-      <div style="display:flex;gap:5px;flex-wrap:wrap">
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
         <button type="button" id="offerBtn" class="btn-sm btn-gold hidden" onclick="openOfferModal()">🎁 Offer</button>
-        <button type="button" class="btn-sm btn-ghost" onclick="triggerInstallApp()" title="Install App">📲 Install</button>
+        <button type="button" class="btn-sm btn-install-prominent" onclick="triggerInstallApp()">📲 Install App</button>
         <button type="button" id="bulkBtn" class="btn-sm btn-ok" onclick="openBulkModal()">📢 Bulk Msg</button>
         <button type="button" id="settingsBtn" class="btn-sm btn-ghost hidden" onclick="openSettings()">⚙️ Settings</button>
         <button type="button" class="btn-sm btn-danger" onclick="logout()">Logout</button>
@@ -240,6 +272,7 @@
             </div>
           </div>
           <div id="chatActions" class="topbar-actions hidden">
+            <button type="button" class="btn-sm btn-ref-highlight" onclick="openReferralModal()">🎁 Add Client / Referrals</button>
             <select id="assignSelect" class="status-select hidden" onchange="assignChatToAgent(this.value)" title="Assign to Agent">
               <option value="">👤 Unassigned</option>
             </select>
@@ -262,6 +295,10 @@
           </div>
         </div>
         <div id="staffMessages" class="messages"></div>
+        <div id="staffReplyBar" class="reply-preview-bar hidden">
+          <div class="reply-preview-text"><strong id="staffReplyName">Replying to</strong><span id="staffReplySnippet"></span></div>
+          <button type="button" class="btn-sm btn-ghost" onclick="cancelReply('staff')">✕</button>
+        </div>
         <div id="quickReplyDrawer" class="drawer hidden"></div>
         <div id="staffEmojiDrawer" class="drawer hidden"></div>
         <div class="composer">
@@ -274,6 +311,48 @@
           <input id="staffMsgInput" type="text" placeholder="Type a reply..." oninput="setTyping('staff')" onkeydown="if(event.key==='Enter')sendStaffMsg()" />
           <button type="button" class="send-btn" onclick="sendStaffMsg()">Reply</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Permanent Referral & Total Earnings History Modal -->
+  <div id="referralModal" class="modal-bg hidden">
+    <div class="card" style="max-width:480px">
+      <div class="header" style="background:linear-gradient(135deg,#78350f,#451a03);border-bottom:1.5px solid #f59e0b">
+        <h2 style="color:#fde68a">🎁 Referrals & Total Earnings (5%)</h2>
+        <button type="button" class="btn-sm btn-ghost" onclick="closeReferralModal()">✕</button>
+      </div>
+      <div class="form-body">
+        <div class="ref-summary">
+          <div class="ref-stat">
+            <small>Total Referral Amount</small>
+            <strong id="refTotalAmount">₹0</strong>
+          </div>
+          <div class="ref-stat">
+            <small>Total Earnings (5% Auto)</small>
+            <strong id="refTotalBonus" style="color:#fbbf24">₹0</strong>
+          </div>
+        </div>
+
+        <div id="refEditorSection" class="hidden" style="background:#0b141a;border:1px solid #f59e0b55;border-radius:10px;padding:12px;margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:8px" id="refFormTitle">➕ Add New Referral Client</div>
+          <div class="field"><label>Client Name</label><input id="refNameInput" type="text" placeholder="e.g. Amit Kumar" /></div>
+          <div class="field"><label>Mobile / User ID</label><input id="refPhoneInput" type="text" placeholder="e.g. 9876543210" /></div>
+          <div class="field">
+            <label>Amount (₹) — Auto 5% Earning Preview: <strong id="refBonusPreview" style="color:#fbbf24">₹0</strong></label>
+            <input id="refAmountInput" type="number" min="0" step="any" placeholder="e.g. 10000" oninput="updateRefBonusPreview()" />
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-gold" id="refSaveBtn" onclick="saveReferralClient()">Save Referral →</button>
+            <button type="button" class="btn btn-ghost hidden" id="refCancelEditBtn" style="width:auto;padding:0 14px" onclick="cancelReferralEdit()">Cancel</button>
+          </div>
+        </div>
+
+        <div id="refClientOnlyNote" class="note hidden" style="margin:0 0 10px;background:#2e1a05;border:1px solid #f59e0b55;padding:9px;border-radius:8px;color:#fde68a">
+          🔒 Ye aapki permanent referral & earnings history hai (kabhi auto-delete nahi hoti). Add ya update sirf Agent / Admin kar sakte hain.
+        </div>
+
+        <div id="refListContainer"></div>
       </div>
     </div>
   </div>
@@ -314,18 +393,9 @@
         <button type="button" class="btn-sm btn-ghost" onclick="closeOfferModal()">✕</button>
       </div>
       <div class="form-body">
-        <div class="field">
-          <label>Offer Title</label>
-          <input id="offerTitleInput" type="text" placeholder="e.g. Diwali Special 10% Bonus!" />
-        </div>
-        <div class="field">
-          <label>Offer Details</label>
-          <textarea id="offerDescInput" rows="3" placeholder="e.g. Aaj hi contact karein aur paayein extra gift bonus!"></textarea>
-        </div>
-        <div class="field">
-          <label>Expire Date & Time</label>
-          <input id="offerExpiryInput" type="datetime-local" />
-        </div>
+        <div class="field"><label>Offer Title</label><input id="offerTitleInput" type="text" placeholder="e.g. Diwali Special 10% Bonus!" /></div>
+        <div class="field"><label>Offer Details</label><textarea id="offerDescInput" rows="3" placeholder="e.g. Aaj hi contact karein aur paayein extra gift bonus!"></textarea></div>
+        <div class="field"><label>Expire Date & Time</label><input id="offerExpiryInput" type="datetime-local" /></div>
         <button type="button" class="btn btn-gold" onclick="sendGiftOfferToAll()">🎁 Highlight & Send to All Clients →</button>
         <p id="offerStatus" class="note"></p>
       </div>
@@ -350,7 +420,7 @@
         <div class="field"><label>Quick Replies (1 per line)</label><textarea id="qrInput" rows="3"></textarea></div>
         <div class="field"><label>Auto Welcome Message (New Clients)</label><textarea id="welcomeInput" rows="2"></textarea></div>
         <button type="button" class="btn" onclick="saveSettings()">Save Messages</button>
-        <p class="note" style="text-align:left;margin-top:10px">Auto-cleanup: Client (7 days) • Agent (10 days) • Admin (15 days).</p>
+        <p class="note" style="text-align:left;margin-top:10px">Chat auto-cleanup: Client (7d) • Agent (10d) • Admin (15d). Referral history kabhi delete nahi hoti.</p>
       </div>
     </div>
   </div>
@@ -418,6 +488,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const ADMIN_EMAIL = "supportchat2@gmail.com";
+    const REFERRAL_BONUS_RATE = 0.05;
     const LS={quickReplies:'c247_qr_v12',welcome:'c247_welcome_v12',agents:'c247_agents_v1',clientId:'c247_client_id_v2',clientName:'c247_client_name_v2'};
     const DAY_MS = 24 * 60 * 60 * 1000;
     const RETENTION_DAYS = { client: 7, agent: 10, admin: 15 };
@@ -452,18 +523,178 @@
     firebase.initializeApp(FIREBASE_CONFIG);
     const secondaryApp = firebase.initializeApp(FIREBASE_CONFIG, "Secondary");
     const auth=firebase.auth(), secondaryAuth=secondaryApp.auth(), db=firebase.database();
-    let currentRole=null,currentSession=null,activeClientId=null,activeChatMeta={},allChatsCache={},agentsList=[],currentFilter='all',selectMode=false,selectedKeys=new Set(),clientSelectMode=false,clientSelectedKeys=new Set(),lastMsgCount=0,unsubList=null,unsubChat=null,unsubClient=null,unsubClientMeta=null,mediaRecorder=null,audioChunks=[],recordingSide=null,recTimerInterval=null,recSeconds=0,typingTimeout=null;
+    let currentRole=null,currentSession=null,activeClientId=null,activeChatMeta={},allChatsCache={},agentsList=[],currentFilter='all',selectMode=false,selectedKeys=new Set(),clientSelectMode=false,clientSelectedKeys=new Set(),lastMsgCount=0,unsubList=null,unsubChat=null,unsubClient=null,unsubClientMeta=null,unsubRef=null,editingRefKey=null,mediaRecorder=null,audioChunks=[],recordingSide=null,recTimerInterval=null,recSeconds=0,typingTimeout=null;
+    let replyToClient = null, replyToStaff = null;
 
     function emailKey(em){return (em||'').toLowerCase().replace(/\./g,'_');}
     function sanitizeClientKey(raw){return 'c_' + String(raw||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'_');}
     function getDisplayName(m,fallback){return (m&&m.savedName&&m.savedName.trim())||(m&&m.name&&m.name.trim())||(m&&m.rawId)||fallback||'Client';}
     function getRetentionMs(role){return (RETENTION_DAYS[role]||7)*DAY_MS;}
+    function formatINR(num){const n=Number(num)||0;return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});}
+    function calcBonus(amt){return Number(((Number(amt)||0)*REFERRAL_BONUS_RATE).toFixed(2));}
+    function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function playPing(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,c.currentTime);g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.16);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16);}catch(e){}}
     function notifyBrowser(title,body){if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification(title,{body});}
     function getQR(){try{return JSON.parse(localStorage.getItem(LS.quickReplies))||DEFAULT_QR;}catch{return DEFAULT_QR;}}
     function getWelcome(){return localStorage.getItem(LS.welcome)||DEFAULT_WELCOME;}
     function getAgents(){if(agentsList.length)return agentsList;try{return JSON.parse(localStorage.getItem(LS.agents))||[];}catch{return [];}}
 
+    // WhatsApp-Style Reply / Swipe-to-Reply Functions
+    function startReply(side, msgObj){
+      const snippet = msgObj.text || (msgObj.image ? '📷 Photo' : msgObj.audio ? '🎙 Voice' : '');
+      const sender = msgObj.senderName || (msgObj.sender==='admin'?'Admin':msgObj.sender==='agent'?'Agent':'Client');
+      const payload = { sender, text: snippet.slice(0, 120) };
+      if(side === 'client'){
+        replyToClient = payload;
+        document.getElementById('clientReplyName').textContent = 'Replying to ' + sender;
+        document.getElementById('clientReplySnippet').textContent = payload.text;
+        document.getElementById('clientReplyBar').classList.remove('hidden');
+        document.getElementById('clientMsgInput').focus();
+      }else{
+        replyToStaff = payload;
+        document.getElementById('staffReplyName').textContent = 'Replying to ' + sender;
+        document.getElementById('staffReplySnippet').textContent = payload.text;
+        document.getElementById('staffReplyBar').classList.remove('hidden');
+        document.getElementById('staffMsgInput').focus();
+      }
+    }
+    function cancelReply(side){
+      if(side === 'client'){
+        replyToClient = null;
+        document.getElementById('clientReplyBar').classList.add('hidden');
+      }else{
+        replyToStaff = null;
+        document.getElementById('staffReplyBar').classList.add('hidden');
+      }
+    }
+    function attachSwipeToReply(el, side, msgObj){
+      let startX = 0, currentX = 0, tracking = false;
+      el.addEventListener('touchstart', (e)=>{
+        if(e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        currentX = 0;
+        tracking = true;
+      }, {passive: true});
+      el.addEventListener('touchmove', (e)=>{
+        if(!tracking) return;
+        const diff = e.touches[0].clientX - startX;
+        if(diff > 0 && diff < 75){
+          currentX = diff;
+          el.style.transform = `translateX(${diff}px)`;
+        }
+      }, {passive: true});
+      el.addEventListener('touchend', ()=>{
+        if(!tracking) return;
+        tracking = false;
+        el.style.transform = 'translateX(0px)';
+        if(currentX > 48){
+          startReply(side, msgObj);
+        }
+      });
+    }
+
+    // Permanent Referral Client List Functions (5% Auto Bonus - NEVER auto-deleted)
+    function updateRefBonusPreview(){
+      const amt=Number(document.getElementById('refAmountInput').value)||0;
+      document.getElementById('refBonusPreview').textContent=formatINR(calcBonus(amt));
+    }
+    function openReferralModal(){
+      const cid=currentRole==='client'?currentSession?.id:activeClientId;
+      if(!cid){alert('Pehle client chat select karein.');return;}
+      const isStaff=(currentRole==='admin'||currentRole==='agent');
+      document.getElementById('refEditorSection').classList.toggle('hidden',!isStaff);
+      document.getElementById('refClientOnlyNote').classList.toggle('hidden',isStaff);
+      cancelReferralEdit();
+      document.getElementById('referralModal').classList.remove('hidden');
+      if(unsubRef)unsubRef.off();
+      unsubRef=db.ref('chats/'+cid+'/referrals');
+      unsubRef.on('value',snap=>renderReferralsList(cid,snap.val()||{}));
+    }
+    function closeReferralModal(){
+      document.getElementById('referralModal').classList.add('hidden');
+      if(unsubRef){unsubRef.off();unsubRef=null;}
+      cancelReferralEdit();
+    }
+    function renderReferralsList(cid,data){
+      const box=document.getElementById('refListContainer');
+      const isStaff=(currentRole==='admin'||currentRole==='agent');
+      const entries=Object.entries(data).filter(([_,v])=>v).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+      let totalAmt=0,totalBonus=0;
+      box.innerHTML='';
+      if(!entries.length){
+        box.innerHTML='<p class="note" style="margin:12px 0">Abhi koi referral history nahi hai.</p>';
+      }else{
+        entries.forEach(([key,item])=>{
+          const amt=Number(item.amount)||0;
+          const bonus=calcBonus(amt);
+          totalAmt+=amt;
+          totalBonus+=bonus;
+          const dt=item.ts?new Date(item.ts).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+          const row=document.createElement('div');
+          row.className='ref-row';
+          const actions=isStaff
+            ? `<div style="display:flex;gap:5px"><button type="button" class="btn-sm btn-ghost" onclick="editReferral('${key}')">Edit</button><button type="button" class="btn-sm btn-danger" onclick="deleteReferral('${cid}','${key}')">🗑</button></div>`
+            : '';
+          row.innerHTML=`<div class="ref-info"><div class="ref-name">👤 ${escapeHtml(item.name||'Client')}</div><div class="ref-sub">ID/Mob: ${escapeHtml(item.phone||'—')} • Amount: ${formatINR(amt)}${dt?' • '+dt:''}</div><div class="ref-bonus">5% Earning: ${formatINR(bonus)}</div></div>${actions}`;
+          row.dataset.item=JSON.stringify(item);
+          row.id='refRow_'+key;
+          box.appendChild(row);
+        });
+      }
+      document.getElementById('refTotalAmount').textContent=formatINR(totalAmt);
+      document.getElementById('refTotalBonus').textContent=formatINR(totalBonus);
+    }
+    function saveReferralClient(){
+      if(currentRole!=='admin'&&currentRole!=='agent')return;
+      const cid=activeClientId;if(!cid)return;
+      const name=document.getElementById('refNameInput').value.trim();
+      const phone=document.getElementById('refPhoneInput').value.trim();
+      const amount=Number(document.getElementById('refAmountInput').value)||0;
+      if(!name){alert('Referral client ka naam dalein.');return;}
+      if(amount<0){alert('Sahi amount dalein.');return;}
+      const payload={
+        name,
+        phone,
+        amount,
+        bonusPercent:5,
+        bonusAmount:calcBonus(amount),
+        updatedBy:currentRole==='admin'?'Admin':currentSession.agentName,
+        ts:Date.now()
+      };
+      const ref=editingRefKey?db.ref('chats/'+cid+'/referrals/'+editingRefKey):db.ref('chats/'+cid+'/referrals').push();
+      ref.set(payload).then(()=>cancelReferralEdit()).catch(e=>alert('Error: '+e.message));
+    }
+    function editReferral(key){
+      if(currentRole!=='admin'&&currentRole!=='agent')return;
+      const row=document.getElementById('refRow_'+key);
+      if(!row)return;
+      const item=JSON.parse(row.dataset.item||'{}');
+      editingRefKey=key;
+      document.getElementById('refNameInput').value=item.name||'';
+      document.getElementById('refPhoneInput').value=item.phone||'';
+      document.getElementById('refAmountInput').value=item.amount||0;
+      updateRefBonusPreview();
+      document.getElementById('refFormTitle').textContent='✏️ Edit Referral Client';
+      document.getElementById('refSaveBtn').textContent='Update Referral →';
+      document.getElementById('refCancelEditBtn').classList.remove('hidden');
+    }
+    function cancelReferralEdit(){
+      editingRefKey=null;
+      const n=document.getElementById('refNameInput'),p=document.getElementById('refPhoneInput'),a=document.getElementById('refAmountInput');
+      if(n)n.value='';if(p)p.value='';if(a)a.value='';
+      updateRefBonusPreview();
+      const t=document.getElementById('refFormTitle'),s=document.getElementById('refSaveBtn'),c=document.getElementById('refCancelEditBtn');
+      if(t)t.textContent='➕ Add New Referral Client';
+      if(s)s.textContent='Save Referral →';
+      if(c)c.classList.add('hidden');
+    }
+    function deleteReferral(cid,key){
+      if(currentRole!=='admin'&&currentRole!=='agent')return;
+      if(!confirm('Is referral client ko delete karein?'))return;
+      db.ref('chats/'+cid+'/referrals/'+key).remove();
+    }
+
+    // Only cleans old chat messages (NEVER touches /referrals)
     function cleanupExpiredMessages(cid, msgs, role){
       if(!msgs || role!=='admin')return;
       const now=Date.now();
@@ -676,7 +907,7 @@
         document.getElementById('clientBlockedBanner').classList.toggle('hidden',!blk);
         document.getElementById('clientComposer').classList.toggle('hidden',blk);
         document.getElementById('raiseComplaintBtn').classList.toggle('hidden',blk);
-        document.getElementById('clientTypingLbl').textContent=m.staffTyping?'typing...':'Online • 7 days history';
+        document.getElementById('clientTypingLbl').textContent=m.staffTyping?'typing...':'Online • 7 days chat history';
       });
       if(unsubClient)unsubClient.off();unsubClient=db.ref('chats/'+s.id+'/messages');
       unsubClient.on('value',snap=>{
@@ -759,7 +990,7 @@
     }
 
     function selectClientChat(cid,meta){
-      activeClientId=cid;activeChatMeta=meta||{};lastMsgCount=0;selectMode=false;selectedKeys.clear();
+      activeClientId=cid;activeChatMeta=meta||{};lastMsgCount=0;selectMode=false;selectedKeys.clear();cancelReply('staff');
       const nm=getDisplayName(meta,cid);
       document.getElementById('activeChatName').textContent=nm;
       document.getElementById('activeAvatar').textContent=nm.trim().charAt(0).toUpperCase();
@@ -795,8 +1026,22 @@
       closeComplaintModal();
     }
 
-    function sendClientMsg(){const i=document.getElementById('clientMsgInput'),t=i.value.trim();if(!t)return;i.value='';pushMessage(currentSession.id,{sender:'client',text:t,ts:Date.now(),seen:false},t,true);}
-    function sendStaffMsg(){if(!activeClientId){alert('Pehle client chat select karein.');return;}const i=document.getElementById('staffMsgInput'),t=i.value.trim();if(!t)return;i.value='';const sn=currentRole==='admin'?'Admin':currentSession.agentName;pushMessage(activeClientId,{sender:currentRole,senderName:sn,text:t,ts:Date.now(),seen:false},t,false);}
+    function sendClientMsg(){
+      const i=document.getElementById('clientMsgInput'),t=i.value.trim();
+      if(!t)return;i.value='';
+      const msgObj={sender:'client',senderName:currentSession.name||'Client',text:t,ts:Date.now(),seen:false};
+      if(replyToClient){msgObj.replyTo=replyToClient;cancelReply('client');}
+      pushMessage(currentSession.id,msgObj,t,true);
+    }
+    function sendStaffMsg(){
+      if(!activeClientId){alert('Pehle client chat select karein.');return;}
+      const i=document.getElementById('staffMsgInput'),t=i.value.trim();
+      if(!t)return;i.value='';
+      const sn=currentRole==='admin'?'Admin':currentSession.agentName;
+      const msgObj={sender:currentRole,senderName:sn,text:t,ts:Date.now(),seen:false};
+      if(replyToStaff){msgObj.replyTo=replyToStaff;cancelReply('staff');}
+      pushMessage(activeClientId,msgObj,t,false);
+    }
     function changeChatStatus(v){if(activeClientId)db.ref('chats/'+activeClientId+'/meta').update({status:v,completed:v==='completed'});}
     function markChatCompleted(){if(!activeClientId)return;db.ref('chats/'+activeClientId+'/meta').update({status:'completed',completed:true,unreadForStaff:0});}
     function toggleBlockClient(){if(!activeClientId)return;const n=!activeChatMeta.blocked;if(!confirm(n?'Block this client?':'Unblock this client?'))return;db.ref('chats/'+activeClientId+'/meta').update({blocked:n});}
@@ -845,11 +1090,12 @@
     function toggleSelectMode(){if(!activeClientId)return;selectMode=!selectMode;selectedKeys.clear();document.getElementById('selectBar').classList.toggle('hidden',!selectMode);document.getElementById('selectedCount').textContent='0 selected';db.ref('chats/'+activeClientId+'/messages').once('value',snap=>renderMessages('staffMessages',snap.val()||{},currentRole,activeClientId,false));}
     function deleteSelectedMessages(){if(!activeClientId||!selectedKeys.size)return;if(!confirm(selectedKeys.size+' messages delete karein?'))return;selectedKeys.forEach(k=>{if(currentRole==='admin')db.ref('chats/'+activeClientId+'/messages/'+k).remove();else db.ref('chats/'+activeClientId+'/messages/'+k).update({deletedByAgent:true,deletedAt:Date.now()});});toggleSelectMode();}
     function deleteMessage(cid,key){if(!confirm('Delete message?'))return;if(currentRole==='admin')db.ref('chats/'+cid+'/messages/'+key).remove();else if(currentRole==='agent')db.ref('chats/'+cid+'/messages/'+key).update({deletedByAgent:true,deletedAt:Date.now()});else db.ref('chats/'+cid+'/messages/'+key).update({deletedByClient:true,deletedAt:Date.now()});}
-    function deleteEntireChat(){if(!activeClientId)return;if(!confirm(currentRole==='admin'?'Delete entire chat permanently?':'Hide chat? (Admin can still see)'))return;if(currentRole==='admin')db.ref('chats/'+activeClientId).remove();else db.ref('chats/'+activeClientId+'/meta').update({deletedByAgent:true,deletedAt:Date.now()});activeClientId=null;document.getElementById('activeChatName').textContent='Select a client chat';document.getElementById('activeAvatar').textContent='?';document.getElementById('chatActions').classList.add('hidden');document.getElementById('staffMessages').innerHTML='';document.getElementById('chatWrap').classList.remove('mobile-chat-open');}
+    function deleteEntireChat(){if(!activeClientId)return;if(!confirm(currentRole==='admin'?'Delete entire chat messages? (Referral history safe rahegi)':'Hide chat? (Admin can still see)'))return;if(currentRole==='admin')db.ref('chats/'+activeClientId+'/messages').remove();else db.ref('chats/'+activeClientId+'/meta').update({deletedByAgent:true,deletedAt:Date.now()});activeClientId=null;document.getElementById('activeChatName').textContent='Select a client chat';document.getElementById('activeAvatar').textContent='?';document.getElementById('chatActions').classList.add('hidden');document.getElementById('staffMessages').innerHTML='';document.getElementById('chatWrap').classList.remove('mobile-chat-open');}
 
     function renderMessages(cidBox,obj,role,cid,sound){
       const now=Date.now();
       const maxAge=getRetentionMs(role);
+      const side=role==='client'?'client':'staff';
       const box=document.getElementById(cidBox),list=Object.entries(obj).filter(([_,m])=>{
         if(!m)return false;
         if(m.ts&&(now-m.ts)>maxAge)return false;
@@ -864,16 +1110,22 @@
         if(m.isComplaint){
           div.className='msg complaint-msg'+(isDel?' deleted-admin-view':'')+(isSel?' selected-msg':'');
           if((role!=='client'&&selectMode)||(role==='client'&&clientSelectMode)){const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=isSel;ch.onchange=()=>{const set=role==='client'?clientSelectedKeys:selectedKeys;if(ch.checked)set.add(k);else set.delete(k);div.classList.toggle('selected-msg',ch.checked);document.getElementById(role==='client'?'clientSelectedCount':'selectedCount').textContent=set.size+' selected';};div.appendChild(ch);}
-          const card=document.createElement('div');card.innerHTML=`<span class="complaint-tag">🚨 COMPLAINT RAISED</span><div class="complaint-title">${m.complaintType||'Complaint'}</div><div class="complaint-desc">${m.complaintDesc||m.text||''}</div>`;div.appendChild(card);
+          const card=document.createElement('div');card.innerHTML=`<span class="complaint-tag">🚨 COMPLAINT RAISED</span><div class="complaint-title">${escapeHtml(m.complaintType||'Complaint')}</div><div class="complaint-desc">${escapeHtml(m.complaintDesc||m.text||'')}</div>`;div.appendChild(card);
         } else if(m.isOffer){
           const isExp=m.expiresAt&&Date.now()>m.expiresAt;
           div.className='msg offer-msg'+(isExp?' expired-offer':'')+(isDel?' deleted-admin-view':'')+(isSel?' selected-msg':'');
           const expStr=m.expiresAt?new Date(m.expiresAt).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}):'';
           if((role!=='client'&&selectMode)||(role==='client'&&clientSelectMode)){const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=isSel;ch.onchange=()=>{const set=role==='client'?clientSelectedKeys:selectedKeys;if(ch.checked)set.add(k);else set.delete(k);div.classList.toggle('selected-msg',ch.checked);document.getElementById(role==='client'?'clientSelectedCount':'selectedCount').textContent=set.size+' selected';};div.appendChild(ch);}
-          const card=document.createElement('div');card.innerHTML=`<span class="offer-tag">${isExp?'⌛ OFFER EXPIRED':'🎁 BONUS / GIFT OFFER'}</span><div class="offer-title">${m.offerTitle||'Special Offer'}</div><div class="offer-desc">${m.offerDesc||m.text||''}</div><div class="offer-expiry">${isExp?'Expired on: ':'⏳ Valid till: '}${expStr}</div>`;div.appendChild(card);
+          const card=document.createElement('div');card.innerHTML=`<span class="offer-tag">${isExp?'⌛ OFFER EXPIRED':'🎁 BONUS / GIFT OFFER'}</span><div class="offer-title">${escapeHtml(m.offerTitle||'Special Offer')}</div><div class="offer-desc">${escapeHtml(m.offerDesc||m.text||'')}</div><div class="offer-expiry">${isExp?'Expired on: ':'⏳ Valid till: '}${expStr}</div>`;div.appendChild(card);
         } else {
           div.className='msg '+(isC?'client':'staff')+(isDel?' deleted-admin-view':'')+(isSel?' selected-msg':'');
           if((role!=='client'&&selectMode)||(role==='client'&&clientSelectMode)){const ch=document.createElement('input');ch.type='checkbox';ch.className='msg-chk';ch.checked=isSel;ch.onchange=()=>{const set=role==='client'?clientSelectedKeys:selectedKeys;if(ch.checked)set.add(k);else set.delete(k);div.classList.toggle('selected-msg',ch.checked);document.getElementById(role==='client'?'clientSelectedCount':'selectedCount').textContent=set.size+' selected';};div.appendChild(ch);}
+          if(m.replyTo&&m.replyTo.text){
+            const qBox=document.createElement('div');
+            qBox.className='quoted-box';
+            qBox.innerHTML=`<strong>${escapeHtml(m.replyTo.sender||'Reply')}</strong>${escapeHtml(m.replyTo.text)}`;
+            div.appendChild(qBox);
+          }
           if(m.image){const i=document.createElement('img');i.src=m.image;i.className='chat-photo';i.onclick=()=>window.open(m.image,'_blank');div.appendChild(i);}
           else if(m.audio){const a=document.createElement('audio');a.controls=true;a.src=m.audio;div.appendChild(a);}
           else{const t=document.createElement('span');t.textContent=m.text;div.appendChild(t);}
@@ -885,8 +1137,11 @@
         if(m.deletedByAgent&&role==='admin'){const bd=document.createElement('span');bd.className='badge b-del';bd.textContent='Deleted by Agent';left.appendChild(bd);}
         if(m.deletedByClient&&role==='admin'){const bd=document.createElement('span');bd.className='badge b-del';bd.textContent='Deleted by Client';left.appendChild(bd);}
         meta.appendChild(left);
+        const rbtn=document.createElement('button');rbtn.type='button';rbtn.className='reply-icon-btn';rbtn.title='Reply';rbtn.textContent='↩';rbtn.onclick=()=>startReply(side,m);meta.appendChild(rbtn);
         if(role!=='client'||isC){const dbn=document.createElement('button');dbn.type='button';dbn.className='del-btn';dbn.textContent='🗑';dbn.onclick=()=>deleteMessage(cid,k);meta.appendChild(dbn);}
-        div.appendChild(meta);box.appendChild(div);
+        div.appendChild(meta);
+        attachSwipeToReply(div,side,m);
+        box.appendChild(div);
       });
       box.scrollTop=box.scrollHeight;
     }
